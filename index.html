@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jiwitom | Effortless Meditation, Open-Eye Practice &amp; Breathwork</title>
+  <meta name="description" content="Say Jiwitom. Feel the silence. Practice effortless breath observation, open-eye meditation, Orakara Kriya breathwork, and Vajra Yoga with Jiwitom." />
+  <meta name="keywords" content="Jiwitom, effortless meditation, open eye meditation, guided meditation India, Orakara Kriya, breathwork, Vajra Yoga, meditation timer" />
+  <meta name="author" content="Jiwitom" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://jiwitom.com/" />
+  <meta name="theme-color" content="#0d1110" />
+
+  <!-- Open Graph / Social Sharing Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jiwitom.com/" />
+  <meta property="og:site_name" content="Jiwitom" />
+  <meta property="og:title" content="Jiwitom — Say Jiwitom. Feel the Silence." />
+  <meta property="og:description" content="Free Your Mind. Know Yourself. Guided open-eye meditation, effortless breath observation, Orakara Kriya, and a silent meditation timer." />
+
+  <!-- X / Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Jiwitom | Effortless Meditation &amp; Breathwork" />
+  <meta name="twitter:description" content="Free Your Mind. Know Yourself. Practice silent meditation, open-eye awareness, and guided breathwork with Jiwitom." />
+
+  <!-- Google Structured Data (JSON-LD Schema for Better Indexing) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Jiwitom",
+        "url": "https://jiwitom.com/",
+        "description": "Effortless meditation, open-eye awareness, Orakara Kriya breathwork, and Vajra Yoga."
+      },
+      {
+        "@type": "Person",
+        "name": "Jiwitom",
+        "url": "https://jiwitom.com/",
+        "jobTitle": "Meditation and Yoga Teacher",
+        "sameAs": [
+          "https://www.youtube.com/@jiwitom",
+          "https://www.instagram.com/jiwitom",
+          "https://x.com/jiwitom"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is effortless meditation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Effortless meditation means observing your natural breath and thoughts without forcing the mind to stop or holding rigid postures. Stillness arrives naturally through gentle awareness."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I practice open-eye meditation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sit comfortably with a soft, relaxed gaze on a calm point or open space. Instead of shutting out the world, notice your breath and body while keeping your eyes gently open."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is the best time to practice breathwork and yoga?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Practice yoga and intense breathwork such as Orakara Kriya on an empty stomach, ideally early in the morning or at least 2 to 4 hours after a meal."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0c100f;
+      --surface: #141a18;
+      --surface-soft: #1b2320;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f2f4f2;
+      --muted: #a6b2ac;
+      --accent: #d4b47c;
+      --accent-soft: rgba(212, 180, 124, 0.14);
+      --radius: 16px;
+      --max-w: 1020px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #18231f 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(12, 16, 15, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(212, 180, 124, 0.3);
+      color: var(--accent);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.18;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111513;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 0.96rem;
+    }
+
+    /* Meditation Timer Card */
+    .timer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 20px;
+      max-width: 540px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 22px;
+    }
+
+    .ring-wrap svg {
+      width: 220px;
+      height: 220px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 7;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 603.19;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.5s linear;
+    }
+
+    .time-display {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .time-digits {
+      font-size: 2.5rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    .breath-status {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-top: 4px;
+      min-height: 20px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .preset-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .custom-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .custom-row input {
+      width: 68px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .toggle-breath {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    /* YouTube Video Grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .video-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .video-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .play-badge {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 62px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(12, 16, 15, 0.84);
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .play-badge::after {
+      content: "";
+      border-style: solid;
+      border-width: 9px 0 9px 16px;
+      border-color: transparent transparent transparent var(--accent);
+      margin-left: 3px;
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-meta {
+      padding: 16px;
+    }
+
+    .video-meta h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .video-meta p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Practice Cards (SEO Content) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .info-card h3 {
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .info-card p {
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary::after {
+      content: "+";
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .social-links a {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    .social-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        gap: 14px;
+        font-size: 0.85rem;
+      }
+      .hero {
+        padding: 52px 0 38px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">JIWITOM</a>
+      <nav aria-label="Main navigation">
+        <a href="#timer">Timer</a>
+        <a href="#videos">Videos</a>
+        <a href="#practices">Practices</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Intro -->
+    <section class="hero">
+      <div class="container">
+        <span class="pill">FREE YOUR MIND. KNOW YOURSELF.</span>
+        <h1>Say Jiwitom. Feel the Silence.</h1>
+        <p>
+          Welcome to Jiwitom — a calm space for effortless breath observation, open-eye meditation, Orakara Kriya breathwork, and steady daily discipline. No pressure, no forced stillness — just honest awareness.
+        </p>
+        <div class="cta-row">
+          <a href="#timer" class="btn btn-primary">Start Silent Timer</a>
+          <a href="https://www.youtube.com/@jiwitom" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Watch on YouTube (@jiwitom)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meditation Timer -->
+    <section id="timer" aria-labelledby="timer-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="timer-heading">Silent Meditation Timer</h2>
+          <p>Choose your duration, sit comfortably, and let a soft singing bowl gently mark the start and end of your practice.</p>
+        </div>
+
+        <div class="timer-card">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 220 220" aria-hidden="true">
+              <circle class="ring-bg" cx="110" cy="110" r="96"></circle>
+              <circle class="ring-progress" id="progressRing" cx="110" cy="110" r="96"></circle>
+            </svg>
+            <div class="time-display">
+              <div class="time-digits" id="timeDigits">11:00</div>
+              <div class="breath-status" id="breathStatus">Ready</div>
+            </div>
+          </div>
+
+          <div class="presets" role="group" aria-label="Duration presets">
+            <button class="preset-btn" data-min="5">5 min</button>
+            <button class="preset-btn active" data-min="11">11 min</button>
+            <button class="preset-btn" data-min="21">21 min</button>
+            <button class="preset-btn" data-min="30">30 min</button>
+          </div>
+
+          <div class="custom-row">
+            <label for="customMin">Custom minutes:</label>
+            <input type="number" id="customMin" min="1" max="120" value="11" />
+          </div>
+
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="startBtn">Start</button>
+            <button class="btn btn-outline" id="resetBtn">Reset</button>
+          </div>
+
+          <label class="toggle-breath">
+            <input type="checkbox" id="breathCueToggle" checked />
+            Show gentle breath cue (Inhale 4s / Exhale 6s)
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jiwitom YouTube Videos -->
+    <section id="videos" aria-labelledby="videos-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="videos-heading">Guided Sessions from Jiwitom YouTube</h2>
+          <p>Direct eye-to-camera meditation and awareness sessions from the official @jiwitom channel. Tap any session to play.</p>
+        </div>
+
+        <div class="video-grid" id="videoGrid"></div>
+
+        <div style="text-align:center; margin-top:26px;">
+          <a href="https://www.youtube.com/@jiwitom" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Explore All Videos on @jiwitom
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Practices (Helpful SEO Text) -->
+    <section id="practices" aria-labelledby="practices-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="practices-heading">Core Meditation &amp; Yoga Practices</h2>
+          <p>Simple, grounded methods designed to bring clarity and calm into everyday life without complex rituals.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="info-card">
+            <h3>Effortless Breath Observation</h3>
+            <p>Watch each breath exactly as it moves — without controlling or fighting your thoughts. Let mental noise settle on its own.</p>
+          </article>
+          <article class="info-card">
+            <h3>Open-Eye Meditation</h3>
+            <p>Practice stillness with your eyes gently open. Ideal for staying centered in daily life, outdoors, or whenever closing your eyes feels restless.</p>
+          </article>
+          <article class="info-card">
+            <h3>Orakara Kriya &amp; Breathwork</h3>
+            <p>Focused breathing techniques to energize the body and clear heaviness. Always practice intense breathwork on an empty stomach (2–4 hours after meals).</p>
+          </article>
+          <article class="info-card">
+            <h3>Vajra Yoga &amp; Body Awareness</h3>
+            <p>Build physical resilience and steady morning discipline through mindful movement, body-scan awareness, and consistent daily practice.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>What is effortless meditation?</summary>
+            <p>Effortless meditation means observing your natural breath and thoughts without forcing the mind to go blank or sitting in painful postures. Calmness arises naturally when you stop fighting your mind.</p>
+          </details>
+          <details>
+            <summary>How do I practice open-eye meditation?</summary>
+            <p>Sit comfortably and rest your gaze softly on a calm spot or open horizon. Stay aware of your natural breath and body sensations while keeping your eyes gently open.</p>
+          </details>
+          <details>
+            <summary>Can I do breathwork or yoga right after eating?</summary>
+            <p>No. For the best experience and comfort, practice yoga and intense breathwork like Orakara Kriya on an empty stomach — early morning or at least 2 to 4 hours after a meal.</p>
+          </details>
+          <details>
+            <summary>How long should a beginner meditate daily?</summary>
+            <p>Even 5 to 11 minutes every day is enough to build a steady habit. Consistency matters much more than sitting for long hours once a week.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="social-links">
+        <a href="https://www.youtube.com/@jiwitom" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.instagram.com/jiwitom" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://x.com/jiwitom" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+      </div>
+      <p>&copy; <span id="year"></span> Jiwitom (jiwitom.com) — Say Jiwitom. Feel the silence.</p>
+    </div>
+  </footer>
+
+  <script>
+    // =====================================================
+    // 1. APNE JIWITOM YOUTUBE VIDEOS YAHAN ADD / EDIT KAREIN
+    // =====================================================
+    const JIWITOM_VIDEOS = [
+      {
+        id: "SlzmwzHwNF8",
+        title: "Guided Meditation with Jiwitom",
+        desc: "Sit back, relax your mind, and reconnect with quiet awareness."
+      },
+      {
+        id: "OAVlc5FMsR4",
+        title: "Stillness & Awareness Session — Jiwitom",
+        desc: "A grounded practice to release mental pressure and feel light again."
+      }
+      // Naya video add karne ke liye upar wale block ko copy karke naya Video ID daal dein.
+    ];
+
+    const videoGrid = document.getElementById("videoGrid");
+    JIWITOM_VIDEOS.forEach((video) => {
+      const card = document.createElement("article");
+      card.className = "video-card";
+      card.innerHTML = `
+        <div class="video-frame" role="button" tabindex="0" aria-label="Play ${video.title}">
+          <img src="https://i.ytimg.com/vi/${video.id}/hqdefault.jpg" alt="${video.title} - Jiwitom YouTube" loading="lazy" />
+          <div class="play-badge"></div>
+        </div>
+        <div class="video-meta">
+          <h3>${video.title}</h3>
+          <p>${video.desc}</p>
+        </div>
+      `;
+
+      const frame = card.querySelector(".video-frame");
+      const loadEmbed = () => {
+        frame.innerHTML = `
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0"
+            title="${video.title}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        `;
+      };
+      frame.addEventListener("click", loadEmbed);
+      frame.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          loadEmbed();
+        }
+      });
+      videoGrid.appendChild(card);
+    });
+
+    // =====================================================
+    // 2. SILENT MEDITATION TIMER + SINGING BOWL BELL
+    // =====================================================
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 96;
+    const progressRing = document.getElementById("progressRing");
+    const timeDigits = document.getElementById("timeDigits");
+    const breathStatus = document.getElementById("breathStatus");
+    const startBtn = document.getElementById("startBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const customMinInput = document.getElementById("customMin");
+    const breathCueToggle = document.getElementById("breathCueToggle");
+    const presetBtns = document.querySelectorAll(".preset-btn");
+
+    let totalSeconds = 11 * 60;
+    let remainingSeconds = totalSeconds;
+    let timerInterval = null;
+    let isRunning = false;
+    let elapsedBreath = 0;
+    let wakeLock = null;
+
+    function playBowlBell() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [220, 440, 659.25].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(i === 0 ? 0.22 : 0.08, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 3.8);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 4);
+        });
+      } catch (err) {}
+    }
+
+    async function requestWakeLock() {
+      try {
+        if ("wakeLock" in navigator) {
+          wakeLock = await navigator.wakeLock.request("screen");
+        }
+      } catch (err) {}
+    }
+
+    function releaseWakeLock() {
+      if (wakeLock) {
+        wakeLock.release().catch(() => {});
+        wakeLock = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateDisplay() {
+      timeDigits.textContent = formatTime(remainingSeconds);
+      const ratio = totalSeconds > 0 ? (totalSeconds - remainingSeconds) / totalSeconds : 0;
+      progressRing.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - ratio);
+    }
+
+    function setDuration(mins) {
+      const cleanMins = Math.max(1, Math.min(120, parseInt(mins, 10) || 11));
+      stopTimer();
+      totalSeconds = cleanMins * 60;
+      remainingSeconds = totalSeconds;
+      customMinInput.value = cleanMins;
+      breathStatus.textContent = "Ready";
+      updateDisplay();
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      isRunning = false;
+      startBtn.textContent = "Start";
+      releaseWakeLock();
+    }
+
+    function startTimer() {
+      if (remainingSeconds <= 0) {
+        remainingSeconds = totalSeconds;
+      }
+      isRunning = true;
+      startBtn.textContent = "Pause";
+      if (remainingSeconds === totalSeconds) {
+        playBowlBell();
+        elapsedBreath = 0;
+      }
+      requestWakeLock();
+
+      timerInterval = setInterval(() => {
+        remainingSeconds -= 1;
+        elapsedBreath += 1;
+
+        if (breathCueToggle.checked) {
+          const cycleSec = elapsedBreath % 10;
+          breathStatus.textContent = cycleSec < 4 ? "Inhale gently..." : "Exhale slowly...";
+        } else {
+          breathStatus.textContent = "In silence";
+        }
+
+        updateDisplay();
+
+        if (remainingSeconds <= 0) {
+          stopTimer();
+          playBowlBell();
+          breathStatus.textContent = "Session complete";
+        }
+      }, 1000);
+    }
+
+    startBtn.addEventListener("click", () => {
+      if (isRunning) {
+        stopTimer();
+        breathStatus.textContent = "Paused";
+      } else {
+        startTimer();
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      setDuration(customMinInput.value);
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        presetBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        setDuration(btn.dataset.min);
+      });
+    });
+
+    customMinInput.addEventListener("change", () => {
+      presetBtns.forEach((b) => b.classList.remove("active"));
+      setDuration(customMinInput.value);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    updateDisplay();
+  </script>
+</body>
+</html>
