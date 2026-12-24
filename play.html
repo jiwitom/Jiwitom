@@ -3,14 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Breath Out Anger • Breath In JIWITOM — Mind Flow Game</title>
-  <meta name="description" content="Exhale negative thoughts on every tap, inhale on JIWITOM to shift your mind into deep color stillness. Play for 2 to 60 minutes on Jiwitom." />
+  <title>Breath Out Anger, Breath In JIWITOM — Free Online Stress Relief &amp; Mind Game</title>
+  <meta name="description" content="Play a free mindful breathing game to release anger, stress, and overthinking. Breathe out on every tap, breathe in on JIWITOM to shift into calming colors. Play 2 minutes to 1 hour." />
+  <meta name="keywords" content="stress relief game online, overthinking game, anger release game, free breathing game, calming mind game, Jiwitom play, anxiety relief browser game" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#080a0a" />
   <link rel="canonical" href="https://jiwitom.com/play" />
-  <meta property="og:title" content="Breath Out Anger • Breath In JIWITOM" />
-  <meta property="og:description" content="Release anger and overthinking with your breath. Play up to 60 minutes of mindful flow on Jiwitom." />
+
+  <meta property="og:site_name" content="JIWITOM" />
+  <meta property="og:title" content="Breath Out Anger • Breath In JIWITOM (Free Mind Game)" />
+  <meta property="og:description" content="Tap dark thoughts to breathe out. Tap golden JIWITOM to breathe in and shift your mind into calm colors." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jiwitom.com/play" />
+  <meta property="og:image" content="https://i.ytimg.com/vi/vbJoXOOTEAE/hqdefault.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@jiwitom" />
+  <meta name="twitter:title" content="Breath Out Anger • Breath In JIWITOM" />
+  <meta name="twitter:description" content="A unique free breathing and stress-relief browser game by Jiwitom." />
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d0c'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23d8b878' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23d8b878'/%3E%3C/svg%3E" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Breath Out Anger, Breath In JIWITOM",
+        "url": "https://jiwitom.com/play",
+        "description": "Free online mindful breathing game for stress, anger, and overthinking relief. Breathe out on every tap and breathe in on the golden JIWITOM orb.",
+        "applicationCategory": "GameApplication",
+        "genre": "Relaxation, Mindfulness",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://jiwitom.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Breath Game",
+            "item": "https://jiwitom.com/play"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <style>
     :root {
@@ -51,7 +102,6 @@
       margin: 0 auto;
     }
 
-    /* Header */
     header {
       display: flex;
       align-items: center;
@@ -104,7 +154,6 @@
       display: inline-flex;
     }
 
-    /* HUD */
     .hud-wrap {
       background: rgba(16, 19, 18, 0.95);
       border-bottom: 1px solid var(--border);
@@ -144,7 +193,6 @@
       color: var(--red);
     }
 
-    /* Realm & Calmness Bar */
     .calm-bar-wrap {
       padding: 0 14px 8px;
       display: flex;
@@ -188,7 +236,6 @@
       color: var(--gold);
     }
 
-    /* Arena */
     .arena {
       position: relative;
       flex: 1;
@@ -203,7 +250,6 @@
       height: 100%;
     }
 
-    /* Live Breath Cue Banner */
     .breath-banner {
       position: absolute;
       top: 12px;
@@ -212,7 +258,7 @@
       pointer-events: none;
       padding: 7px 16px;
       border-radius: 999px;
-      background: rgba(14, 17, 16, 0.8);
+      background: rgba(14, 17, 16, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--muted);
       font-size: 0.76rem;
@@ -246,7 +292,6 @@
       background: rgba(24, 21, 14, 0.9);
     }
 
-    /* Bottom Breath Indicator */
     .breath-foot {
       position: absolute;
       bottom: 10px;
@@ -254,14 +299,13 @@
       transform: translateX(-50%);
       pointer-events: none;
       font-size: 0.7rem;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: rgba(243, 244, 242, 0.55);
+      color: rgba(243, 244, 242, 0.56);
       white-space: nowrap;
       z-index: 10;
     }
 
-    /* Overlays */
     .overlay {
       position: absolute;
       inset: 0;
@@ -328,7 +372,7 @@
       border-radius: 14px;
       padding: 11px 13px;
       margin-bottom: 14px;
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       color: var(--muted);
       display: flex;
       flex-direction: column;
@@ -414,7 +458,6 @@
       gap: 9px;
     }
 
-    /* Result Stats */
     .result-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -442,7 +485,6 @@
       letter-spacing: 0.04em;
     }
 
-    /* YouTube CTA */
     .yt-cta {
       margin-top: 13px;
       padding: 13px;
@@ -453,7 +495,7 @@
     }
 
     .yt-cta-title {
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--gold);
       margin-bottom: 4px;
@@ -518,7 +560,7 @@
         </div>
         <div class="stat">
           <div class="stat-label">Time</div>
-          <div class="stat-val" id="timeEl">5:00</div>
+          <div class="stat-val" id="timeEl">2:00</div>
         </div>
         <div class="stat">
           <div class="stat-label">Breath In</div>
@@ -546,27 +588,27 @@
       <!-- Start Overlay -->
       <div class="overlay" id="startOverlay">
         <div class="card">
-          <div class="pill">Breath &amp; Mind Flow • Up to 1 Hour</div>
+          <div class="pill">Free Mind &amp; Breath Game</div>
           <h1>Breath Out <span>Anger</span>.<br />Breath In <span>JIWITOM</span>.</h1>
-          <p>Khelne se pehle ek gehri saans bahar chhodein. Har tap par mind halka hota jayega aur har JIWITOM breath-in par poori duniya ka rang badlega.</p>
+          <p>Start with one slow breath out. Release stress with every tap and watch your screen shift into deeper peace.</p>
 
           <div class="rules">
-            <div><span class="tag-out">1. Khelne se pehle &amp; Tap par (BREATH OUT):</span> Har dark thought (Anger, Overthinking, Stress) ko tap karte waqt halka saans bahar chhodein — vapor mist release hoga.</div>
-            <div><span class="tag-in">2. JIWITOM Orb (BREATH IN + COLOR SHIFT):</span> Golden JIWITOM tap karte hi lambi saans andar lein — slow-motion silence aayega aur background ka poora color realm badal jayega.</div>
-            <div><strong>Deep Flow (2 Min to 1 Hour):</strong> 6 peaceful color worlds aur soothing 432Hz ambient sound ke saath jitni der chahein kheliye.</div>
+            <div><span class="tag-out">1. Before &amp; On Every Tap (BREATH OUT):</span> Tap dark thoughts (Anger, Stress, Overthinking) while breathing out gently.</div>
+            <div><span class="tag-in">2. Golden JIWITOM Orb (BREATH IN + COLOR SHIFT):</span> Tap JIWITOM and take a slow breath in — time slows down and the whole sky changes color.</div>
+            <div><strong>Play Your Pace:</strong> Pick 2 minutes for a quick reset, or stay up to 1 hour in deep calming flow.</div>
           </div>
 
           <div class="duration-label">Choose Session Time (Finish Anytime)</div>
           <div class="preset-row" role="group" aria-label="Game duration">
-            <button class="preset-btn" data-sec="120" type="button">2 Min</button>
-            <button class="preset-btn active" data-sec="300" type="button">5 Min</button>
+            <button class="preset-btn active" data-sec="120" type="button">2 Min</button>
+            <button class="preset-btn" data-sec="300" type="button">5 Min</button>
             <button class="preset-btn" data-sec="900" type="button">15 Min</button>
             <button class="preset-btn" data-sec="1800" type="button">30 Min</button>
             <button class="preset-btn" data-sec="3600" type="button">60 Min</button>
             <button class="preset-btn" data-sec="0" type="button">Endless ∞</button>
           </div>
 
-          <button class="btn btn-primary" id="startBtn" type="button">Breath Out &amp; Start (5 Min)</button>
+          <button class="btn btn-primary" id="startBtn" type="button">Breath Out &amp; Start (2 Min)</button>
         </div>
       </div>
 
@@ -575,7 +617,7 @@
         <div class="card">
           <div class="pill" id="rankBadge">Calm Observer</div>
           <h2>Mind <span>Refreshed</span></h2>
-          <p id="calmLine">Ab aankhein 10 second band karke sirf apni natural saans mehsoos karein — aur agar gehre jaana ho toh niche full YouTube Breathwork try karein.</p>
+          <p>Close your eyes for 10 seconds and feel your natural breath. Want to stay in this calm feeling?</p>
 
           <div class="result-grid">
             <div class="result-box">
@@ -588,10 +630,10 @@
             </div>
             <div class="result-box">
               <div class="num" id="finalBreaths">0</div>
-              <div class="lbl">Jiwitom In</div>
+              <div class="lbl">Breath In</div>
             </div>
             <div class="result-box">
-              <div class="num" id="finalTime">0m</div>
+              <div class="num" id="finalTime">2m</div>
               <div class="lbl">Flow Time</div>
             </div>
           </div>
@@ -602,12 +644,12 @@
           </div>
 
           <div class="yt-cta">
-            <div class="yt-cta-title">Ready for Real Long Breathwork on YouTube?</div>
-            <div class="yt-cta-desc">Continue this silence with Jiwitom's guided long breathwork &amp; meditation sessions.</div>
-            <div class="yt-links">
-              <a class="yt-mini full" href="https://www.youtube.com/watch?v=RPF_6YtuD0c" target="_blank" rel="noopener">1-Hour Shri Ram Kriya Breathwork →</a>
-              <a class="yt-mini" href="https://www.youtube.com/watch?v=NSO6gBIW6H8" target="_blank" rel="noopener">36-Min Sufi Breathwork →</a>
-              <a class="yt-mini" href="https://www.youtube.com/watch?v=vbJoXOOTEAE" target="_blank" rel="noopener">15-Min English Meditation →</a>
+            <div class="yt-cta-title" id="ytTitle">Keep This Calm Feeling Going</div>
+            <div class="yt-cta-desc" id="ytDesc">Try a short guided session on Jiwitom YouTube right now.</div>
+            <div class="yt-links" id="ytLinks">
+              <a class="yt-mini full" href="https://www.youtube.com/watch?v=6ys59XZOlWU" target="_blank" rel="noopener">6-Min Quiet Overthinking Mind →</a>
+              <a class="yt-mini" href="https://www.youtube.com/watch?v=OAVlc5FMsR4" target="_blank" rel="noopener">7-Min English Reset →</a>
+              <a class="yt-mini" href="https://www.youtube.com/watch?v=vbJoXOOTEAE" target="_blank" rel="noopener">15-Min Deep Calm →</a>
             </div>
           </div>
         </div>
@@ -644,10 +686,12 @@
     const finalTimeEl = document.getElementById("finalTime");
     const rankBadgeEl = document.getElementById("rankBadge");
     const waShareBtn = document.getElementById("waShareBtn");
+    const ytTitleEl = document.getElementById("ytTitle");
+    const ytDescEl = document.getElementById("ytDesc");
+    const ytLinksEl = document.getElementById("ytLinks");
 
-    // 6 Evolving Color Realms triggered on JIWITOM Breath-In
     const REALMS = [
-      { name: "Stormy Mind",    top: [36, 14, 18],  mid: [18, 12, 16],  bot: [10, 10, 12], accent: [224, 98, 92],  drone: 108 },
+      { name: "Stormy Mind",    top: [36, 14, 18],  mid: [18, 12, 16],  bot: [10, 10, 12], accent: [224, 98, 92],   drone: 108 },
       { name: "Twilight Calm",  top: [20, 22, 48],  mid: [14, 18, 34],  bot: [9, 11, 20],  accent: [142, 162, 245], drone: 121.5 },
       { name: "Ocean Clarity",  top: [12, 42, 46],  mid: [10, 26, 30],  bot: [8, 14, 16],  accent: [102, 218, 204], drone: 129.6 },
       { name: "Inner Witness",  top: [38, 18, 52],  mid: [22, 13, 34],  bot: [11, 9, 18],  accent: [198, 152, 245], drone: 144 },
@@ -655,18 +699,17 @@
       { name: "Pure Silence",   top: [16, 46, 36],  mid: [24, 32, 24],  bot: [9, 12, 11],  accent: [216, 232, 164], drone: 136.1 }
     ];
 
-    // Progressive thought pools so 30-60 min sessions keep feeling meaningful
     const THOUGHT_STAGES = [
       {
-        light: ["Stress", "Worry", "Noise", "Rush", "Irritation", "Doubt", "Tension", "Fatigue"],
+        light: ["Stress", "Worry", "Noise", "Rush", "Tension", "Doubt", "Fatigue", "Restless"],
         heavy: ["ANGER", "OVERTHINKING", "ANXIETY", "FRUSTRATION"]
       },
       {
-        light: ["Hurt Words", "Compare", "Guilt", "Fear", "Ego", "Jealousy", "Restless", "Blame"],
+        light: ["Hurt Words", "Compare", "Guilt", "Fear", "Ego", "Blame", "Jealousy", "Pressure"],
         heavy: ["PAST PAIN", "REGRET", "SELF DOUBT", "HEAVY MIND"]
       },
       {
-        light: ["Control", "Expectation", "Attachment", "Future Fear", "Judgement", "Old Story", "Grudge", "Impatience"],
+        light: ["Control", "Old Story", "Grudge", "Future Fear", "Judgement", "Impatience", "Expectation"],
         heavy: ["DEEP EGO", "INNER NOISE", "MENTAL LOOP", "RESISTANCE"]
       }
     ];
@@ -675,7 +718,7 @@
     let height = 540;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    let selectedDuration = 300; // Default 5 Min (0 = Endless)
+    let selectedDuration = 120; // Easy 2-Min default so new visitors finish & feel good
     let soundOn = true;
     let audioCtx = null;
     let noiseBuffer = null;
@@ -683,9 +726,9 @@
     let droneOsc2 = null;
     let droneGain = null;
 
-    let phase = "idle"; // idle | prep | play | end
+    let phase = "idle";
     let prepTimer = 0;
-    let timeLeft = 300;
+    let timeLeft = 120;
     let elapsedPlay = 0;
 
     let score = 0;
@@ -708,7 +751,7 @@
     let shakeTime = 0;
     let bannerTimer = 0;
     let bannerState = "default";
-    let lungPulse = 0; // -1 exhale, +1 inhale
+    let lungPulse = 0;
     let lastFrame = 0;
 
     let bubbles = [];
@@ -768,23 +811,18 @@
       });
     });
 
-    // Audio Engine
     function initAudio() {
       try {
         if (!audioCtx) {
           const AC = window.AudioContext || window.webkitAudioContext;
           if (AC) audioCtx = new AC();
         }
-        if (audioCtx && audioCtx.state === "suspended") {
-          audioCtx.resume();
-        }
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
         if (audioCtx && !noiseBuffer) {
           const len = Math.floor(audioCtx.sampleRate * 0.65);
           noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
           const data = noiseBuffer.getChannelData(0);
-          for (let i = 0; i < len; i++) {
-            data[i] = Math.random() * 2 - 1;
-          }
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
         }
       } catch (e) {}
     }
@@ -795,23 +833,18 @@
       try {
         const now = audioCtx.currentTime;
         const baseFreq = REALMS[realmIndex].drone;
-
         droneOsc1 = audioCtx.createOscillator();
         droneOsc2 = audioCtx.createOscillator();
         droneGain = audioCtx.createGain();
-
         droneOsc1.type = "sine";
         droneOsc2.type = "sine";
         droneOsc1.frequency.setValueAtTime(baseFreq, now);
         droneOsc2.frequency.setValueAtTime(baseFreq * 1.5, now);
-
         droneGain.gain.setValueAtTime(0.0001, now);
         droneGain.gain.linearRampToValueAtTime(0.024, now + 2.2);
-
         droneOsc1.connect(droneGain);
         droneOsc2.connect(droneGain);
         droneGain.connect(audioCtx.destination);
-
         droneOsc1.start(now);
         droneOsc2.start(now);
       } catch (e) {}
@@ -849,8 +882,6 @@
       try {
         const now = audioCtx.currentTime;
         const dur = deep ? 0.62 : 0.36;
-
-        // Soft warm pop on tap
         if (!deep) {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
@@ -864,8 +895,6 @@
           osc.start(now);
           osc.stop(now + 0.17);
         }
-
-        // Smooth airy exhale breath whoosh
         if (noiseBuffer) {
           const src = audioCtx.createBufferSource();
           src.buffer = noiseBuffer;
@@ -874,12 +903,10 @@
           filter.frequency.setValueAtTime(deep ? 620 : 840, now);
           filter.frequency.exponentialRampToValueAtTime(175, now + dur);
           filter.Q.value = 1.3;
-
           const nGain = audioCtx.createGain();
           nGain.gain.setValueAtTime(0.001, now);
           nGain.gain.linearRampToValueAtTime(deep ? 0.11 : 0.085, now + 0.06);
           nGain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
-
           src.connect(filter);
           filter.connect(nGain);
           nGain.connect(audioCtx.destination);
@@ -893,7 +920,6 @@
       if (!soundOn || !audioCtx) return;
       try {
         const now = audioCtx.currentTime;
-        // Rising harmonic inhale wave (432Hz -> 528Hz resonance)
         const notes = [
           { f1: 216, f2: 264, peak: 0.11 },
           { f1: 324, f2: 432, peak: 0.12 },
@@ -906,11 +932,9 @@
           osc.type = "sine";
           osc.frequency.setValueAtTime(n.f1, now);
           osc.frequency.exponentialRampToValueAtTime(n.f2, now + 1.1);
-
           gain.gain.setValueAtTime(0.0008, now);
           gain.gain.linearRampToValueAtTime(n.peak, now + 0.65);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
-
           osc.connect(gain);
           gain.connect(audioCtx.destination);
           osc.start(now);
@@ -940,9 +964,7 @@
     }
 
     function vibrate(pattern) {
-      try {
-        if (navigator.vibrate) navigator.vibrate(pattern);
-      } catch (e) {}
+      try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
     }
 
     soundToggle.addEventListener("click", () => {
@@ -956,13 +978,8 @@
       }
     });
 
-    function rand(min, max) {
-      return Math.random() * (max - min) + min;
-    }
-
-    function lerp(a, b, t) {
-      return a + (b - a) * t;
-    }
+    function rand(min, max) { return Math.random() * (max - min) + min; }
+    function lerp(a, b, t) { return a + (b - a) * t; }
 
     function setBanner(text, mode, duration = 1.4) {
       breathBanner.textContent = text;
@@ -971,7 +988,6 @@
       bannerTimer = duration;
     }
 
-    // Exhale Mist/Vapor Animation (shows visibly after tapping)
     function createExhaleMist(x, y, count = 14) {
       for (let i = 0; i < count; i++) {
         const angle = rand(-Math.PI * 0.9, -Math.PI * 0.1) + rand(-0.6, 0.6);
@@ -1008,8 +1024,7 @@
         } else {
           const speed = rand(55, 195);
           particles.push({
-            x,
-            y,
+            x, y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
             r: rand(2, 4.4),
@@ -1023,45 +1038,11 @@
 
     function addBreathRing(x, y, mode) {
       if (mode === "in") {
-        // Large contracting inhale halo + inner glow ring
-        breathRings.push({
-          x, y,
-          r: Math.min(width, height) * 0.46,
-          vr: -165,
-          alpha: 0.92,
-          color: "247, 227, 178",
-          lineWidth: 5,
-          mode: "in"
-        });
-        breathRings.push({
-          x, y,
-          r: Math.min(width, height) * 0.28,
-          vr: -105,
-          alpha: 0.72,
-          color: "160, 235, 220",
-          lineWidth: 3,
-          mode: "in"
-        });
+        breathRings.push({ x, y, r: Math.min(width, height) * 0.46, vr: -165, alpha: 0.92, color: "247, 227, 178", lineWidth: 5, mode: "in" });
+        breathRings.push({ x, y, r: Math.min(width, height) * 0.28, vr: -105, alpha: 0.72, color: "160, 235, 220", lineWidth: 3, mode: "in" });
       } else {
-        // Double expanding exhale wave
-        breathRings.push({
-          x, y,
-          r: 18,
-          vr: 185,
-          alpha: 0.78,
-          color: "255, 156, 122",
-          lineWidth: 3.2,
-          mode: "out"
-        });
-        breathRings.push({
-          x, y,
-          r: 10,
-          vr: 110,
-          alpha: 0.55,
-          color: "216, 184, 120",
-          lineWidth: 2,
-          mode: "out"
-        });
+        breathRings.push({ x, y, r: 18, vr: 185, alpha: 0.78, color: "255, 156, 122", lineWidth: 3.2, mode: "out" });
+        breathRings.push({ x, y, r: 10, vr: 110, alpha: 0.55, color: "216, 184, 120", lineWidth: 2, mode: "out" });
       }
     }
 
@@ -1075,20 +1056,11 @@
         bubbles.push({
           x: rand(r + 24, width - r - 24),
           y: height + r + 16,
-          r,
-          vy: -rand(46, 64),
-          vx: rand(-12, 12),
-          wobblePhase: rand(0, Math.PI * 2),
-          pulsePhase: 0,
-          label: "JIWITOM",
-          sub: "BREATH IN",
-          hp: 1,
-          maxHp: 1,
-          type: "golden"
+          r, vy: -rand(46, 64), vx: rand(-12, 12),
+          wobblePhase: rand(0, Math.PI * 2), pulsePhase: 0,
+          label: "JIWITOM", sub: "BREATH IN", hp: 1, maxHp: 1, type: "golden"
         });
-        if (bannerState !== "in") {
-          setBanner("Golden JIWITOM — Tap & Breath In", "orb-alert", 4);
-        }
+        if (bannerState !== "in") setBanner("Golden JIWITOM — Tap & Breath In", "orb-alert", 4);
         return;
       }
 
@@ -1099,22 +1071,16 @@
         ? pool.heavy[Math.floor(Math.random() * pool.heavy.length)]
         : pool.light[Math.floor(Math.random() * pool.light.length)];
 
-      // Gentle breathing wave pace (oscillates smoothly so 1-hour play never feels exhausting)
       const flowWave = 1 + 0.18 * Math.sin(elapsedPlay * 0.08);
       const baseSpeed = isHeavy ? rand(48, 72) : rand(64, 100);
 
       bubbles.push({
         x: rand(r + 14, width - r - 14),
         y: height + r + 10,
-        r,
-        vy: -baseSpeed * flowWave,
-        vx: rand(-18, 18),
+        r, vy: -baseSpeed * flowWave, vx: rand(-18, 18),
         wobblePhase: rand(0, Math.PI * 2),
-        label,
-        hp: isHeavy ? 2 : 1,
-        maxHp: isHeavy ? 2 : 1,
-        type: isHeavy ? "heavy" : "light",
-        flash: 0
+        label, hp: isHeavy ? 2 : 1, maxHp: isHeavy ? 2 : 1,
+        type: isHeavy ? "heavy" : "light", flash: 0
       });
     }
 
@@ -1126,12 +1092,10 @@
       lungPulse = 1;
       calmness = Math.min(100, calmness + 15);
 
-      // Shift entire color world to the next peaceful realm
       realmIndex = (realmIndex + 1) % REALMS.length;
       realmTag.textContent = REALMS[realmIndex].name;
       shiftAmbientDrone();
 
-      // Advance stage every 3 Jiwitom breaths
       const newStage = Math.floor(breaths / 3) + 1;
       if (newStage > stage) {
         stage = newStage;
@@ -1163,7 +1127,6 @@
 
     function handleTap(px, py) {
       if (phase === "prep") {
-        // Allow user to tap during pre-game breath-out for extra mist feedback
         createExhaleMist(px, py, 10);
         addBreathRing(px, py, "out");
         return;
@@ -1190,7 +1153,7 @@
           vibrate(b.type === "heavy" ? 26 : 14);
           addBreathRing(b.x, b.y, "out");
           createExhaleMist(b.x, b.y, b.type === "heavy" ? 16 : 11);
-          setBanner("BREATH OUT — RELEASE IT", "out", 1.2);
+          setBanner("BREATH OUT — LET IT GO", "out", 1.2);
 
           if (b.hp > 0) {
             createBurst(px, py, "#ff9c7a", 8, false);
@@ -1200,11 +1163,7 @@
 
           bubbles.splice(i, 1);
           const now = performance.now();
-          if (now - lastHitTime < 1700) {
-            streak = Math.min(streak + 1, 10);
-          } else {
-            streak = 1;
-          }
+          streak = (now - lastHitTime < 1700) ? Math.min(streak + 1, 10) : 1;
           lastHitTime = now;
 
           const basePts = b.type === "heavy" ? 20 : 10;
@@ -1212,20 +1171,16 @@
           score += pts;
           cleared += 1;
           calmness = Math.min(100, calmness + (b.type === "heavy" ? 4.5 : 2.5));
-
           if (b.type === "heavy") shakeTime = 0.08;
 
           createBurst(b.x, b.y, "#d8b878", b.type === "heavy" ? 18 : 12, false);
-          const label = streak >= 4
-            ? "EXHALE • " + streak + "x FLOW +" + pts
-            : "BREATH OUT +" + pts;
+          const label = streak >= 4 ? "EXHALE • " + streak + "x FLOW +" + pts : "BREATH OUT +" + pts;
           addFloatText(b.x, b.y, label, "#f4c897", 13);
           updateHUD();
           return;
         }
       }
 
-      // Even empty space tap gives gentle breath-out mist feedback
       createExhaleMist(px, py, 5);
       addBreathRing(px, py, "out");
       lungPulse = -0.5;
@@ -1240,7 +1195,6 @@
       scoreEl.textContent = score;
       breathsEl.textContent = breaths;
       stageEl.textContent = stage;
-
       if (selectedDuration === 0) {
         timeEl.textContent = "∞ " + formatClock(elapsedPlay);
         timeEl.classList.remove("urgent");
@@ -1248,7 +1202,6 @@
         timeEl.textContent = formatClock(timeLeft);
         timeEl.classList.toggle("urgent", timeLeft <= 10 && phase === "play");
       }
-
       const pct = Math.round(calmness);
       calmFill.style.width = pct + "%";
       calmPct.textContent = pct + "%";
@@ -1285,12 +1238,11 @@
       floatTexts = [];
       breathRings = [];
 
-      // Pre-game breath-out visual at center
       createExhaleMist(width / 2, height / 2, 22);
       addBreathRing(width / 2, height / 2, "out");
 
-      setBanner("Khelne se pehle... BREATH OUT", "out", 3.3);
-      breathFoot.textContent = "Exhale slowly before thoughts begin...";
+      setBanner("Before we begin... BREATH OUT", "out", 3.3);
+      breathFoot.textContent = "Exhale slowly to release tension...";
       startOverlay.classList.add("hidden");
       endOverlay.classList.add("hidden");
       finishBtn.classList.add("show");
@@ -1309,12 +1261,10 @@
       vibrate([40, 60, 40]);
 
       const minsPlayed = Math.max(1, Math.round(elapsedPlay / 60));
-      const timeLabel = elapsedPlay < 60
-        ? Math.max(1, Math.round(elapsedPlay)) + "s"
-        : minsPlayed + "m";
+      const timeLabel = elapsedPlay < 60 ? Math.max(1, Math.round(elapsedPlay)) + "s" : minsPlayed + "m";
 
       let rank = "Quiet Mind";
-      if (elapsedPlay >= 1500 || breaths >= 25) rank = "Deep Meditator";
+      if (elapsedPlay >= 1200 || breaths >= 20) rank = "Deep Meditator";
       else if (calmness >= 85 || score >= 900) rank = "Unshakable Silence";
       else if (calmness >= 50 || score >= 450) rank = "Clear Observer";
 
@@ -1324,18 +1274,31 @@
       finalBreathsEl.textContent = breaths;
       finalTimeEl.textContent = timeLabel;
 
+      // Smart Short-to-Long YouTube Recommendations
+      if (elapsedPlay >= 600) {
+        ytTitleEl.textContent = "Go Deeper With Long Breathwork on YouTube";
+        ytDescEl.textContent = "Your mind is already in flow. Continue with a deep guided breathwork session.";
+        ytLinksEl.innerHTML =
+          '<a class="yt-mini full" href="https://www.youtube.com/watch?v=3N_BGcHmQ1I" target="_blank" rel="noopener">34-Min Breathing Meditation (English) →</a>' +
+          '<a class="yt-mini" href="https://www.youtube.com/watch?v=NSO6gBIW6H8" target="_blank" rel="noopener">36-Min Sufi Breathwork →</a>' +
+          '<a class="yt-mini" href="https://www.youtube.com/watch?v=RPF_6YtuD0c" target="_blank" rel="noopener">1-Hour Ram Kriya →</a>';
+      } else {
+        ytTitleEl.textContent = "Keep This Calm Feeling Going";
+        ytDescEl.textContent = "Just 6 to 10 minutes of guided audio on Jiwitom YouTube to deepen this silence.";
+        ytLinksEl.innerHTML =
+          '<a class="yt-mini full" href="https://www.youtube.com/watch?v=6ys59XZOlWU" target="_blank" rel="noopener">6-Min Quiet Overthinking Mind →</a>' +
+          '<a class="yt-mini" href="https://www.youtube.com/watch?v=OAVlc5FMsR4" target="_blank" rel="noopener">7-Min English Reset →</a>' +
+          '<a class="yt-mini" href="https://www.youtube.com/watch?v=vbJoXOOTEAE" target="_blank" rel="noopener">15-Min Deep Calm →</a>';
+      }
+
       const shareMsg =
-        "Maine Jiwitom Breath Game mein " +
-        timeLabel +
-        " flow kiya — " +
+        "I just released " +
         cleared +
-        " negative thoughts breath-out kiye aur " +
+        " stressful thoughts and took " +
         breaths +
-        " baar JIWITOM breath-in liya (Stage " +
-        stage +
-        ", Score: " +
+        " deep JIWITOM breaths (Clarity Score: " +
         score +
-        "). Try karo: https://jiwitom.com/play";
+        "). Try this calming breath game: https://jiwitom.com/play";
 
       waShareBtn.href = "https://wa.me/?text=" + encodeURIComponent(shareMsg);
       endOverlay.classList.remove("hidden");
@@ -1345,7 +1308,6 @@
       const rawDt = Math.min((now - lastFrame) / 1000, 0.05);
       lastFrame = now;
 
-      // Smoothly transition realm colors
       const targetRealm = REALMS[realmIndex];
       const colorRate = Math.min(1, rawDt * 1.6);
       for (let i = 0; i < 3; i++) {
@@ -1357,12 +1319,9 @@
 
       lungPulse *= Math.pow(0.18, rawDt);
 
-      // Phase 1: Pre-Game Breath-Out Ritual
       if (phase === "prep") {
         prepTimer -= rawDt;
-        if (Math.random() < rawDt * 6) {
-          createExhaleMist(width / 2, height / 2, 2);
-        }
+        if (Math.random() < rawDt * 6) createExhaleMist(width / 2, height / 2, 2);
         if (prepTimer <= 0) {
           phase = "play";
           startAmbientDrone();
@@ -1371,15 +1330,11 @@
         }
       }
 
-      if (slowMoTimer > 0) {
-        slowMoTimer = Math.max(0, slowMoTimer - rawDt);
-      }
+      if (slowMoTimer > 0) slowMoTimer = Math.max(0, slowMoTimer - rawDt);
       const moveDt = slowMoTimer > 0 ? rawDt * 0.25 : rawDt;
 
-      // Phase 2: Active Breath Flow Gameplay
       if (phase === "play") {
         elapsedPlay += rawDt;
-
         if (selectedDuration > 0) {
           timeLeft -= rawDt;
           if (timeLeft <= 0) {
@@ -1397,18 +1352,13 @@
           bannerTimer -= rawDt;
           if (bannerTimer <= 0) {
             const hasGolden = bubbles.some((b) => b.type === "golden");
-            if (hasGolden) {
-              setBanner("Golden JIWITOM — Tap & Breath In", "orb-alert", 2);
-            } else {
-              setBanner("Tap Dark Thought = Breath Out", "", 0);
-            }
+            setBanner(hasGolden ? "Golden JIWITOM — Tap & Breath In" : "Tap Dark Thought = Breath Out", hasGolden ? "orb-alert" : "", hasGolden ? 2 : 0);
           }
         }
 
         spawnTimer -= moveDt;
         if (spawnTimer <= 0 && bubbles.length < 11) {
           spawnBubble(false);
-          // Calm rhythmic spacing suitable for long 15-60 min flow
           const waveGap = 0.88 + 0.22 * Math.sin(elapsedPlay * 0.06);
           spawnTimer = rand(waveGap * 0.78, waveGap * 1.18);
         }
@@ -1420,7 +1370,6 @@
         }
       }
 
-      // Update bubbles
       for (let i = bubbles.length - 1; i >= 0; i--) {
         const b = bubbles[i];
         b.wobblePhase += moveDt * 2.1;
@@ -1428,58 +1377,36 @@
         b.x += (b.vx + Math.sin(b.wobblePhase) * 18) * moveDt;
         b.y += b.vy * moveDt;
         if (b.flash > 0) b.flash -= rawDt;
-
-        if (b.x < b.r + 10) {
-          b.x = b.r + 10;
-          b.vx = Math.abs(b.vx);
-        } else if (b.x > width - b.r - 10) {
-          b.x = width - b.r - 10;
-          b.vx = -Math.abs(b.vx);
-        }
-
-        if (b.y < -b.r - 28) {
-          bubbles.splice(i, 1);
-        }
+        if (b.x < b.r + 10) { b.x = b.r + 10; b.vx = Math.abs(b.vx); }
+        else if (b.x > width - b.r - 10) { b.x = width - b.r - 10; b.vx = -Math.abs(b.vx); }
+        if (b.y < -b.r - 28) bubbles.splice(i, 1);
       }
 
-      // Update exhale mist clouds
       for (let i = mistParticles.length - 1; i >= 0; i--) {
         const m = mistParticles[i];
-        m.x += m.vx * rawDt;
-        m.y += m.vy * rawDt;
-        m.vx *= 0.96;
-        m.vy *= 0.98;
-        m.r += m.grow * rawDt;
-        m.life -= m.decay * rawDt;
+        m.x += m.vx * rawDt; m.y += m.vy * rawDt;
+        m.vx *= 0.96; m.vy *= 0.98;
+        m.r += m.grow * rawDt; m.life -= m.decay * rawDt;
         if (m.life <= 0) mistParticles.splice(i, 1);
       }
 
-      // Update rings
       for (let i = breathRings.length - 1; i >= 0; i--) {
         const ring = breathRings[i];
         ring.r += ring.vr * rawDt;
         ring.alpha -= (ring.mode === "in" ? 0.75 : 1.15) * rawDt;
-        if (ring.alpha <= 0 || ring.r <= 6) {
-          breathRings.splice(i, 1);
-        }
+        if (ring.alpha <= 0 || ring.r <= 6) breathRings.splice(i, 1);
       }
 
-      // Update particles
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
-        p.x += p.vx * rawDt;
-        p.y += p.vy * rawDt;
-        p.vx *= 0.95;
-        p.vy *= 0.95;
-        p.life -= p.decay * rawDt;
+        p.x += p.vx * rawDt; p.y += p.vy * rawDt;
+        p.vx *= 0.95; p.vy *= 0.95; p.life -= p.decay * rawDt;
         if (p.life <= 0) particles.splice(i, 1);
       }
 
-      // Update floating texts
       for (let i = floatTexts.length - 1; i >= 0; i--) {
         const ft = floatTexts[i];
-        ft.y -= 36 * rawDt;
-        ft.life -= 0.95 * rawDt;
+        ft.y -= 36 * rawDt; ft.life -= 0.95 * rawDt;
         if (ft.life <= 0) floatTexts.splice(i, 1);
       }
 
@@ -1495,7 +1422,6 @@
     function draw(t) {
       ctx.clearRect(0, 0, width, height);
 
-      // Evolving Realm Sky Gradient
       const sky = ctx.createLinearGradient(0, 0, 0, height);
       sky.addColorStop(0, "rgb(" + curTop.map(Math.round).join(",") + ")");
       sky.addColorStop(0.55, "rgb(" + curMid.map(Math.round).join(",") + ")");
@@ -1503,7 +1429,6 @@
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, width, height);
 
-      // Ambient Realm Glow + Breath Aura at Bottom
       const auraR = Math.min(width, height) * (0.42 + lungPulse * 0.09 + (slowMoTimer > 0 ? 0.14 : 0));
       const auraGrad = ctx.createRadialGradient(width / 2, height * 0.94, 10, width / 2, height * 0.94, Math.max(40, auraR));
       const accStr = curAcc.map(Math.round).join(",");
@@ -1512,7 +1437,6 @@
       ctx.fillStyle = auraGrad;
       ctx.fillRect(0, 0, width, height);
 
-      // Calm Twinkling Stars
       const starVis = 0.25 + (calmness / 100) * 0.65 + (slowMoTimer > 0 ? 0.25 : 0);
       stars.forEach((s) => {
         const twinkle = 0.35 + 0.65 * Math.sin(t * s.speed + s.phase);
@@ -1523,16 +1447,12 @@
       });
 
       ctx.save();
-      if (shakeTime > 0) {
-        ctx.translate(rand(-3, 3), rand(-3, 3));
-      }
+      if (shakeTime > 0) ctx.translate(rand(-3, 3), rand(-3, 3));
 
-      // Pre-game Breath-Out Ritual Center Visual
       if (phase === "prep") {
         const prog = 1 - Math.max(0, prepTimer) / 3.2;
         const r = 42 + prog * 110;
         const alpha = Math.max(0.15, 1 - prog * 0.75);
-
         ctx.beginPath();
         ctx.arc(width / 2, height / 2, r, 0, Math.PI * 2);
         ctx.strokeStyle = "rgba(255, 168, 130, " + alpha + ")";
@@ -1552,11 +1472,9 @@
 
         ctx.fillStyle = "rgba(243, 244, 242, 0.85)";
         ctx.font = "600 13px -apple-system, BlinkMacSystemFont, sans-serif";
-        const count = Math.max(1, Math.ceil(prepTimer));
-        ctx.fillText("Release tension... " + count, width / 2, height / 2 + 16);
+        ctx.fillText("Release tension... " + Math.max(1, Math.ceil(prepTimer)), width / 2, height / 2 + 16);
       }
 
-      // Exhale Vapor Mist Particles
       mistParticles.forEach((m) => {
         ctx.save();
         const grad = ctx.createRadialGradient(m.x, m.y, 1, m.x, m.y, m.r);
@@ -1569,7 +1487,6 @@
         ctx.restore();
       });
 
-      // Breath Rings
       breathRings.forEach((ring) => {
         ctx.save();
         ctx.beginPath();
@@ -1580,7 +1497,6 @@
         ctx.restore();
       });
 
-      // Slow-Motion Center Inhale Halo
       if (slowMoTimer > 0) {
         const ratio = slowMoTimer / 2.2;
         const r = 34 + ratio * 72;
@@ -1598,10 +1514,8 @@
         ctx.restore();
       }
 
-      // Bubbles
       bubbles.forEach((b) => {
         ctx.save();
-
         if (b.type === "golden") {
           const pulse = Math.sin(b.pulsePhase) * 6;
           ctx.beginPath();
@@ -1632,7 +1546,6 @@
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText(b.label, b.x, b.y - 6);
-
           ctx.font = "700 9px -apple-system, BlinkMacSystemFont, sans-serif";
           ctx.fillText(b.sub, b.x, b.y + 10);
         } else if (b.type === "heavy") {
@@ -1654,7 +1567,6 @@
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText(b.label, b.x, b.y - 5);
-
           ctx.fillStyle = "rgba(255, 195, 175, 0.82)";
           ctx.font = "600 8.8px sans-serif";
           ctx.fillText(b.hp === 2 ? "2x EXHALE" : "1x EXHALE", b.x, b.y + 13);
@@ -1676,11 +1588,9 @@
           ctx.textBaseline = "middle";
           ctx.fillText(b.label, b.x, b.y);
         }
-
         ctx.restore();
       });
 
-      // Spark Particles
       particles.forEach((p) => {
         ctx.save();
         ctx.globalAlpha = Math.max(0, p.life);
@@ -1691,7 +1601,6 @@
         ctx.restore();
       });
 
-      // Floating Texts
       floatTexts.forEach((ft) => {
         ctx.save();
         ctx.globalAlpha = Math.max(0, ft.life);
