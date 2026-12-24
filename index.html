@@ -74,6 +74,7 @@
       font-weight: 700;
       letter-spacing: 0.18em;
       color: var(--gold);
+      white-space: nowrap;
     }
 
     nav {
@@ -84,9 +85,22 @@
       color: var(--muted);
     }
 
+    nav a {
+      white-space: nowrap;
+    }
+
     nav a:hover,
     nav a:focus-visible {
       color: var(--text);
+    }
+
+    nav a.nav-play {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    nav a.nav-play:hover {
+      color: #e8cd93;
     }
 
     /* Sections */
@@ -200,6 +214,17 @@
 
     .btn-ghost:hover {
       border-color: rgba(216, 184, 120, 0.45);
+    }
+
+    .btn-play {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: rgba(216, 184, 120, 0.4);
+    }
+
+    .btn-play:hover {
+      border-color: var(--gold);
+      background: rgba(216, 184, 120, 0.22);
     }
 
     /* Timer Card */
@@ -513,14 +538,16 @@
 
     @media (max-width: 520px) {
       .nav-wrap {
-        padding: 14px 16px;
+        padding: 13px 14px;
+        gap: 10px;
       }
       nav {
-        gap: 12px;
-        font-size: 0.86rem;
+        gap: 10px;
+        font-size: 0.8rem;
       }
       .brand {
-        font-size: 1rem;
+        font-size: 0.92rem;
+        letter-spacing: 0.12em;
       }
     }
   </style>
@@ -535,6 +562,7 @@
         <a href="#videos">Videos</a>
         <a href="#practices">Practices</a>
         <a href="#faq">FAQ</a>
+        <a href="/play" class="nav-play">Play</a>
       </nav>
     </div>
   </header>
@@ -550,6 +578,7 @@
       <div class="hero-actions">
         <a href="#timer" class="btn btn-primary">Start Silent Timer</a>
         <a href="#videos" class="btn btn-ghost">Watch Guided Sessions</a>
+        <a href="/play" class="btn btn-play">Play Mind Game</a>
       </div>
     </section>
 
@@ -738,6 +767,7 @@
     <div class="footer-brand">JIWITOM</div>
     <div>Say Jiwitom. Feel the silence.</div>
     <div class="footer-links">
+      <a href="/play">Mind Game</a>
       <a href="https://www.youtube.com/@jiwitom" target="_blank" rel="noopener">YouTube</a>
       <a href="https://www.instagram.com/jiwitom" target="_blank" rel="noopener">Instagram</a>
       <a href="https://x.com/jiwitom" target="_blank" rel="noopener">X</a>
@@ -792,89 +822,4 @@
     function formatTime(sec) {
       const m = Math.floor(sec / 60);
       const s = sec % 60;
-      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
-    }
-
-    function updateDisplay() {
-      displayEl.textContent = formatTime(remainingSeconds);
-    }
-
-    function stopTimer() {
-      clearInterval(timerId);
-      timerId = null;
-      isRunning = false;
-      startPauseBtn.textContent = "Start";
-    }
-
-    presetBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        presetBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        stopTimer();
-        selectedMinutes = parseInt(btn.dataset.min, 10);
-        remainingSeconds = selectedMinutes * 60;
-        updateDisplay();
-        cueEl.textContent = "Relax your body. Give your mind total freedom.";
-      });
-    });
-
-    startPauseBtn.addEventListener("click", () => {
-      if (isRunning) {
-        stopTimer();
-        cueEl.textContent = "Paused. Take a natural breath.";
-        return;
-      }
-
-      if (remainingSeconds <= 0) {
-        remainingSeconds = selectedMinutes * 60;
-      }
-
-      if (remainingSeconds === selectedMinutes * 60) {
-        playChime();
-      }
-
-      isRunning = true;
-      startPauseBtn.textContent = "Pause";
-      cueEl.textContent = "Observe your breath naturally — do not force.";
-
-      timerId = setInterval(() => {
-        remainingSeconds--;
-        updateDisplay();
-        if (remainingSeconds <= 0) {
-          stopTimer();
-          playChime();
-          cueEl.textContent = "Session complete. Gently return to the room.";
-        }
-      }, 1000);
-    });
-
-    resetBtn.addEventListener("click", () => {
-      stopTimer();
-      remainingSeconds = selectedMinutes * 60;
-      updateDisplay();
-      cueEl.textContent = "Relax your body. Give your mind total freedom.";
-    });
-
-    // Click-to-play YouTube Embeds (fast load on mobile)
-    function loadYouTube(container) {
-      if (container.dataset.loaded) return;
-      const id = container.dataset.id;
-      container.dataset.loaded = "true";
-      container.innerHTML =
-        '<iframe src="https://www.youtube.com/embed/' +
-        id +
-        '?autoplay=1&rel=0" title="Jiwitom Guided Meditation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-    }
-
-    document.querySelectorAll(".video-embed").forEach((el) => {
-      el.addEventListener("click", () => loadYouTube(el));
-      el.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          loadYouTube(el);
-        }
-      });
-    });
-  </script>
-</body>
-</html>
+      return String(m).padStart(2, "0") + ":"
