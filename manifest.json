@@ -1,0 +1,25 @@
+{
+  "name": "Jiwitom Wave",
+  "short_name": "Jiwitom Wave",
+  "description": "Ocean Calm & Infinite Breath Flow by Jiwitom",
+  "start_url": "/play.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060d14",
+  "theme_color": "#060d14",
+  "icons": [
+    {
+      "src": "/jiwitom.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/jiwitom.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
