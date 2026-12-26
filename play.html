@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Jiwitom Wave — Infinite Calm &amp; Breath Flow</title>
-  <meta name="description" content="Play Jiwitom Wave — a minimalist, infinite meditative wave puzzle with adaptive calming soundscapes and guided breathing by Jiwitom." />
-  <meta name="theme-color" content="#0b0b0d" />
+  <title>Jiwitom Wave — Ocean Calm &amp; Infinite Breath Flow</title>
+  <meta name="description" content="Play Jiwitom Wave — an infinite ocean-themed meditative wave puzzle with realistic sea beach soundscapes, adaptive water chimes, and guided breathing by Jiwitom." />
+  <meta name="theme-color" content="#060d14" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #0b0b0d;
-      --bg-soft: #141418;
-      --surface: rgba(20, 20, 24, 0.86);
-      --border: rgba(229, 193, 123, 0.16);
-      --accent: #e5c17b;
-      --accent-glow: #f7dc9c;
-      --accent-dim: rgba(229, 193, 123, 0.25);
-      --text: #f4f1ea;
-      --text-muted: rgba(244, 241, 234, 0.56);
+      --bg: #060d14;
+      --bg-deep: #03070b;
+      --bg-solved: #081821;
+      --border: rgba(232, 198, 130, 0.18);
+      --accent: #e8c682;
+      --accent-glow: #fae5b6;
+      --accent-dim: rgba(232, 198, 130, 0.22);
+      --wave-tint: rgba(110, 198, 201, 0.18);
+      --text: #f3f6f8;
+      --text-muted: rgba(235, 243, 248, 0.58);
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --drawer-w: min(340px, 86vw);
@@ -39,32 +40,33 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 55%, var(--bg-solved) 100%);
       background-color: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
-      transition: background-color 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 1.5s cubic-bezier(0.22, 1, 0.36, 1);
       touch-action: manipulation;
     }
 
-    /* Ambient atmospheric radial wash */
+    /* Ocean Atmospheric Moonlight Wash */
     #ambient-bg {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(circle at 50% 42%, var(--accent-dim) 0%, transparent 58%),
-        radial-gradient(circle at 50% 100%, rgba(0,0,0,0.65) 0%, transparent 65%);
-      opacity: 0.42;
-      transition: opacity 1.4s ease, background 1.4s ease;
+        radial-gradient(circle at 50% 28%, var(--accent-dim) 0%, transparent 56%),
+        radial-gradient(ellipse at 50% 95%, var(--wave-tint) 0%, transparent 62%);
+      opacity: 0.55;
+      transition: opacity 1.5s ease, background 1.5s ease;
     }
 
     #ambient-bg.solved {
-      opacity: 0.72;
+      opacity: 0.92;
     }
 
-    /* Background stardust canvas */
-    #particle-canvas {
+    /* Living Ocean Waves & Bioluminescent Mist Canvas */
+    #ocean-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -73,7 +75,7 @@
       z-index: 1;
     }
 
-    /* Main puzzle canvas */
+    /* Main Interactive Wave Puzzle & Water Ripple Canvas */
     #game-canvas {
       position: fixed;
       inset: 0;
@@ -83,30 +85,31 @@
       cursor: pointer;
     }
 
-    /* Level transition ripple overlay */
+    /* Tide Transition Ripple Overlay */
     #ripple-overlay {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 25;
+      z-index: 24;
       overflow: hidden;
     }
+
     .transition-ripple {
       position: absolute;
       border-radius: 50%;
       transform: translate(-50%, -50%) scale(0);
-      opacity: 0.95;
+      opacity: 0.96;
       will-change: transform, opacity;
       transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.95s ease;
     }
 
-    /* Top Minimal Bar */
+    /* Minimal Crisp Top Navigation (Always Visible Above Entry Screen) */
     .top-bar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      z-index: 15;
+      z-index: 22;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -126,16 +129,17 @@
 
     .brand-mark {
       font-family: var(--font-serif);
-      font-size: 1.25rem;
-      letter-spacing: 0.22em;
+      font-size: 1.28rem;
+      letter-spacing: 0.24em;
       font-weight: 600;
-      color: var(--accent);
+      color: var(--accent-glow);
       text-decoration: none;
-      transition: color 1s ease;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+      transition: color 1.2s ease;
     }
 
     .stage-pill {
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--text-muted);
@@ -156,13 +160,13 @@
     }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(15, 15, 19, 0.55);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(8, 17, 25, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       color: var(--text);
       display: grid;
       place-items: center;
@@ -177,6 +181,7 @@
 
     .icon-btn:hover {
       border-color: var(--accent);
+      background: rgba(14, 28, 40, 0.78);
     }
 
     .icon-btn svg {
@@ -189,7 +194,7 @@
       stroke-linejoin: round;
     }
 
-    /* Clean Premium Entry Screen */
+    /* Serene Ocean Entry Screen (Translucent so Living Sea Shows Beneath) */
     #entry-screen {
       position: fixed;
       inset: 0;
@@ -200,8 +205,8 @@
       justify-content: center;
       padding: 28px;
       text-align: center;
-      background: radial-gradient(circle at 50% 45%, rgba(229, 193, 123, 0.09) 0%, rgba(11, 11, 13, 0.96) 62%);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      background: radial-gradient(circle at 50% 42%, rgba(8, 22, 34, 0.38) 0%, rgba(4, 9, 15, 0.72) 78%);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #entry-screen.hidden {
@@ -212,58 +217,59 @@
 
     .wave-emblem-wrap {
       position: relative;
-      width: 148px;
-      height: 92px;
+      width: 156px;
+      height: 94px;
       display: grid;
       place-items: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .wave-aura {
       position: absolute;
-      width: 130px;
-      height: 130px;
+      width: 144px;
+      height: 144px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(229, 193, 123, 0.22) 0%, transparent 70%);
-      animation: breatheAura 5.6s ease-in-out infinite;
+      background: radial-gradient(circle, rgba(232, 198, 130, 0.24) 0%, rgba(110, 198, 201, 0.10) 48%, transparent 72%);
+      animation: breatheAura 6s ease-in-out infinite;
     }
 
     @keyframes breatheAura {
-      0%, 100% { transform: scale(0.88); opacity: 0.55; }
+      0%, 100% { transform: scale(0.86); opacity: 0.55; }
       50% { transform: scale(1.18); opacity: 1; }
     }
 
     .wave-logo-svg {
-      width: 132px;
-      height: 76px;
+      width: 138px;
+      height: 80px;
       position: relative;
       z-index: 1;
-      filter: drop-shadow(0 0 18px rgba(229, 193, 123, 0.45));
-      animation: floatLogo 5.6s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px rgba(232, 198, 130, 0.45));
+      animation: floatLogo 6s ease-in-out infinite;
     }
 
     @keyframes floatLogo {
       0%, 100% { transform: translateY(0px) scale(0.98); }
-      50% { transform: translateY(-4px) scale(1.02); }
+      50% { transform: translateY(-5px) scale(1.02); }
     }
 
     .entry-welcome {
       font-size: 0.72rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: #82d5d4;
       margin-bottom: 10px;
       min-height: 16px;
     }
 
     .entry-title {
       font-family: var(--font-serif);
-      font-size: clamp(2.35rem, 8vw, 3.2rem);
+      font-size: clamp(2.5rem, 8.5vw, 3.4rem);
       font-weight: 500;
       letter-spacing: 0.04em;
-      line-height: 1.1;
+      line-height: 1.08;
       color: var(--text);
       margin-bottom: 12px;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.45);
     }
 
     .entry-sub {
@@ -271,30 +277,30 @@
       font-weight: 300;
       color: var(--text-muted);
       letter-spacing: 0.02em;
-      max-width: 280px;
+      max-width: 276px;
       line-height: 1.6;
-      margin-bottom: 38px;
+      margin-bottom: 36px;
     }
 
     .primary-btn {
       border: none;
       border-radius: 999px;
-      padding: 15px 40px;
+      padding: 15px 42px;
       font-family: var(--font-sans);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #0b0b0d;
-      background: linear-gradient(135deg, #f3d79b 0%, #d8ae5e 100%);
-      box-shadow: 0 10px 34px rgba(229, 193, 123, 0.26);
+      color: #071018;
+      background: linear-gradient(135deg, #f7dfaa 0%, #dfb462 100%);
+      box-shadow: 0 10px 36px rgba(232, 198, 130, 0.30);
       cursor: pointer;
       transition: transform 0.25s ease, box-shadow 0.3s ease;
     }
 
     .primary-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 14px 40px rgba(229, 193, 123, 0.36);
+      box-shadow: 0 14px 44px rgba(232, 198, 130, 0.42);
     }
 
     .primary-btn:active {
@@ -303,14 +309,14 @@
 
     .entry-foot {
       position: absolute;
-      bottom: max(24px, env(safe-area-inset-bottom));
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
+      bottom: max(26px, env(safe-area-inset-bottom));
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(244, 241, 234, 0.32);
+      color: rgba(235, 243, 248, 0.42);
     }
 
-    /* Subtle Bottom Hint (Tutorial + Post-Solve Prompt) */
+    /* Subtle Bottom Prompt */
     #bottom-prompt {
       position: fixed;
       left: 0;
@@ -336,19 +342,19 @@
       padding: 11px 24px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(12, 12, 16, 0.65);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      font-size: 0.82rem;
-      letter-spacing: 0.12em;
+      background: rgba(6, 15, 24, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-glow);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-      animation: softPulse 2.8s ease-in-out infinite;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+      animation: softPulse 3s ease-in-out infinite;
     }
 
     @keyframes softPulse {
-      0%, 100% { opacity: 0.78; transform: scale(1); }
+      0%, 100% { opacity: 0.8; transform: scale(1); }
       50% { opacity: 1; transform: scale(1.03); }
     }
 
@@ -357,7 +363,7 @@
       background: none;
       border: none;
       font-family: var(--font-sans);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--text-muted);
@@ -368,14 +374,14 @@
     }
 
     .prompt-skip.show {
-      opacity: 0.75;
+      opacity: 0.78;
     }
 
     .prompt-skip:hover {
       color: var(--text);
     }
 
-    /* Guided Breath Overlay */
+    /* Guided Ocean Breath Overlay */
     #breath-overlay {
       position: fixed;
       inset: 0;
@@ -384,12 +390,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: rgba(8, 8, 12, 0.62);
+      background: rgba(4, 11, 18, 0.56);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #breath-overlay.active {
@@ -399,8 +405,8 @@
 
     .breath-stage {
       position: relative;
-      width: 240px;
-      height: 240px;
+      width: 244px;
+      height: 244px;
       display: grid;
       place-items: center;
       margin-bottom: 24px;
@@ -408,11 +414,11 @@
 
     .breath-ring-outer {
       position: absolute;
-      width: 220px;
-      height: 220px;
+      width: 224px;
+      height: 224px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      opacity: 0.45;
+      opacity: 0.48;
     }
 
     .breath-orb {
@@ -420,10 +426,10 @@
       width: 112px;
       height: 112px;
       border-radius: 50%;
-      background: radial-gradient(circle, var(--accent-glow) 0%, var(--accent-dim) 58%, transparent 74%);
+      background: radial-gradient(circle, var(--accent-glow) 0%, var(--accent-dim) 56%, transparent 74%);
       border: 1.5px solid var(--accent);
-      box-shadow: 0 0 50px var(--accent-dim);
-      transform: scale(0.72);
+      box-shadow: 0 0 56px var(--accent-dim);
+      transform: scale(0.7);
       will-change: transform, opacity;
     }
 
@@ -431,7 +437,7 @@
       position: relative;
       z-index: 2;
       font-family: var(--font-serif);
-      font-size: 3.4rem;
+      font-size: 3.5rem;
       font-weight: 500;
       color: var(--text);
       line-height: 1;
@@ -444,7 +450,6 @@
       text-transform: uppercase;
       color: var(--accent-glow);
       margin-bottom: 8px;
-      transition: opacity 0.4s ease;
     }
 
     .breath-sub {
@@ -456,8 +461,8 @@
     .breath-skip-btn {
       position: absolute;
       bottom: max(28px, env(safe-area-inset-bottom));
-      background: none;
-      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(6, 15, 24, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 999px;
       color: var(--text-muted);
       font-family: var(--font-sans);
@@ -474,7 +479,7 @@
       border-color: var(--accent);
     }
 
-    /* Right-Edge Slide Handle */
+    /* Right-Edge Sanctuary Slide Handle */
     #drawer-handle {
       position: fixed;
       right: 0;
@@ -484,16 +489,16 @@
       width: 24px;
       height: 76px;
       border-radius: 16px 0 0 16px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-right: none;
-      background: rgba(16, 16, 20, 0.76);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(7, 17, 26, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.35);
+      box-shadow: -4px 0 22px rgba(0, 0, 0, 0.35);
       transition: right 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
     }
 
@@ -503,7 +508,7 @@
       height: 26px;
       border-radius: 99px;
       background: var(--accent);
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
     #drawer-handle.open {
@@ -515,9 +520,9 @@
       position: fixed;
       inset: 0;
       z-index: 29;
-      background: rgba(0, 0, 0, 0.56);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(2, 6, 11, 0.58);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.38s ease;
@@ -528,7 +533,7 @@
       pointer-events: auto;
     }
 
-    /* Jiwitom Sanctuary Side Bar */
+    /* Jiwitom Ocean Sanctuary Side Bar */
     #side-drawer {
       position: fixed;
       top: 0;
@@ -536,16 +541,16 @@
       bottom: 0;
       width: var(--drawer-w);
       z-index: 30;
-      background: rgba(13, 13, 17, 0.96);
-      border-left: 1px solid var(--border);
-      box-shadow: -14px 0 44px rgba(0, 0, 0, 0.65);
+      background: linear-gradient(180deg, rgba(7, 15, 24, 0.97) 0%, rgba(5, 11, 18, 0.98) 100%);
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: -14px 0 48px rgba(0, 0, 0, 0.65);
       transform: translateX(102%);
       transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
       overflow-y: auto;
       padding: max(20px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
-      gap: 14px;
+      gap: 13px;
     }
 
     #side-drawer.open {
@@ -556,22 +561,22 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 6px;
+      padding-bottom: 4px;
     }
 
     .drawer-brand {
       font-family: var(--font-serif);
       font-size: 1.15rem;
       letter-spacing: 0.18em;
-      color: var(--accent);
+      color: var(--accent-glow);
     }
 
     .drawer-close {
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.1);
-      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
       color: var(--text-muted);
       font-size: 1.1rem;
       cursor: pointer;
@@ -580,14 +585,14 @@
     }
 
     .d-card {
-      background: rgba(255, 255, 255, 0.032);
+      background: rgba(255, 255, 255, 0.035);
       border: 1px solid rgba(255, 255, 255, 0.075);
       border-radius: 16px;
       padding: 14px;
     }
 
     .d-label {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--text-muted);
@@ -614,7 +619,7 @@
     }
 
     .player-name-display {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 600;
       color: var(--text);
       white-space: nowrap;
@@ -628,12 +633,12 @@
     }
 
     .edit-name-btn {
-      background: rgba(229, 193, 123, 0.12);
+      background: rgba(232, 198, 130, 0.12);
       border: 1px solid var(--border);
-      color: var(--accent);
+      color: var(--accent-glow);
       border-radius: 999px;
       padding: 5px 11px;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
@@ -652,7 +657,7 @@
 
     .name-input {
       flex: 1;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.42);
       border: 1px solid var(--accent);
       border-radius: 10px;
       padding: 8px 10px;
@@ -666,7 +671,7 @@
 
     .name-save-btn {
       background: var(--accent);
-      color: #0b0b0d;
+      color: #060d14;
       border: none;
       border-radius: 10px;
       padding: 0 13px;
@@ -707,7 +712,7 @@
     }
 
     .stat-box {
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(0, 0, 0, 0.24);
       border: 1px solid rgba(255, 255, 255, 0.05);
       border-radius: 12px;
       padding: 10px 6px;
@@ -760,7 +765,7 @@
     .streak-dot.done {
       background: var(--accent);
       border-color: var(--accent-glow);
-      color: #0b0b0d;
+      color: #060d14;
       font-weight: 700;
     }
 
@@ -775,7 +780,7 @@
 
     /* YouTube Meditation Hub Card */
     .yt-card {
-      background: linear-gradient(145deg, rgba(229, 193, 123, 0.09), rgba(20, 20, 25, 0.6));
+      background: linear-gradient(145deg, rgba(110, 198, 201, 0.08), rgba(232, 198, 130, 0.07));
       border: 1px solid var(--border);
     }
 
@@ -792,7 +797,7 @@
       border-radius: 50%;
       object-fit: cover;
       border: 1.5px solid var(--accent);
-      background: #141418;
+      background: #0c1722;
       flex-shrink: 0;
     }
 
@@ -832,8 +837,8 @@
     }
 
     .yt-btn-primary {
-      background: linear-gradient(135deg, #f3d79b 0%, #d8ae5e 100%);
-      color: #0b0b0d;
+      background: linear-gradient(135deg, #f7dfaa 0%, #dfb462 100%);
+      color: #060d14;
       font-weight: 600;
     }
 
@@ -876,7 +881,7 @@
     }
 
     .pace-btn.active {
-      background: rgba(229, 193, 123, 0.14);
+      background: rgba(232, 198, 130, 0.14);
       border-color: var(--accent);
       color: var(--accent-glow);
     }
@@ -929,7 +934,7 @@
 
     .switch.on::after {
       transform: translateX(18px);
-      background: #0b0b0d;
+      background: #060d14;
     }
 
     .drawer-footer-link {
@@ -939,7 +944,7 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -947,15 +952,15 @@
 </head>
 <body>
   <div id="ambient-bg"></div>
-  <canvas id="particle-canvas"></canvas>
+  <canvas id="ocean-canvas"></canvas>
   <canvas id="game-canvas"></canvas>
   <div id="ripple-overlay"></div>
 
-  <!-- Minimal Top Navigation -->
+  <!-- Minimal Crisp Top Navigation -->
   <header class="top-bar">
     <div class="brand-cluster">
       <a href="index.html" class="brand-mark">JIWITOM</a>
-      <div id="stage-pill" class="stage-pill">Wave 01 &middot; Golden Dusk</div>
+      <div id="stage-pill" class="stage-pill">Wave 01 &middot; Moonlit Gold Tide</div>
     </div>
     <div class="top-actions">
       <button id="top-sound-btn" class="icon-btn" aria-label="Toggle Sound" title="Toggle Sound">
@@ -979,43 +984,41 @@
     </div>
   </header>
 
-  <!-- Clean Premium Entry Screen -->
+  <!-- Clean Ocean Entry Screen -->
   <section id="entry-screen">
     <div class="wave-emblem-wrap">
       <div class="wave-aura"></div>
-      <!-- Custom Original Jiwitom Wave Infinity Emblem -->
+      <!-- Custom Original Jiwitom Ocean Wave Infinity Emblem -->
       <svg class="wave-logo-svg" viewBox="0 0 160 88" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="jwGold" x1="10" y1="44" x2="150" y2="44" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#c99b49" />
-            <stop offset="50%" stop-color="#f8e1a6" />
-            <stop offset="100%" stop-color="#c99b49" />
+          <linearGradient id="jwOceanGold" x1="12" y1="44" x2="148" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#87d7d6" />
+            <stop offset="32%" stop-color="#f8e3b0" />
+            <stop offset="68%" stop-color="#e5bd72" />
+            <stop offset="100%" stop-color="#87d7d6" />
           </linearGradient>
         </defs>
-        <!-- Outer fluid wave loop -->
         <path d="M44 20C24 20 14 31 14 44C14 57 24 68 44 68C64 68 74 44 80 44C86 44 96 20 116 20C136 20 146 31 146 44C146 57 136 68 116 68C96 68 86 44 80 44C74 44 64 20 44 20Z"
-              stroke="url(#jwGold)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-        <!-- Inner delicate wave shimmer -->
+              stroke="url(#jwOceanGold)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
         <path d="M44 28C30 28 22 35 22 44C22 53 30 60 44 60C58 60 72 44 80 44C88 44 102 28 116 28C130 28 138 35 138 44C138 53 130 60 116 60"
-              stroke="url(#jwGold)" stroke-width="1.3" stroke-linecap="round" opacity="0.5" />
-        <!-- Center stillness pearl -->
-        <circle cx="80" cy="44" r="4" fill="#f8e1a6" />
+              stroke="url(#jwOceanGold)" stroke-width="1.35" stroke-linecap="round" opacity="0.52" />
+        <circle cx="80" cy="44" r="3.8" fill="#fae8be" />
       </svg>
     </div>
-    <div id="entry-welcome" class="entry-welcome">Mind &middot; Breath &middot; Silence</div>
+    <div id="entry-welcome" class="entry-welcome">Ocean &middot; Breath &middot; Silence</div>
     <h1 class="entry-title">Jiwitom Wave</h1>
-    <p class="entry-sub">Connect the flow. Take one slow breath.</p>
-    <button id="start-btn" class="primary-btn">Begin Calm</button>
-    <div class="entry-foot">Endless Flow &middot; Zero Pressure</div>
+    <p class="entry-sub">Connect the tide. Breathe with the ocean.</p>
+    <button id="start-btn" class="primary-btn">Enter the Ocean</button>
+    <div class="entry-foot">Endless Waves &middot; Sea Soundscape</div>
   </section>
 
   <!-- Minimal Bottom Prompt -->
   <div id="bottom-prompt">
     <div id="prompt-pill" class="prompt-pill">Tap any piece to connect</div>
-    <button id="prompt-skip" class="prompt-skip">Skip breath &rarr;</button>
+    <button id="prompt-skip" class="prompt-skip">Next wave &rarr;</button>
   </div>
 
-  <!-- Guided Breath Overlay -->
+  <!-- Guided Ocean Breath Overlay -->
   <section id="breath-overlay" aria-live="polite">
     <div class="breath-stage">
       <div class="breath-ring-outer"></div>
@@ -1023,15 +1026,15 @@
       <div id="breath-count" class="breath-count">1</div>
     </div>
     <div id="breath-label" class="breath-label">Breathe In</div>
-    <div id="breath-sub" class="breath-sub">Follow the gentle wave</div>
+    <div id="breath-sub" class="breath-sub">Rise with the gentle tide</div>
     <button id="breath-skip-btn" class="breath-skip-btn">Next Wave &rarr;</button>
   </section>
 
   <!-- Right-Edge Sanctuary Slide Handle -->
-  <button id="drawer-handle" aria-label="Open Jiwitom Sanctuary Panel" title="Open Sanctuary"></button>
+  <button id="drawer-handle" aria-label="Open Jiwitom Sanctuary" title="Open Sanctuary"></button>
   <div id="drawer-backdrop"></div>
 
-  <!-- Jiwitom Sanctuary Side Bar -->
+  <!-- Jiwitom Ocean Sanctuary Side Bar -->
   <aside id="side-drawer" aria-label="Jiwitom Sanctuary">
     <div class="drawer-head">
       <span class="drawer-brand">JIWITOM WAVE</span>
@@ -1040,11 +1043,11 @@
 
     <!-- Player Name & Calm Rank -->
     <div class="d-card">
-      <div class="d-label"><span>Your Sanctuary</span><span id="realm-badge">Golden Dusk</span></div>
+      <div class="d-label"><span>Your Sanctuary</span><span id="realm-badge">Moonlit Gold Tide</span></div>
       <div class="profile-row" id="profile-display-row">
         <div class="profile-name-wrap">
           <div id="player-name" class="player-name-display">Peace Seeker</div>
-          <div id="player-rank" class="player-rank">Stillness Beginner</div>
+          <div id="player-rank" class="player-rank">Shoreline Beginner</div>
         </div>
         <button id="edit-name-btn" class="edit-name-btn">Edit Name</button>
       </div>
@@ -1057,13 +1060,13 @@
       </div>
       <div class="progress-meta">
         <span id="rank-current-meta">0 waves</span>
-        <span id="rank-next-meta">Next: Flow Keeper (5)</span>
+        <span id="rank-next-meta">Next: Tide Listener (5)</span>
       </div>
     </div>
 
     <!-- Live Calm Score & Stats -->
     <div class="d-card">
-      <div class="d-label"><span>Calm Journey</span><span id="streak-badge">1-Day Streak</span></div>
+      <div class="d-label"><span>Ocean Journey</span><span id="streak-badge">1-Day Streak</span></div>
       <div class="stats-grid">
         <div class="stat-box">
           <div id="stat-waves" class="stat-val">0</div>
@@ -1090,15 +1093,13 @@
     <div class="d-card yt-card">
       <div class="d-label"><span>Go Deeper</span><span>YouTube</span></div>
       <div class="yt-header">
-        <img src="jiwitom.png" alt="Jiwitom" class="yt-avatar"
-             onerror="this.style.display='none';" />
+        <img src="jiwitom.png" alt="Jiwitom" class="yt-avatar" onerror="this.style.display='none';" />
         <div class="yt-info">
           <h4>Jiwitom Meditation</h4>
-          <p>Ready for deeper silence? Continue with guided breathwork &amp; open-eye sessions.</p>
+          <p>Carry this stillness into guided beach &amp; open-eye meditation sessions.</p>
         </div>
       </div>
       <div class="yt-links">
-        <!-- Tip: You can replace any URL below with a specific YouTube video link anytime -->
         <a href="https://www.youtube.com/@jiwitom" target="_blank" rel="noopener noreferrer" class="yt-btn yt-btn-primary">
           <span>Open Jiwitom YouTube</span>
           <span>&rarr;</span>
@@ -1133,21 +1134,25 @@
       </div>
     </div>
 
-    <!-- Sound & Sensory Controls -->
+    <!-- Layered Ocean Soundscape Controls -->
     <div class="d-card">
-      <div class="d-label"><span>Atmosphere</span><span>Audio</span></div>
+      <div class="d-label"><span>Ocean Soundscape</span><span>Audio</span></div>
       <div class="toggle-list">
         <div class="toggle-row">
-          <span>Ambient Wave Drone</span>
-          <button id="toggle-ambient" class="switch on" aria-label="Toggle Ambient Drone"></button>
+          <span>Sea Beach Waves</span>
+          <button id="toggle-ocean" class="switch on" aria-label="Toggle Sea Beach Waves"></button>
         </div>
         <div class="toggle-row">
-          <span>Tap &amp; Breath Chimes</span>
-          <button id="toggle-sfx" class="switch on" aria-label="Toggle Tap and Breath Chimes"></button>
+          <span>Deep Harmonic Pad</span>
+          <button id="toggle-ambient" class="switch on" aria-label="Toggle Harmonic Pad"></button>
+        </div>
+        <div class="toggle-row">
+          <span>Water Drop Chimes</span>
+          <button id="toggle-sfx" class="switch on" aria-label="Toggle Water Chimes"></button>
         </div>
         <div class="toggle-row">
           <span>Gentle Touch Haptics</span>
-          <button id="toggle-haptics" class="switch on" aria-label="Toggle Haptics"></button>
+          <button id="toggle-haptics" class="switch on" aria-label="Toggle Touch Haptics"></button>
         </div>
       </div>
     </div>
@@ -1160,110 +1165,140 @@
       'use strict';
 
       /* =========================================================
-         1. PSYCHOLOGICAL COLOR & HARMONIC REALMS (10 Infinite Realms)
-         Each realm pairs eye-soothing dark luxury colors with its
-         own calming musical scale & root drone frequency (432Hz-inspired).
+         1. 10 OCEAN PSYCHOLOGICAL REALMS (Infinite Cycle)
+         Deep eye-soothing sea palettes paired with 432Hz-tuned
+         pentatonic scales & distinct ocean surf textures.
       ========================================================= */
       const REALMS = [
         {
-          name: 'Golden Dusk',
-          bg: '#0b0b0d',
-          solvedBg: '#12100a',
-          accent: '#e5c17b',
-          glow: '#f9e3ad',
-          dim: 'rgba(229, 193, 123, 0.22)',
-          root: 108.0, // A2 @ 432Hz tuning
+          name: 'Moonlit Gold Tide',
+          bgDeep: '#04090f',
+          bg: '#07111a',
+          solvedBg: '#0b1c26',
+          accent: '#e8c682',
+          glow: '#fae6b8',
+          dim: 'rgba(232, 198, 130, 0.22)',
+          waveColors: ['rgba(110, 198, 201, 0.14)', 'rgba(232, 198, 130, 0.12)', 'rgba(62, 146, 168, 0.16)'],
+          root: 108.0,
+          surfFreq: 380,
           scale: [216, 243, 272.14, 324, 364.5, 432, 486, 544.28]
         },
         {
-          name: 'Midnight Ocean',
-          bg: '#071119',
-          solvedBg: '#091a24',
-          accent: '#78c9c4',
-          glow: '#baf0ec',
-          dim: 'rgba(120, 201, 196, 0.22)',
-          root: 96.22, // G2
+          name: 'Bioluminescent Bay',
+          bgDeep: '#030b12',
+          bg: '#051521',
+          solvedBg: '#082233',
+          accent: '#72d8d5',
+          glow: '#bdf7f5',
+          dim: 'rgba(114, 216, 213, 0.24)',
+          waveColors: ['rgba(114, 216, 213, 0.16)', 'rgba(56, 168, 189, 0.14)', 'rgba(189, 247, 245, 0.09)'],
+          root: 96.22,
+          surfFreq: 420,
           scale: [192.43, 216, 243, 288.65, 324, 384.87, 432, 486]
         },
         {
-          name: 'Forest Silence',
-          bg: '#0a140f',
-          solvedBg: '#0d1d15',
-          accent: '#8ec49c',
-          glow: '#c5edd0',
-          dim: 'rgba(142, 196, 156, 0.22)',
-          root: 128.43, // C3
+          name: 'Emerald Lagoon',
+          bgDeep: '#030e0d',
+          bg: '#061a18',
+          solvedBg: '#0a2924',
+          accent: '#82d4b0',
+          glow: '#c6f5df',
+          dim: 'rgba(130, 212, 176, 0.22)',
+          waveColors: ['rgba(130, 212, 176, 0.15)', 'rgba(64, 158, 138, 0.15)', 'rgba(198, 245, 223, 0.09)'],
+          root: 128.43,
+          surfFreq: 360,
           scale: [256.87, 288.65, 324, 384.87, 432, 513.74, 577.3, 648]
         },
         {
-          name: 'Twilight Lotus',
-          bg: '#120c17',
-          solvedBg: '#1a1122',
-          accent: '#c3a4de',
-          glow: '#e6d3f7',
-          dim: 'rgba(195, 164, 222, 0.22)',
-          root: 121.5, // B2
+          name: 'Twilight Shoreline',
+          bgDeep: '#070914',
+          bg: '#0c1022',
+          solvedBg: '#121833',
+          accent: '#adb9ef',
+          glow: '#dce2ff',
+          dim: 'rgba(173, 185, 239, 0.22)',
+          waveColors: ['rgba(134, 150, 226, 0.15)', 'rgba(92, 114, 194, 0.14)', 'rgba(220, 226, 255, 0.08)'],
+          root: 121.5,
+          surfFreq: 340,
           scale: [243, 272.14, 305.47, 364.5, 407.75, 486, 544.28, 610.94]
         },
         {
-          name: 'Moonlit Slate',
-          bg: '#0c121b',
-          solvedBg: '#101a28',
-          accent: '#98b8db',
-          glow: '#cde2f8',
-          dim: 'rgba(152, 184, 219, 0.22)',
-          root: 114.42, // Bb2
-          scale: [228.84, 256.87, 288.65, 343.26, 384.87, 457.68, 513.74, 577.3]
-        },
-        {
-          name: 'Warm Amber Earth',
-          bg: '#140f0b',
-          solvedBg: '#1f160f',
-          accent: '#e0a572',
-          glow: '#f7cfa9',
-          dim: 'rgba(224, 165, 114, 0.22)',
-          root: 144.32, // D3
+          name: 'Sunset Coral Sea',
+          bgDeep: '#0e0a0e',
+          bg: '#161119',
+          solvedBg: '#221824',
+          accent: '#e7ae8b',
+          glow: '#fcd4bb',
+          dim: 'rgba(231, 174, 139, 0.22)',
+          waveColors: ['rgba(231, 174, 139, 0.14)', 'rgba(146, 112, 168, 0.14)', 'rgba(252, 212, 187, 0.08)'],
+          root: 144.32,
+          surfFreq: 400,
           scale: [288.65, 324, 364.5, 432, 486, 577.3, 648, 729]
         },
         {
-          name: 'Aurora Jade',
-          bg: '#071516',
-          solvedBg: '#0a2022',
-          accent: '#6cc9b9',
-          glow: '#b1f2e6',
-          dim: 'rgba(108, 201, 185, 0.22)',
-          root: 162.0, // E3
+          name: 'Deep Pacific Night',
+          bgDeep: '#030811',
+          bg: '#061020',
+          solvedBg: '#0a1b33',
+          accent: '#8ec4e8',
+          glow: '#c9e7fc',
+          dim: 'rgba(142, 196, 232, 0.22)',
+          waveColors: ['rgba(142, 196, 232, 0.15)', 'rgba(64, 128, 182, 0.15)', 'rgba(201, 231, 252, 0.08)'],
+          root: 114.42,
+          surfFreq: 320,
+          scale: [228.84, 256.87, 288.65, 343.26, 384.87, 457.68, 513.74, 577.3]
+        },
+        {
+          name: 'Sacred Pearl Cove',
+          bgDeep: '#050d0f',
+          bg: '#0a171a',
+          solvedBg: '#102429',
+          accent: '#e2d3b3',
+          glow: '#f7eed9',
+          dim: 'rgba(226, 211, 179, 0.22)',
+          waveColors: ['rgba(116, 184, 186, 0.14)', 'rgba(226, 211, 179, 0.12)', 'rgba(247, 238, 217, 0.08)'],
+          root: 108.0,
+          surfFreq: 370,
+          scale: [216, 243, 288.65, 324, 364.5, 432, 486, 577.3]
+        },
+        {
+          name: 'Aurora Surf',
+          bgDeep: '#030f12',
+          bg: '#051a20',
+          solvedBg: '#082931',
+          accent: '#6edbc4',
+          glow: '#bbf9ec',
+          dim: 'rgba(110, 219, 196, 0.23)',
+          waveColors: ['rgba(110, 219, 196, 0.16)', 'rgba(58, 152, 168, 0.15)', 'rgba(187, 249, 236, 0.08)'],
+          root: 162.0,
+          surfFreq: 430,
           scale: [243, 288.65, 324, 364.5, 432, 486, 577.3, 648]
         },
         {
-          name: 'Velvet Rose Night',
-          bg: '#160d11',
-          solvedBg: '#221319',
-          accent: '#db9ca9',
-          glow: '#f5cbd4',
-          dim: 'rgba(219, 156, 169, 0.22)',
+          name: 'Velvet Starlight Sea',
+          bgDeep: '#0b0812',
+          bg: '#130e20',
+          solvedBg: '#1d1531',
+          accent: '#cca8e3',
+          glow: '#ebd7f9',
+          dim: 'rgba(204, 168, 227, 0.22)',
+          waveColors: ['rgba(176, 138, 214, 0.14)', 'rgba(104, 126, 196, 0.14)', 'rgba(235, 215, 249, 0.08)'],
           root: 108.0,
+          surfFreq: 350,
           scale: [216, 256.87, 288.65, 324, 384.87, 432, 513.74, 577.3]
         },
         {
-          name: 'Starlight Indigo',
-          bg: '#090c1a',
-          solvedBg: '#0f142b',
-          accent: '#97a4ea',
-          glow: '#cbd3fc',
-          dim: 'rgba(151, 164, 234, 0.22)',
+          name: 'Golden Horizon',
+          bgDeep: '#060a0e',
+          bg: '#0b1218',
+          solvedBg: '#151c20',
+          accent: '#ecc87b',
+          glow: '#fcebbf',
+          dim: 'rgba(236, 200, 123, 0.24)',
+          waveColors: ['rgba(236, 200, 123, 0.14)', 'rgba(84, 156, 174, 0.14)', 'rgba(252, 235, 191, 0.09)'],
           root: 128.43,
-          scale: [256.87, 288.65, 343.26, 384.87, 457.68, 513.74, 577.3, 686.52]
-        },
-        {
-          name: 'Sacred Bronze',
-          bg: '#100e0a',
-          solvedBg: '#1b170f',
-          accent: '#d6be8a',
-          glow: '#f2e2bc',
-          dim: 'rgba(214, 190, 138, 0.22)',
-          root: 108.0,
-          scale: [216, 243, 288.65, 324, 364.5, 432, 486, 577.3]
+          surfFreq: 390,
+          scale: [256.87, 288.65, 324, 384.87, 432, 513.74, 577.3, 648]
         }
       ];
 
@@ -1274,16 +1309,16 @@
       };
 
       const RANKS = [
-        { min: 0, title: 'Stillness Beginner' },
-        { min: 5, title: 'Flow Keeper' },
-        { min: 15, title: 'Wave Listener' },
-        { min: 35, title: 'Calm Architect' },
-        { min: 70, title: 'Deep Horizon' },
-        { min: 120, title: 'Silent Master' }
+        { min: 0, title: 'Shoreline Beginner' },
+        { min: 5, title: 'Tide Listener' },
+        { min: 15, title: 'Wave Keeper' },
+        { min: 35, title: 'Calm Navigator' },
+        { min: 70, title: 'Deep Ocean Flow' },
+        { min: 120, title: 'Horizon Master' }
       ];
 
       /* =========================================================
-         2. PERSISTENT SANCTUARY STORAGE (No Login Needed)
+         2. PERSISTENT SANCTUARY STORAGE (Zero Login Friction)
       ========================================================= */
       const STORE_KEY = 'jiwitom_wave_v1';
       function getTodayKey() {
@@ -1300,6 +1335,7 @@
           calmSeconds: 0,
           daysPlayed: [getTodayKey()],
           pace: 'gentle',
+          oceanOn: true,
           ambientOn: true,
           sfxOn: true,
           hapticsOn: true,
@@ -1344,20 +1380,76 @@
       }
 
       /* =========================================================
-         3. ADAPTIVE GENERATIVE SOUND ENGINE (Web Audio API)
+         3. STUDIO-GRADE OCEAN & SEA BEACH AUDIO ENGINE (Web Audio API)
+         - Procedural Stereo Convolution Reverb (lush spa acoustic space)
+         - Dual-layer Realistic Sea Beach Surf (rolling swell + shoreline foam)
+         - Warm 432Hz-tuned Breathing Harmonic Pad
+         - Liquid Water-Drop + Kalimba Tap Notes (melodic pentatonic flow)
+         - Blissful Ocean Harp + Singing Bowl Solve Celebration
+         - Breath-synced Sea Wave Swells
       ========================================================= */
-      class WaveAudioEngine {
+      class OceanAudioEngine {
         constructor() {
           this.ctx = null;
           this.masterGain = null;
+          this.reverb = null;
+          this.reverbGain = null;
+          this.oceanGain = null;
+          this.surfFilter = null;
+          this.foamFilter = null;
           this.ambientGain = null;
           this.droneOsc1 = null;
           this.droneOsc2 = null;
-          this.droneSub = null;
+          this.droneOsc3 = null;
           this.droneFilter = null;
           this.noteIdx = 0;
           this.currentRealm = REALMS[0];
           this.started = false;
+        }
+
+        createReverbImpulse(ctx, seconds = 2.6, decay = 2.4) {
+          const rate = ctx.sampleRate;
+          const length = Math.floor(rate * seconds);
+          const impulse = ctx.createBuffer(2, length, rate);
+          for (let ch = 0; ch < 2; ch++) {
+            const data = impulse.getChannelData(ch);
+            let lp = 0;
+            for (let i = 0; i < length; i++) {
+              const env = Math.pow(1 - i / length, decay);
+              const white = Math.random() * 2 - 1;
+              lp = lp * 0.62 + white * 0.38;
+              data[i] = lp * env;
+            }
+          }
+          return impulse;
+        }
+
+        createPinkOceanBuffer(ctx, seconds = 7) {
+          const length = Math.floor(ctx.sampleRate * seconds);
+          const buffer = ctx.createBuffer(2, length, ctx.sampleRate);
+          for (let ch = 0; ch < 2; ch++) {
+            const out = buffer.getChannelData(ch);
+            let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+            for (let i = 0; i < length; i++) {
+              const white = Math.random() * 2 - 1;
+              b0 = 0.99886 * b0 + white * 0.0555179;
+              b1 = 0.99332 * b1 + white * 0.0750759;
+              b2 = 0.96900 * b2 + white * 0.1538520;
+              b3 = 0.86650 * b3 + white * 0.3104856;
+              b4 = 0.55000 * b4 + white * 0.5329522;
+              b5 = -0.7616 * b5 - white * 0.0168980;
+              const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.048;
+              b6 = white * 0.115926;
+              out[i] = pink;
+            }
+            const fadeLen = Math.floor(ctx.sampleRate * 0.45);
+            for (let i = 0; i < fadeLen; i++) {
+              const t = i / fadeLen;
+              const endIdx = length - fadeLen + i;
+              out[i] = out[i] * t + out[endIdx] * (1 - t);
+            }
+          }
+          return buffer;
         }
 
         init() {
@@ -1370,54 +1462,136 @@
 
           this.ctx = new AudioCtx();
           this.masterGain = this.ctx.createGain();
-          this.masterGain.gain.value = 0.85;
-          this.masterGain.connect(this.ctx.destination);
+          this.masterGain.gain.value = 0.9;
 
-          // Ambient Drone Chain
+          const comp = this.ctx.createDynamicsCompressor();
+          comp.threshold.value = -16;
+          comp.ratio.value = 3;
+          this.masterGain.connect(comp);
+          comp.connect(this.ctx.destination);
+
+          // 1. Lush Stereo Reverb Bus
+          this.reverb = this.ctx.createConvolver();
+          this.reverb.buffer = this.createReverbImpulse(this.ctx, 2.7, 2.5);
+          this.reverbGain = this.ctx.createGain();
+          this.reverbGain.gain.value = 0.46;
+          this.reverb.connect(this.reverbGain);
+          this.reverbGain.connect(this.masterGain);
+
+          // 2. Realistic Sea Beach Waves Generator (Dual Rolling Surf + Shoreline Foam)
+          this.oceanGain = this.ctx.createGain();
+          this.oceanGain.gain.value = 0.0001;
+          this.oceanGain.connect(this.masterGain);
+
+          const oceanBuffer = this.createPinkOceanBuffer(this.ctx, 7);
+
+          // Layer A: Deep Rolling Ocean Swell
+          const surfSrc = this.ctx.createBufferSource();
+          surfSrc.buffer = oceanBuffer;
+          surfSrc.loop = true;
+
+          this.surfFilter = this.ctx.createBiquadFilter();
+          this.surfFilter.type = 'lowpass';
+          this.surfFilter.frequency.value = 360;
+          this.surfFilter.Q.value = 0.85;
+
+          const surfAmp = this.ctx.createGain();
+          surfAmp.gain.value = 0.52;
+
+          const surfLfo = this.ctx.createOscillator();
+          surfLfo.type = 'sine';
+          surfLfo.frequency.value = 0.087;
+          const surfLfoFreq = this.ctx.createGain();
+          surfLfoFreq.gain.value = 210;
+          const surfLfoAmp = this.ctx.createGain();
+          surfLfoAmp.gain.value = 0.24;
+          surfLfo.connect(surfLfoFreq);
+          surfLfoFreq.connect(this.surfFilter.frequency);
+          surfLfo.connect(surfLfoAmp);
+          surfLfoAmp.connect(surfAmp.gain);
+
+          surfSrc.connect(this.surfFilter);
+          this.surfFilter.connect(surfAmp);
+          surfAmp.connect(this.oceanGain);
+          surfSrc.start();
+          surfLfo.start();
+
+          // Layer B: Soft Shoreline Beach Foam Wash
+          const foamSrc = this.ctx.createBufferSource();
+          foamSrc.buffer = oceanBuffer;
+          foamSrc.loop = true;
+
+          this.foamFilter = this.ctx.createBiquadFilter();
+          this.foamFilter.type = 'bandpass';
+          this.foamFilter.frequency.value = 820;
+          this.foamFilter.Q.value = 0.65;
+
+          const foamAmp = this.ctx.createGain();
+          foamAmp.gain.value = 0.14;
+
+          const foamLfo = this.ctx.createOscillator();
+          foamLfo.type = 'sine';
+          foamLfo.frequency.value = 0.118;
+          const foamLfoAmp = this.ctx.createGain();
+          foamLfoAmp.gain.value = 0.11;
+          const foamLfoFreq = this.ctx.createGain();
+          foamLfoFreq.gain.value = 320;
+          foamLfo.connect(foamLfoAmp);
+          foamLfoAmp.connect(foamAmp.gain);
+          foamLfo.connect(foamLfoFreq);
+          foamLfoFreq.connect(this.foamFilter.frequency);
+
+          foamSrc.connect(this.foamFilter);
+          this.foamFilter.connect(foamAmp);
+          foamAmp.connect(this.oceanGain);
+          foamSrc.start(0, 2.3);
+          foamLfo.start();
+
+          // 3. Warm Harmonic Meditation Pad
           this.ambientGain = this.ctx.createGain();
           this.ambientGain.gain.value = 0.0001;
 
           this.droneFilter = this.ctx.createBiquadFilter();
           this.droneFilter.type = 'lowpass';
-          this.droneFilter.frequency.value = 340;
-          this.droneFilter.Q.value = 1.4;
+          this.droneFilter.frequency.value = 320;
+          this.droneFilter.Q.value = 1.1;
 
-          // Slow ocean-breath LFO modulating drone warmth
-          const lfo = this.ctx.createOscillator();
-          const lfoGain = this.ctx.createGain();
-          lfo.type = 'sine';
-          lfo.frequency.value = 0.11;
-          lfoGain.gain.value = 135;
-          lfo.connect(lfoGain);
-          lfoGain.connect(this.droneFilter.frequency);
-          lfo.start();
+          const padLfo = this.ctx.createOscillator();
+          const padLfoGain = this.ctx.createGain();
+          padLfo.type = 'sine';
+          padLfo.frequency.value = 0.095;
+          padLfoGain.gain.value = 110;
+          padLfo.connect(padLfoGain);
+          padLfoGain.connect(this.droneFilter.frequency);
+          padLfo.start();
 
           this.droneOsc1 = this.ctx.createOscillator();
           this.droneOsc2 = this.ctx.createOscillator();
-          this.droneSub  = this.ctx.createOscillator();
+          this.droneOsc3 = this.ctx.createOscillator();
 
           this.droneOsc1.type = 'sine';
           this.droneOsc2.type = 'triangle';
-          this.droneSub.type  = 'sine';
+          this.droneOsc3.type = 'sine';
 
-          const g1 = this.ctx.createGain(); g1.gain.value = 0.14;
-          const g2 = this.ctx.createGain(); g2.gain.value = 0.055;
-          const g3 = this.ctx.createGain(); g3.gain.value = 0.10;
+          const g1 = this.ctx.createGain(); g1.gain.value = 0.11;
+          const g2 = this.ctx.createGain(); g2.gain.value = 0.038;
+          const g3 = this.ctx.createGain(); g3.gain.value = 0.085;
 
           this.droneOsc1.connect(g1); g1.connect(this.droneFilter);
           this.droneOsc2.connect(g2); g2.connect(this.droneFilter);
-          this.droneSub.connect(g3);  g3.connect(this.droneFilter);
+          this.droneOsc3.connect(g3); g3.connect(this.droneFilter);
 
           this.droneFilter.connect(this.ambientGain);
           this.ambientGain.connect(this.masterGain);
+          this.ambientGain.connect(this.reverb);
 
           this.droneOsc1.start();
           this.droneOsc2.start();
-          this.droneSub.start();
+          this.droneOsc3.start();
 
           this.started = true;
           this.setRealm(this.currentRealm, true);
-          this.updateAmbientVolume();
+          this.updateMixLevels();
         }
 
         setRealm(realm, immediate = false) {
@@ -1425,24 +1599,28 @@
           this.noteIdx = 0;
           if (!this.started || !this.ctx) return;
           const now = this.ctx.currentTime;
-          const dur = immediate ? 0.15 : 2.2;
-          this.droneOsc1.frequency.cancelScheduledValues(now);
-          this.droneOsc2.frequency.cancelScheduledValues(now);
-          this.droneSub.frequency.cancelScheduledValues(now);
+          const tau = immediate ? 0.1 : 1.1;
 
-          this.droneOsc1.frequency.setTargetAtTime(realm.root, now, dur * 0.45);
-          this.droneOsc2.frequency.setTargetAtTime(realm.root * 1.498, now, dur * 0.45);
-          this.droneSub.frequency.setTargetAtTime(realm.root * 0.5, now, dur * 0.45);
+          this.droneOsc1.frequency.setTargetAtTime(realm.root, now, tau);
+          this.droneOsc2.frequency.setTargetAtTime(realm.root * 1.498, now, tau);
+          this.droneOsc3.frequency.setTargetAtTime(realm.root * 0.5, now, tau);
+          this.surfFilter.frequency.setTargetAtTime(realm.surfFreq || 380, now, tau);
         }
 
-        updateAmbientVolume() {
+        updateMixLevels() {
           if (!this.started || !this.ctx) return;
           const now = this.ctx.currentTime;
-          const target = userState.ambientOn ? 0.45 : 0.0001;
+          const oceanTarget = userState.oceanOn ? 0.42 : 0.0001;
+          const padTarget   = userState.ambientOn ? 0.34 : 0.0001;
+
+          this.oceanGain.gain.cancelScheduledValues(now);
+          this.oceanGain.gain.setTargetAtTime(oceanTarget, now, 0.55);
+
           this.ambientGain.gain.cancelScheduledValues(now);
-          this.ambientGain.gain.setTargetAtTime(target, now, 0.4);
+          this.ambientGain.gain.setTargetAtTime(padTarget, now, 0.55);
         }
 
+        /* Water-Drop + Warm Kalimba Pluck with Stereo Reverb */
         playTap() {
           if (!userState.sfxOn) return;
           this.init();
@@ -1454,41 +1632,57 @@
           this.noteIdx = (this.noteIdx + 1) % scale.length;
 
           const osc = this.ctx.createOscillator();
-          const harm = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
+          const overtone = this.ctx.createOscillator();
+          const bodyGain = this.ctx.createGain();
           const filter = this.ctx.createBiquadFilter();
 
           osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, now);
-          osc.frequency.exponentialRampToValueAtTime(freq * 0.996, now + 0.24);
 
-          harm.type = 'triangle';
-          harm.frequency.setValueAtTime(freq * 2, now);
-
-          const hGain = this.ctx.createGain();
-          hGain.gain.setValueAtTime(0.035, now);
-          hGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+          overtone.type = 'sine';
+          overtone.frequency.setValueAtTime(freq * 2.0, now);
+          const ovGain = this.ctx.createGain();
+          ovGain.gain.setValueAtTime(0.032, now);
+          ovGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
 
           filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(1400, now);
-          filter.frequency.exponentialRampToValueAtTime(420, now + 0.25);
+          filter.frequency.setValueAtTime(1600, now);
+          filter.frequency.exponentialRampToValueAtTime(480, now + 0.38);
 
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.linearRampToValueAtTime(0.16, now + 0.009);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+          bodyGain.gain.setValueAtTime(0.0001, now);
+          bodyGain.gain.linearRampToValueAtTime(0.14, now + 0.008);
+          bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
 
           osc.connect(filter);
-          harm.connect(hGain);
-          hGain.connect(filter);
-          filter.connect(gain);
-          gain.connect(this.masterGain);
+          overtone.connect(ovGain);
+          ovGain.connect(filter);
+          filter.connect(bodyGain);
+          bodyGain.connect(this.masterGain);
+          bodyGain.connect(this.reverb);
 
           osc.start(now);
-          harm.start(now);
-          osc.stop(now + 0.36);
-          harm.stop(now + 0.36);
+          overtone.start(now);
+          osc.stop(now + 0.52);
+          overtone.stop(now + 0.52);
+
+          // Delicate liquid water-droplet shimmer
+          const drop = this.ctx.createOscillator();
+          const dropGain = this.ctx.createGain();
+          drop.type = 'sine';
+          drop.frequency.setValueAtTime(freq * 1.45, now);
+          drop.frequency.exponentialRampToValueAtTime(freq * 2.15, now + 0.065);
+
+          dropGain.gain.setValueAtTime(0.0001, now);
+          dropGain.gain.linearRampToValueAtTime(0.045, now + 0.006);
+          dropGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+
+          drop.connect(dropGain);
+          dropGain.connect(this.reverb);
+          drop.start(now);
+          drop.stop(now + 0.11);
         }
 
+        /* Blissful Ocean Harp + Singing Bowl Reward on Solve */
         playSolvedBloom() {
           if (!userState.sfxOn) return;
           this.init();
@@ -1496,25 +1690,55 @@
 
           const now = this.ctx.currentTime;
           const s = this.currentRealm.scale;
-          const chord = [s[0], s[2], s[4], s[5]];
+          const notes = [s[0], s[2], s[4], s[5], s[7] || s[5] * 1.25];
 
-          chord.forEach((freq, idx) => {
+          notes.forEach((freq, idx) => {
             const osc = this.ctx.createOscillator();
+            const shimmer = this.ctx.createOscillator();
             const gain = this.ctx.createGain();
-            const start = now + idx * 0.085;
+            const start = now + idx * 0.095;
 
             osc.type = 'sine';
             osc.frequency.setValueAtTime(freq, start);
 
+            shimmer.type = 'triangle';
+            shimmer.frequency.setValueAtTime(freq * 2, start);
+            const sGain = this.ctx.createGain();
+            sGain.gain.value = 0.018;
+
             gain.gain.setValueAtTime(0.0001, start);
-            gain.gain.linearRampToValueAtTime(0.11 / (1 + idx * 0.15), start + 0.12);
-            gain.gain.exponentialRampToValueAtTime(0.0001, start + 2.8);
+            gain.gain.linearRampToValueAtTime(0.095 / (1 + idx * 0.12), start + 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + 3.1);
 
             osc.connect(gain);
+            shimmer.connect(sGain);
+            sGain.connect(gain);
             gain.connect(this.masterGain);
+            gain.connect(this.reverb);
+
             osc.start(start);
-            osc.stop(start + 2.9);
+            shimmer.start(start);
+            osc.stop(start + 3.2);
+            shimmer.stop(start + 3.2);
           });
+
+          if (userState.oceanOn && this.surfFilter) {
+            this.surfFilter.frequency.setTargetAtTime(620, now, 0.4);
+            this.surfFilter.frequency.setTargetAtTime(this.currentRealm.surfFreq || 380, now + 1.4, 0.9);
+          }
+        }
+
+        /* Breath-Synced Ocean Tide + Harmonic Tone */
+        swellOceanForBreath(phase, durationMs) {
+          if (!this.started || !this.ctx || !userState.oceanOn || !this.surfFilter) return;
+          const now = this.ctx.currentTime;
+          const sec = durationMs / 1000;
+          this.surfFilter.frequency.cancelScheduledValues(now);
+          if (phase === 'in') {
+            this.surfFilter.frequency.setTargetAtTime(680, now, sec * 0.35);
+          } else {
+            this.surfFilter.frequency.setTargetAtTime(220, now, sec * 0.4);
+          }
         }
 
         playBreathPulse(phase, stepIndex, totalSteps) {
@@ -1526,27 +1750,27 @@
           const s = this.currentRealm.scale;
           const ratio = stepIndex / Math.max(1, totalSteps - 1);
           const idx = phase === 'in'
-            ? Math.min(s.length - 1, Math.floor(ratio * 4))
-            : Math.max(0, Math.floor((1 - ratio) * 4));
+            ? Math.min(s.length - 1, Math.floor(ratio * 5))
+            : Math.max(0, Math.floor((1 - ratio) * 5));
           const freq = s[idx] * (phase === 'in' ? 1 : 0.75);
 
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
-
           osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, now);
 
           gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.linearRampToValueAtTime(0.055, now + 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+          gain.gain.linearRampToValueAtTime(0.045, now + 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
 
           osc.connect(gain);
           gain.connect(this.masterGain);
+          gain.connect(this.reverb);
           osc.start(now);
-          osc.stop(now + 0.76);
+          osc.stop(now + 0.9);
         }
 
-        playTransitionWhoosh() {
+        playTideTransition() {
           if (!userState.sfxOn) return;
           this.init();
           if (!this.ctx) return;
@@ -1556,29 +1780,29 @@
           const gain = this.ctx.createGain();
           osc.type = 'sine';
           osc.frequency.setValueAtTime(this.currentRealm.root * 2, now);
-          osc.frequency.exponentialRampToValueAtTime(this.currentRealm.root * 1.25, now + 0.55);
+          osc.frequency.exponentialRampToValueAtTime(this.currentRealm.root * 1.33, now + 0.7);
 
           gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.linearRampToValueAtTime(0.07, now + 0.12);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+          gain.gain.linearRampToValueAtTime(0.06, now + 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
 
           osc.connect(gain);
-          gain.connect(this.masterGain);
+          gain.connect(this.reverb);
           osc.start(now);
-          osc.stop(now + 0.7);
+          osc.stop(now + 0.9);
         }
       }
 
-      const audio = new WaveAudioEngine();
+      const audio = new OceanAudioEngine();
 
-      function triggerHaptic(ms = 10) {
+      function triggerHaptic(pattern = 10) {
         if (userState.hapticsOn && navigator.vibrate) {
-          try { navigator.vibrate(ms); } catch {}
+          try { navigator.vibrate(pattern); } catch {}
         }
       }
 
       /* =========================================================
-         4. PROCEDURAL INFINITE WAVE GENERATOR
+         4. PROCEDURAL INFINITE WAVE PUZZLE GENERATOR
          Bitmask: N = 1 (top), E = 2 (right), S = 4 (bottom), W = 8 (left)
       ========================================================= */
       function rotateMask(mask, turns) {
@@ -1734,39 +1958,44 @@
       }
 
       /* =========================================================
-         5. CANVAS RENDERING ENGINE (High-DPI Luminous Wave Art)
+         5. LIVING OCEAN & LUMINOUS WAVE RENDERING ENGINE
       ========================================================= */
+      const oceanCanvas = document.getElementById('ocean-canvas');
+      const oCtx = oceanCanvas.getContext('2d');
       const gameCanvas = document.getElementById('game-canvas');
       const gCtx = gameCanvas.getContext('2d');
-      const particleCanvas = document.getElementById('particle-canvas');
-      const pCtx = particleCanvas.getContext('2d');
 
       let vw = window.innerWidth;
       let vh = window.innerHeight;
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      const particles = Array.from({ length: 34 }, () => ({
+      const mist = Array.from({ length: 38 }, () => ({
         x: Math.random(),
         y: Math.random(),
-        r: 0.7 + Math.random() * 1.8,
-        vy: -0.00012 - Math.random() * 0.00022,
-        vx: (Math.random() - 0.5) * 0.00012,
-        alpha: 0.14 + Math.random() * 0.32,
+        r: 0.8 + Math.random() * 2.0,
+        vy: -0.00014 - Math.random() * 0.00024,
+        vx: (Math.random() - 0.5) * 0.00015,
+        alpha: 0.14 + Math.random() * 0.34,
         phase: Math.random() * Math.PI * 2
       }));
+
+      const waterRipples = [];
+      function spawnWaterRipple(x, y, maxR = 76, thickness = 1.6, alpha = 0.52) {
+        waterRipples.push({ x, y, r: 8, maxR, thickness, alpha, life: 0 });
+      }
 
       function resizeCanvases() {
         vw = window.innerWidth;
         vh = window.innerHeight;
         dpr = Math.min(window.devicePixelRatio || 1, 2);
-        [gameCanvas, particleCanvas].forEach(cv => {
+        [oceanCanvas, gameCanvas].forEach(cv => {
           cv.width = Math.floor(vw * dpr);
           cv.height = Math.floor(vh * dpr);
           cv.style.width = vw + 'px';
           cv.style.height = vh + 'px';
         });
+        oCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         computeBoardMetrics();
       }
 
@@ -1782,11 +2011,72 @@
       function computeBoardMetrics() {
         if (!board) return;
         const maxW = Math.min(vw - 44, 520);
-        const maxH = vh - 210;
+        const maxH = vh - 220;
         const raw = Math.min(maxW / board.cols, maxH / board.rows);
         cellSize = Math.max(44, Math.min(92, Math.floor(raw)));
         offsetX = (vw - board.cols * cellSize) / 2;
-        offsetY = (vh - board.rows * cellSize) / 2 - 6;
+        offsetY = (vh - board.rows * cellSize) / 2 - 14;
+      }
+
+      function drawOceanHorizon(ctx, nowSec) {
+        ctx.clearRect(0, 0, vw, vh);
+
+        const speedMult = (boardPhase === 'solved' || boardPhase === 'breathing') ? 1.85 : 1.0;
+        for (const pt of mist) {
+          pt.y += pt.vy * speedMult;
+          pt.x += pt.vx;
+          pt.phase += 0.018;
+          if (pt.y < -0.05) { pt.y = 1.05; pt.x = Math.random(); }
+          if (pt.x < -0.05) pt.x = 1.05;
+          if (pt.x > 1.05) pt.x = -0.05;
+
+          const twinkle = 0.55 + 0.45 * Math.sin(pt.phase);
+          ctx.beginPath();
+          ctx.arc(pt.x * vw, pt.y * vh, pt.r, 0, Math.PI * 2);
+          ctx.fillStyle = currentRealm.glow;
+          ctx.globalAlpha = pt.alpha * twinkle;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        const baseRise = solvedGlow * 18;
+        const waves = [
+          { yBase: vh * 0.84 - baseRise, amp: 13, freq: 0.0042, speed: 0.42, color: currentRealm.waveColors[0] },
+          { yBase: vh * 0.88 - baseRise * 0.8, amp: 16, freq: 0.0056, speed: -0.34, color: currentRealm.waveColors[1] },
+          { yBase: vh * 0.92 - baseRise * 0.5, amp: 11, freq: 0.0072, speed: 0.55, color: currentRealm.waveColors[2] }
+        ];
+
+        waves.forEach((w, idx) => {
+          ctx.beginPath();
+          ctx.moveTo(0, vh);
+          const step = Math.max(14, Math.floor(vw / 36));
+          for (let x = 0; x <= vw + step; x += step) {
+            const y = w.yBase
+              + Math.sin(x * w.freq + nowSec * w.speed + idx * 1.4) * w.amp
+              + Math.cos(x * w.freq * 0.55 - nowSec * w.speed * 0.7) * (w.amp * 0.45);
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(vw, vh);
+          ctx.closePath();
+          ctx.fillStyle = w.color;
+          ctx.fill();
+
+          if (idx === 0) {
+            ctx.beginPath();
+            for (let x = 0; x <= vw + step; x += step) {
+              const y = w.yBase
+                + Math.sin(x * w.freq + nowSec * w.speed + idx * 1.4) * w.amp
+                + Math.cos(x * w.freq * 0.55 - nowSec * w.speed * 0.7) * (w.amp * 0.45);
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = currentRealm.glow;
+            ctx.globalAlpha = 0.14 + solvedGlow * 0.22;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+        });
       }
 
       function drawTileMask(ctx, mask, s, strokeColor, glowColor, solvedAmt) {
@@ -1862,15 +2152,15 @@
         ctx.save();
         traceShape();
         ctx.strokeStyle = glowColor;
-        ctx.globalAlpha = (0.14 + solvedAmt * 0.34) * boardAlpha;
-        ctx.lineWidth = baseWidth * (2.2 + solvedAmt * 0.9);
+        ctx.globalAlpha = (0.16 + solvedAmt * 0.36) * boardAlpha;
+        ctx.lineWidth = baseWidth * (2.3 + solvedAmt * 1.0);
         ctx.stroke();
         ctx.restore();
 
         ctx.save();
         traceShape();
         ctx.strokeStyle = solvedAmt > 0.3 ? glowColor : strokeColor;
-        ctx.globalAlpha = (0.9 + solvedAmt * 0.1) * boardAlpha;
+        ctx.globalAlpha = (0.92 + solvedAmt * 0.08) * boardAlpha;
         ctx.lineWidth = baseWidth;
         ctx.stroke();
         ctx.restore();
@@ -1879,7 +2169,7 @@
           ctx.save();
           traceShape();
           ctx.strokeStyle = '#ffffff';
-          ctx.globalAlpha = solvedAmt * 0.42 * boardAlpha;
+          ctx.globalAlpha = solvedAmt * 0.45 * boardAlpha;
           ctx.lineWidth = Math.max(1.5, baseWidth * 0.28);
           ctx.stroke();
           ctx.restore();
@@ -1891,38 +2181,42 @@
         const dt = Math.min(0.05, (now - lastTime) / 1000);
         lastTime = now;
 
-        pCtx.clearRect(0, 0, vw, vh);
-        const speedMult = boardPhase === 'solved' || boardPhase === 'breathing' ? 1.8 : 1.0;
-        for (const pt of particles) {
-          pt.y += pt.vy * speedMult * (dt * 60);
-          pt.x += pt.vx * (dt * 60);
-          pt.phase += dt * 1.1;
-          if (pt.y < -0.05) { pt.y = 1.05; pt.x = Math.random(); }
-          if (pt.x < -0.05) pt.x = 1.05;
-          if (pt.x > 1.05) pt.x = -0.05;
-
-          const twinkle = 0.65 + 0.35 * Math.sin(pt.phase);
-          pCtx.beginPath();
-          pCtx.arc(pt.x * vw, pt.y * vh, pt.r, 0, Math.PI * 2);
-          pCtx.fillStyle = currentRealm.glow;
-          pCtx.globalAlpha = pt.alpha * twinkle;
-          pCtx.fill();
-        }
-        pCtx.globalAlpha = 1;
+        drawOceanHorizon(oCtx, now * 0.001);
 
         gCtx.clearRect(0, 0, vw, vh);
+
+        for (let i = waterRipples.length - 1; i >= 0; i--) {
+          const rp = waterRipples[i];
+          rp.life += dt * 1.25;
+          if (rp.life >= 1) {
+            waterRipples.splice(i, 1);
+            continue;
+          }
+          const ease = 1 - Math.pow(1 - rp.life, 3);
+          const curR = rp.r + (rp.maxR - rp.r) * ease;
+          const curAlpha = rp.alpha * (1 - rp.life);
+
+          gCtx.beginPath();
+          gCtx.arc(rp.x, rp.y, curR, 0, Math.PI * 2);
+          gCtx.strokeStyle = currentRealm.glow;
+          gCtx.globalAlpha = curAlpha;
+          gCtx.lineWidth = rp.thickness * (1 - rp.life * 0.5);
+          gCtx.stroke();
+        }
+        gCtx.globalAlpha = 1;
+
         if (board && boardPhase !== 'entry') {
           boardAlpha += ((boardPhase === 'transition' ? 0 : 1) - boardAlpha) * Math.min(1, dt * 6);
           const targetGlow = (boardPhase === 'solved' || boardPhase === 'breathing') ? 1 : 0;
           solvedGlow += (targetGlow - solvedGlow) * Math.min(1, dt * 4.5);
 
           const breathScale = solvedGlow > 0.05
-            ? 1 + Math.sin(now * 0.0022) * 0.016 * solvedGlow
+            ? 1 + Math.sin(now * 0.0022) * 0.018 * solvedGlow
             : 1;
 
           gCtx.save();
           const cxBoard = vw / 2;
-          const cyBoard = vh / 2 - 6;
+          const cyBoard = vh / 2 - 14;
           gCtx.translate(cxBoard, cyBoard);
           gCtx.scale(breathScale, breathScale);
           gCtx.translate(-cxBoard, -cyBoard);
@@ -1934,7 +2228,7 @@
 
               const targetAngle = cell.rot * (Math.PI / 2);
               cell.visualAngle += (targetAngle - cell.visualAngle) * Math.min(1, dt * 16);
-              if (cell.pulse > 0) cell.pulse = Math.max(0, cell.pulse - dt * 3.5);
+              if (cell.pulse > 0) cell.pulse = Math.max(0, cell.pulse - dt * 3.6);
 
               const cx = offsetX + c * cellSize + cellSize / 2;
               const cy = offsetY + r * cellSize + cellSize / 2;
@@ -1942,7 +2236,7 @@
               gCtx.save();
               gCtx.translate(cx, cy);
               if (cell.pulse > 0) {
-                const sc = 1 + Math.sin(cell.pulse * Math.PI) * 0.06;
+                const sc = 1 + Math.sin(cell.pulse * Math.PI) * 0.065;
                 gCtx.scale(sc, sc);
               }
               gCtx.rotate(cell.visualAngle);
@@ -1957,7 +2251,7 @@
       }
 
       /* =========================================================
-         6. THEME APPLICATION & STAGE PROGRESSION
+         6. REALM THEME & STAGE FLOW
       ========================================================= */
       const rootEl = document.documentElement;
       const ambientBg = document.getElementById('ambient-bg');
@@ -1969,11 +2263,14 @@
 
       function applyRealm(realm, solved = false) {
         currentRealm = realm;
+        rootEl.style.setProperty('--bg-deep', realm.bgDeep);
         rootEl.style.setProperty('--bg', solved ? realm.solvedBg : realm.bg);
+        rootEl.style.setProperty('--bg-solved', realm.solvedBg);
         rootEl.style.setProperty('--accent', realm.accent);
         rootEl.style.setProperty('--accent-glow', realm.glow);
         rootEl.style.setProperty('--accent-dim', realm.dim);
         rootEl.style.setProperty('--border', realm.dim);
+        rootEl.style.setProperty('--wave-tint', realm.waveColors[0]);
         ambientBg.classList.toggle('solved', solved);
         realmBadge.textContent = realm.name;
         stagePill.textContent = `Wave ${String(userState.level).padStart(2, '0')} · ${realm.name}`;
@@ -2008,7 +2305,12 @@
 
         applyRealm(currentRealm, true);
         audio.playSolvedBloom();
-        triggerHaptic([14, 45, 22]);
+        triggerHaptic([14, 48, 22]);
+
+        spawnWaterRipple(vw / 2, vh / 2 - 14, Math.min(vw, vh) * 0.56, 2.2, 0.58);
+        setTimeout(() => {
+          spawnWaterRipple(vw / 2, vh / 2 - 14, Math.min(vw, vh) * 0.72, 1.5, 0.36);
+        }, 240);
 
         setTimeout(() => {
           if (boardPhase !== 'solved') return;
@@ -2019,7 +2321,7 @@
       }
 
       /* =========================================================
-         7. GUIDED BREATHWORK SEQUENCE (With Adaptive Audio)
+         7. BREATH-SYNCED OCEAN GUIDE
       ========================================================= */
       const breathOverlay = document.getElementById('breath-overlay');
       const breathOrb = document.getElementById('breath-orb');
@@ -2046,7 +2348,7 @@
 
         breathOverlay.classList.add('active');
         breathLabelEl.textContent = 'Breathe In';
-        breathSubEl.textContent = `Slowly fill your lungs (${inCount} counts)`;
+        breathSubEl.textContent = `Rise with the tide (${inCount} counts)`;
         breathCountEl.textContent = '1';
 
         breathOrb.style.transition = 'none';
@@ -2055,6 +2357,7 @@
         const inDuration = inCount * stepMs;
         breathOrb.style.transition = `transform ${inDuration}ms cubic-bezier(0.37, 0, 0.63, 1)`;
         breathOrb.style.transform = 'scale(1.88)';
+        audio.swellOceanForBreath('in', inDuration);
 
         for (let i = 0; i < inCount; i++) {
           const t = setTimeout(() => {
@@ -2070,10 +2373,11 @@
         const tExhale = setTimeout(() => {
           if (boardPhase !== 'breathing') return;
           breathLabelEl.textContent = 'Breathe Out';
-          breathSubEl.textContent = `Release softly (${outCount} counts)`;
+          breathSubEl.textContent = `Release into the sea (${outCount} counts)`;
           const outDuration = outCount * stepMs;
           breathOrb.style.transition = `transform ${outDuration}ms cubic-bezier(0.37, 0, 0.63, 1)`;
           breathOrb.style.transform = 'scale(0.68)';
+          audio.swellOceanForBreath('out', outDuration);
 
           for (let j = 0; j < outCount; j++) {
             const tj = setTimeout(() => {
@@ -2108,7 +2412,7 @@
         if (boardPhase === 'transition') return;
         boardPhase = 'transition';
         bottomPrompt.classList.remove('visible');
-        audio.playTransitionWhoosh();
+        audio.playTideTransition();
 
         userState.level += 1;
         saveState();
@@ -2122,7 +2426,7 @@
         rip.style.top = `${y}px`;
         rip.style.width = `${maxDist}px`;
         rip.style.height = `${maxDist}px`;
-        rip.style.background = `radial-gradient(circle, ${nextRealm.solvedBg} 0%, ${nextRealm.bg} 70%)`;
+        rip.style.background = `radial-gradient(circle, ${nextRealm.solvedBg} 0%, ${nextRealm.bg} 72%)`;
         rippleOverlay.appendChild(rip);
 
         requestAnimationFrame(() => {
@@ -2137,12 +2441,13 @@
       }
 
       /* =========================================================
-         8. CANVAS TOUCH / CLICK HANDLER
+         8. CANVAS TOUCH HANDLER (With Interactive Water Ripples)
       ========================================================= */
       function handleBoardTap(clientX, clientY) {
         if (drawerOpen) return;
 
         if (boardPhase === 'solved') {
+          spawnWaterRipple(clientX, clientY, 130, 1.8, 0.55);
           startBreathGuide(clientX, clientY);
           return;
         }
@@ -2151,7 +2456,10 @@
         const col = Math.floor((clientX - offsetX) / cellSize);
         const row = Math.floor((clientY - offsetY) / cellSize);
 
-        if (row < 0 || row >= board.rows || col < 0 || col >= board.cols) return;
+        if (row < 0 || row >= board.rows || col < 0 || col >= board.cols) {
+          spawnWaterRipple(clientX, clientY, 54, 1.2, 0.28);
+          return;
+        }
         const cell = board.grid[row][col];
         if (cell.baseMask === 0) return;
 
@@ -2163,6 +2471,11 @@
 
         cell.rot += 1;
         cell.pulse = 1;
+
+        const cx = offsetX + col * cellSize + cellSize / 2;
+        const cy = offsetY + row * cellSize + cellSize / 2;
+        spawnWaterRipple(cx, cy, cellSize * 0.92, 1.6, 0.45);
+
         audio.playTap();
         triggerHaptic(8);
 
@@ -2194,7 +2507,7 @@
 
       if (userState.level > 1 || userState.name !== 'Peace Seeker') {
         entryWelcome.textContent = `Welcome back, ${userState.name}`;
-        startBtn.textContent = userState.level > 1 ? `Continue Wave · ${userState.level}` : 'Begin Calm';
+        startBtn.textContent = userState.level > 1 ? `Continue Wave · ${userState.level}` : 'Enter the Ocean';
       }
 
       startBtn.addEventListener('click', () => {
@@ -2253,6 +2566,7 @@
         touchStartX = null;
       }, { passive: true });
 
+      // Player Name Editing
       const playerNameEl = document.getElementById('player-name');
       const profileRow = document.getElementById('profile-display-row');
       const editNameBtn = document.getElementById('edit-name-btn');
@@ -2281,6 +2595,7 @@
         if (e.key === 'Enter') commitName();
       });
 
+      // Breath Pace Selection
       document.querySelectorAll('.pace-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           userState.pace = btn.dataset.pace;
@@ -2290,6 +2605,8 @@
         });
       });
 
+      // Audio & Haptic Controls
+      const toggleOcean = document.getElementById('toggle-ocean');
       const toggleAmbient = document.getElementById('toggle-ambient');
       const toggleSfx = document.getElementById('toggle-sfx');
       const toggleHaptics = document.getElementById('toggle-haptics');
@@ -2298,9 +2615,10 @@
       const soundIconOff = document.getElementById('sound-icon-off');
 
       function syncSoundIcons() {
-        const anySound = userState.ambientOn || userState.sfxOn;
+        const anySound = userState.oceanOn || userState.ambientOn || userState.sfxOn;
         soundIconOn.style.display = anySound ? 'block' : 'none';
         soundIconOff.style.display = anySound ? 'none' : 'block';
+        toggleOcean.classList.toggle('on', userState.oceanOn);
         toggleAmbient.classList.toggle('on', userState.ambientOn);
         toggleSfx.classList.toggle('on', userState.sfxOn);
         toggleHaptics.classList.toggle('on', userState.hapticsOn);
@@ -2308,11 +2626,20 @@
 
       topSoundBtn.addEventListener('click', () => {
         audio.init();
-        const turnOn = !(userState.ambientOn || userState.sfxOn);
+        const turnOn = !(userState.oceanOn || userState.ambientOn || userState.sfxOn);
+        userState.oceanOn = turnOn;
         userState.ambientOn = turnOn;
         userState.sfxOn = turnOn;
         saveState();
-        audio.updateAmbientVolume();
+        audio.updateMixLevels();
+        syncSoundIcons();
+      });
+
+      toggleOcean.addEventListener('click', () => {
+        audio.init();
+        userState.oceanOn = !userState.oceanOn;
+        saveState();
+        audio.updateMixLevels();
         syncSoundIcons();
       });
 
@@ -2320,7 +2647,7 @@
         audio.init();
         userState.ambientOn = !userState.ambientOn;
         saveState();
-        audio.updateAmbientVolume();
+        audio.updateMixLevels();
         syncSoundIcons();
       });
 
@@ -2339,6 +2666,7 @@
         if (userState.hapticsOn) triggerHaptic(10);
       });
 
+      // Render Sanctuary Stats, Rank & 7-Day Calendar
       const statWavesEl = document.getElementById('stat-waves');
       const statMinutesEl = document.getElementById('stat-minutes');
       const statBreathsEl = document.getElementById('stat-breaths');
@@ -2374,7 +2702,7 @@
           rankNextMeta.textContent = `Next: ${nextRank.title} (${nextRank.min})`;
         } else {
           rankProgressFill.style.width = '100%';
-          rankNextMeta.textContent = 'Infinite Stillness';
+          rankNextMeta.textContent = 'Infinite Ocean';
         }
 
         const dayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
