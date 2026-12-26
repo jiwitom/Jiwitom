@@ -6,6 +6,27 @@
   <title>Jiwitom Wave — Ocean Calm &amp; Infinite Breath Flow</title>
   <meta name="description" content="Play Jiwitom Wave — an infinite ocean-themed meditative wave puzzle with realistic sea beach soundscapes, adaptive water chimes, and guided breathing by Jiwitom." />
   <meta name="theme-color" content="#060d14" />
+
+  <!-- PWA & iOS Home Screen Support -->
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/jiwitom.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Jiwitom Wave" />
+
+  <!-- OneSignal Web Push SDK v16 -->
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function (OneSignal) {
+      await OneSignal.init({
+        appId: "94b04b15-8ace-424d-ad45-cb1fdbce0850",
+        autoResubscribe: true,
+        notifyButton: { enable: false }
+      });
+    });
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -103,7 +124,7 @@
       transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.95s ease;
     }
 
-    /* Minimal Crisp Top Navigation (Always Visible Above Entry Screen) */
+    /* Minimal Crisp Top Navigation */
     .top-bar {
       position: fixed;
       top: 0;
@@ -194,7 +215,7 @@
       stroke-linejoin: round;
     }
 
-    /* Serene Ocean Entry Screen (Translucent so Living Sea Shows Beneath) */
+    /* Serene Ocean Entry Screen */
     #entry-screen {
       position: fixed;
       inset: 0;
@@ -827,9 +848,10 @@
       text-decoration: none;
       padding: 10px 12px;
       border-radius: 12px;
+      font-family: var(--font-sans);
       font-size: 0.78rem;
       font-weight: 500;
-      transition: transform 0.2s ease, background 0.25s ease;
+      transition: transform 0.2s ease, background 0.25s ease, opacity 0.25s ease;
     }
 
     .yt-btn:active {
@@ -988,7 +1010,6 @@
   <section id="entry-screen">
     <div class="wave-emblem-wrap">
       <div class="wave-aura"></div>
-      <!-- Custom Original Jiwitom Ocean Wave Infinity Emblem -->
       <svg class="wave-logo-svg" viewBox="0 0 160 88" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="jwOceanGold" x1="12" y1="44" x2="148" y2="44" gradientUnits="userSpaceOnUse">
@@ -1115,6 +1136,25 @@
       </div>
     </div>
 
+    <!-- Daily Calm Reminders & Install App -->
+    <div class="d-card">
+      <div class="d-label"><span>Daily Calm Reminders</span><span id="push-status-badge">Off</span></div>
+      <p style="font-size:0.74rem; color:var(--text-muted); line-height:1.45; margin-bottom:11px;">
+        Get gentle ocean reminders to pause, breathe, and reset your mind—even when your browser is closed.
+      </p>
+      <div class="yt-links">
+        <button id="enable-push-btn" class="yt-btn yt-btn-primary" style="border:none; cursor:pointer; width:100%;">
+          <span id="enable-push-text">Turn On Calm Reminders</span>
+          <span>&rarr;</span>
+        </button>
+        <button id="install-pwa-btn" class="yt-btn yt-btn-sub" style="display:none; cursor:pointer; width:100%;">
+          <span>Install Jiwitom Wave App</span>
+          <span>&#8595;</span>
+        </button>
+      </div>
+      <div id="push-help-note" style="font-size:0.68rem; color:var(--text-muted); margin-top:8px; display:none; line-height:1.4;"></div>
+    </div>
+
     <!-- Breath Rhythm Selector -->
     <div class="d-card">
       <div class="d-label"><span>Breath Guide Pace</span><span>In / Out</span></div>
@@ -1166,8 +1206,6 @@
 
       /* =========================================================
          1. 10 OCEAN PSYCHOLOGICAL REALMS (Infinite Cycle)
-         Deep eye-soothing sea palettes paired with 432Hz-tuned
-         pentatonic scales & distinct ocean surf textures.
       ========================================================= */
       const REALMS = [
         {
@@ -1318,7 +1356,7 @@
       ];
 
       /* =========================================================
-         2. PERSISTENT SANCTUARY STORAGE (Zero Login Friction)
+         2. PERSISTENT SANCTUARY STORAGE
       ========================================================= */
       const STORE_KEY = 'jiwitom_wave_v1';
       function getTodayKey() {
@@ -1380,13 +1418,7 @@
       }
 
       /* =========================================================
-         3. STUDIO-GRADE OCEAN & SEA BEACH AUDIO ENGINE (Web Audio API)
-         - Procedural Stereo Convolution Reverb (lush spa acoustic space)
-         - Dual-layer Realistic Sea Beach Surf (rolling swell + shoreline foam)
-         - Warm 432Hz-tuned Breathing Harmonic Pad
-         - Liquid Water-Drop + Kalimba Tap Notes (melodic pentatonic flow)
-         - Blissful Ocean Harp + Singing Bowl Solve Celebration
-         - Breath-synced Sea Wave Swells
+         3. STUDIO-GRADE OCEAN & SEA BEACH AUDIO ENGINE
       ========================================================= */
       class OceanAudioEngine {
         constructor() {
@@ -1470,7 +1502,6 @@
           this.masterGain.connect(comp);
           comp.connect(this.ctx.destination);
 
-          // 1. Lush Stereo Reverb Bus
           this.reverb = this.ctx.createConvolver();
           this.reverb.buffer = this.createReverbImpulse(this.ctx, 2.7, 2.5);
           this.reverbGain = this.ctx.createGain();
@@ -1478,14 +1509,12 @@
           this.reverb.connect(this.reverbGain);
           this.reverbGain.connect(this.masterGain);
 
-          // 2. Realistic Sea Beach Waves Generator (Dual Rolling Surf + Shoreline Foam)
           this.oceanGain = this.ctx.createGain();
           this.oceanGain.gain.value = 0.0001;
           this.oceanGain.connect(this.masterGain);
 
           const oceanBuffer = this.createPinkOceanBuffer(this.ctx, 7);
 
-          // Layer A: Deep Rolling Ocean Swell
           const surfSrc = this.ctx.createBufferSource();
           surfSrc.buffer = oceanBuffer;
           surfSrc.loop = true;
@@ -1516,7 +1545,6 @@
           surfSrc.start();
           surfLfo.start();
 
-          // Layer B: Soft Shoreline Beach Foam Wash
           const foamSrc = this.ctx.createBufferSource();
           foamSrc.buffer = oceanBuffer;
           foamSrc.loop = true;
@@ -1547,7 +1575,6 @@
           foamSrc.start(0, 2.3);
           foamLfo.start();
 
-          // 3. Warm Harmonic Meditation Pad
           this.ambientGain = this.ctx.createGain();
           this.ambientGain.gain.value = 0.0001;
 
@@ -1620,7 +1647,6 @@
           this.ambientGain.gain.setTargetAtTime(padTarget, now, 0.55);
         }
 
-        /* Water-Drop + Warm Kalimba Pluck with Stereo Reverb */
         playTap() {
           if (!userState.sfxOn) return;
           this.init();
@@ -1665,7 +1691,6 @@
           osc.stop(now + 0.52);
           overtone.stop(now + 0.52);
 
-          // Delicate liquid water-droplet shimmer
           const drop = this.ctx.createOscillator();
           const dropGain = this.ctx.createGain();
           drop.type = 'sine';
@@ -1682,7 +1707,6 @@
           drop.stop(now + 0.11);
         }
 
-        /* Blissful Ocean Harp + Singing Bowl Reward on Solve */
         playSolvedBloom() {
           if (!userState.sfxOn) return;
           this.init();
@@ -1728,7 +1752,6 @@
           }
         }
 
-        /* Breath-Synced Ocean Tide + Harmonic Tone */
         swellOceanForBreath(phase, durationMs) {
           if (!this.started || !this.ctx || !userState.oceanOn || !this.surfFilter) return;
           const now = this.ctx.currentTime;
@@ -1803,7 +1826,6 @@
 
       /* =========================================================
          4. PROCEDURAL INFINITE WAVE PUZZLE GENERATOR
-         Bitmask: N = 1 (top), E = 2 (right), S = 4 (bottom), W = 8 (left)
       ========================================================= */
       function rotateMask(mask, turns) {
         const t = ((turns % 4) + 4) % 4;
@@ -2441,7 +2463,7 @@
       }
 
       /* =========================================================
-         8. CANVAS TOUCH HANDLER (With Interactive Water Ripples)
+         8. CANVAS TOUCH HANDLER
       ========================================================= */
       function handleBoardTap(clientX, clientY) {
         if (drawerOpen) return;
@@ -2566,7 +2588,6 @@
         touchStartX = null;
       }, { passive: true });
 
-      // Player Name Editing
       const playerNameEl = document.getElementById('player-name');
       const profileRow = document.getElementById('profile-display-row');
       const editNameBtn = document.getElementById('edit-name-btn');
@@ -2588,6 +2609,16 @@
         nameEditForm.classList.remove('active');
         profileRow.style.display = 'flex';
         renderSanctuaryUI();
+        if (cleaned) {
+          window.OneSignalDeferred = window.OneSignalDeferred || [];
+          OneSignalDeferred.push(async function (OneSignal) {
+            try {
+              if (OneSignal.Notifications.permission) {
+                await OneSignal.User.addTags({ player_name: cleaned });
+              }
+            } catch {}
+          });
+        }
       }
 
       saveNameBtn.addEventListener('click', commitName);
@@ -2595,7 +2626,6 @@
         if (e.key === 'Enter') commitName();
       });
 
-      // Breath Pace Selection
       document.querySelectorAll('.pace-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           userState.pace = btn.dataset.pace;
@@ -2605,7 +2635,6 @@
         });
       });
 
-      // Audio & Haptic Controls
       const toggleOcean = document.getElementById('toggle-ocean');
       const toggleAmbient = document.getElementById('toggle-ambient');
       const toggleSfx = document.getElementById('toggle-sfx');
@@ -2666,7 +2695,6 @@
         if (userState.hapticsOn) triggerHaptic(10);
       });
 
-      // Render Sanctuary Stats, Rank & 7-Day Calendar
       const statWavesEl = document.getElementById('stat-waves');
       const statMinutesEl = document.getElementById('stat-minutes');
       const statBreathsEl = document.getElementById('stat-breaths');
@@ -2730,7 +2758,90 @@
       }
 
       /* =========================================================
-         11. BOOTSTRAP
+         11. PWA INSTALL & ONESIGNAL PUSH REMINDERS
+      ========================================================= */
+      let deferredInstallPrompt = null;
+      const installBtn = document.getElementById('install-pwa-btn');
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (installBtn) installBtn.style.display = 'flex';
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          installBtn.style.display = 'none';
+        });
+      }
+
+      const pushBtn = document.getElementById('enable-push-btn');
+      const pushBtnText = document.getElementById('enable-push-text');
+      const pushStatusBadge = document.getElementById('push-status-badge');
+      const pushHelpNote = document.getElementById('push-help-note');
+
+      function updatePushUI(granted) {
+        if (!pushStatusBadge || !pushBtnText) return;
+        if (granted) {
+          pushStatusBadge.textContent = 'Active';
+          pushBtnText.textContent = 'Calm Reminders Active';
+          pushBtn.style.opacity = '0.78';
+        } else {
+          pushStatusBadge.textContent = 'Off';
+          pushBtnText.textContent = 'Turn On Calm Reminders';
+          pushBtn.style.opacity = '1';
+        }
+      }
+
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      OneSignalDeferred.push(async function (OneSignal) {
+        try {
+          updatePushUI(Boolean(OneSignal.Notifications.permission));
+          OneSignal.Notifications.addEventListener('permissionChange', (granted) => {
+            updatePushUI(granted);
+          });
+        } catch {}
+      });
+
+      if (pushBtn) {
+        pushBtn.addEventListener('click', () => {
+          const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+          const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+
+          if (isIOS && !isStandalone) {
+            pushHelpNote.style.display = 'block';
+            pushHelpNote.textContent = 'On iPhone: Tap Share -> "Add to Home Screen", open Jiwitom Wave from your home screen, then tap this button.';
+            return;
+          }
+
+          window.OneSignalDeferred = window.OneSignalDeferred || [];
+          OneSignalDeferred.push(async function (OneSignal) {
+            try {
+              if (!OneSignal.Notifications.isPushSupported()) {
+                pushHelpNote.style.display = 'block';
+                pushHelpNote.textContent = 'Notifications are not supported in this browser or private tab.';
+                return;
+              }
+              await OneSignal.Notifications.requestPermission();
+              const isAllowed = Boolean(OneSignal.Notifications.permission);
+              updatePushUI(isAllowed);
+              if (isAllowed && userState.name && userState.name !== 'Peace Seeker') {
+                await OneSignal.User.addTags({ player_name: userState.name });
+              }
+            } catch {
+              pushHelpNote.style.display = 'block';
+              pushHelpNote.textContent = 'Please allow notifications in your browser site settings.';
+            }
+          });
+        });
+      }
+
+      /* =========================================================
+         12. BOOTSTRAP
       ========================================================= */
       window.addEventListener('resize', resizeCanvases);
       resizeCanvases();
