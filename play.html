@@ -2,80 +2,28 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Breath Out Anger, Breath In JIWITOM — Free Online Stress Relief &amp; Mind Game</title>
-  <meta name="description" content="Play a free mindful breathing game to release anger, stress, and overthinking. Breathe out on every tap, breathe in on JIWITOM to shift into calming colors. Play 2 minutes to 1 hour." />
-  <meta name="keywords" content="stress relief game online, overthinking game, anger release game, free breathing game, calming mind game, Jiwitom play, anxiety relief browser game" />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#080a0a" />
-  <link rel="canonical" href="https://jiwitom.com/play" />
-
-  <meta property="og:site_name" content="JIWITOM" />
-  <meta property="og:title" content="Breath Out Anger • Breath In JIWITOM (Free Mind Game)" />
-  <meta property="og:description" content="Tap dark thoughts to breathe out. Tap golden JIWITOM to breathe in and shift your mind into calm colors." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://jiwitom.com/play" />
-  <meta property="og:image" content="https://i.ytimg.com/vi/vbJoXOOTEAE/hqdefault.jpg" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@jiwitom" />
-  <meta name="twitter:title" content="Breath Out Anger • Breath In JIWITOM" />
-  <meta name="twitter:description" content="A unique free breathing and stress-relief browser game by Jiwitom." />
-
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d0c'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23d8b878' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23d8b878'/%3E%3C/svg%3E" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "name": "Breath Out Anger, Breath In JIWITOM",
-        "url": "https://jiwitom.com/play",
-        "description": "Free online mindful breathing game for stress, anger, and overthinking relief. Breathe out on every tap and breathe in on the golden JIWITOM orb.",
-        "applicationCategory": "GameApplication",
-        "genre": "Relaxation, Mindfulness",
-        "operatingSystem": "All",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://jiwitom.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Breath Game",
-            "item": "https://jiwitom.com/play"
-          }
-        ]
-      }
-    ]
-  }
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Jiwitom Wave — Infinite Calm &amp; Breath Flow</title>
+  <meta name="description" content="Play Jiwitom Wave — a minimalist, infinite meditative wave puzzle with adaptive calming soundscapes and guided breathing by Jiwitom." />
+  <meta name="theme-color" content="#0b0b0d" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #080a0a;
-      --surface: #121514;
-      --surface-2: #181c1b;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f3f4f2;
-      --muted: #9aa39e;
-      --gold: #d8b878;
-      --gold-bright: #f7e3b2;
-      --gold-soft: rgba(216, 184, 120, 0.15);
-      --ember: #ff9c7a;
-      --red: #e05a5a;
+      --bg: #0b0b0d;
+      --bg-soft: #141418;
+      --surface: rgba(20, 20, 24, 0.86);
+      --border: rgba(229, 193, 123, 0.16);
+      --accent: #e5c17b;
+      --accent-glow: #f7dc9c;
+      --accent-dim: rgba(229, 193, 123, 0.25);
+      --text: #f4f1ea;
+      --text-muted: rgba(244, 241, 234, 0.56);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --drawer-w: min(340px, 86vw);
     }
 
     * {
@@ -84,1539 +32,2384 @@
       padding: 0;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
+      -webkit-user-select: none;
     }
 
     html, body {
+      width: 100%;
       height: 100%;
-      background: var(--bg);
+      overflow: hidden;
+      background-color: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
+      transition: background-color 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      touch-action: manipulation;
+    }
+
+    /* Ambient atmospheric radial wash */
+    #ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 42%, var(--accent-dim) 0%, transparent 58%),
+        radial-gradient(circle at 50% 100%, rgba(0,0,0,0.65) 0%, transparent 65%);
+      opacity: 0.42;
+      transition: opacity 1.4s ease, background 1.4s ease;
+    }
+
+    #ambient-bg.solved {
+      opacity: 0.72;
+    }
+
+    /* Background stardust canvas */
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Main puzzle canvas */
+    #game-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: pointer;
+    }
+
+    /* Level transition ripple overlay */
+    #ripple-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
       overflow: hidden;
     }
-
-    .app {
-      display: flex;
-      flex-direction: column;
-      height: 100dvh;
-      max-width: 740px;
-      margin: 0 auto;
+    .transition-ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0.95;
+      will-change: transform, opacity;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.95s ease;
     }
 
-    header {
+    /* Top Minimal Bar */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 15;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
-      background: rgba(10, 12, 11, 0.94);
-      border-bottom: 1px solid var(--border);
-      z-index: 20;
+      padding: max(16px, env(safe-area-inset-top)) 20px 12px;
+      pointer-events: none;
     }
 
-    .brand {
-      font-size: 0.98rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      color: var(--gold);
-      text-decoration: none;
+    .top-bar > * {
+      pointer-events: auto;
     }
 
-    .header-actions {
+    .brand-cluster {
       display: flex;
-      align-items: center;
-      gap: 7px;
+      flex-direction: column;
+      gap: 2px;
     }
 
-    .chip-btn {
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.75rem;
+    .brand-mark {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      letter-spacing: 0.22em;
       font-weight: 600;
-      cursor: pointer;
+      color: var(--accent);
       text-decoration: none;
-      transition: border-color 0.2s, color 0.2s;
+      transition: color 1s ease;
     }
 
-    .chip-btn:hover {
-      color: var(--gold);
-      border-color: rgba(216, 184, 120, 0.45);
-    }
-
-    .chip-btn.finish-btn {
-      color: var(--gold);
-      border-color: rgba(216, 184, 120, 0.35);
-      display: none;
-    }
-
-    .chip-btn.finish-btn.show {
-      display: inline-flex;
-    }
-
-    .hud-wrap {
-      background: rgba(16, 19, 18, 0.95);
-      border-bottom: 1px solid var(--border);
-      z-index: 15;
-    }
-
-    .hud {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      padding: 8px 10px 6px;
-    }
-
-    .stat {
-      text-align: center;
-    }
-
-    .stat-label {
-      font-size: 0.6rem;
+    .stage-pill {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--muted);
+      color: var(--text-muted);
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
-    .stat-val {
-      font-size: 1.05rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
+    .stage-pill.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .stat-val.gold {
-      color: var(--gold);
-    }
-
-    .stat-val.urgent {
-      color: var(--red);
-    }
-
-    .calm-bar-wrap {
-      padding: 0 14px 8px;
+    .top-actions {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .realm-tag {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--gold-bright);
-      text-transform: uppercase;
-      white-space: nowrap;
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 15, 19, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.3s ease, transform 0.2s ease, background 0.3s ease;
     }
 
-    .calm-track {
-      flex: 1;
-      height: 6px;
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .icon-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Clean Premium Entry Screen */
+    #entry-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 45%, rgba(229, 193, 123, 0.09) 0%, rgba(11, 11, 13, 0.96) 62%);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #entry-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.03);
+    }
+
+    .wave-emblem-wrap {
+      position: relative;
+      width: 148px;
+      height: 92px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 28px;
+    }
+
+    .wave-aura {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 193, 123, 0.22) 0%, transparent 70%);
+      animation: breatheAura 5.6s ease-in-out infinite;
+    }
+
+    @keyframes breatheAura {
+      0%, 100% { transform: scale(0.88); opacity: 0.55; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+
+    .wave-logo-svg {
+      width: 132px;
+      height: 76px;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 18px rgba(229, 193, 123, 0.45));
+      animation: floatLogo 5.6s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px) scale(0.98); }
+      50% { transform: translateY(-4px) scale(1.02); }
+    }
+
+    .entry-welcome {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      min-height: 16px;
+    }
+
+    .entry-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.35rem, 8vw, 3.2rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .entry-sub {
+      font-size: 0.94rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      max-width: 280px;
+      line-height: 1.6;
+      margin-bottom: 38px;
+    }
+
+    .primary-btn {
+      border: none;
       border-radius: 999px;
+      padding: 15px 40px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0b0b0d;
+      background: linear-gradient(135deg, #f3d79b 0%, #d8ae5e 100%);
+      box-shadow: 0 10px 34px rgba(229, 193, 123, 0.26);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 40px rgba(229, 193, 123, 0.36);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.96);
+    }
+
+    .entry-foot {
+      position: absolute;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.32);
+    }
+
+    /* Subtle Bottom Hint (Tutorial + Post-Solve Prompt) */
+    #bottom-prompt {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: max(30px, env(safe-area-inset-bottom));
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    #bottom-prompt.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .prompt-pill {
+      padding: 11px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(12, 12, 16, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-glow);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      animation: softPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.78; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+
+    .prompt-skip {
+      pointer-events: auto;
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 4px 12px;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.4s ease, color 0.3s ease;
+    }
+
+    .prompt-skip.show {
+      opacity: 0.75;
+    }
+
+    .prompt-skip:hover {
+      color: var(--text);
+    }
+
+    /* Guided Breath Overlay */
+    #breath-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 18;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(8, 8, 12, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #breath-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .breath-stage {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+    }
+
+    .breath-ring-outer {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      opacity: 0.45;
+    }
+
+    .breath-orb {
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-glow) 0%, var(--accent-dim) 58%, transparent 74%);
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 50px var(--accent-dim);
+      transform: scale(0.72);
+      will-change: transform, opacity;
+    }
+
+    .breath-count {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-serif);
+      font-size: 3.4rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.7);
+    }
+
+    .breath-label {
+      font-size: 0.9rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent-glow);
+      margin-bottom: 8px;
+      transition: opacity 0.4s ease;
+    }
+
+    .breath-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .breath-skip-btn {
+      position: absolute;
+      bottom: max(28px, env(safe-area-inset-bottom));
+      background: none;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      cursor: pointer;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .breath-skip-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    /* Right-Edge Slide Handle */
+    #drawer-handle {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 28;
+      width: 24px;
+      height: 76px;
+      border-radius: 16px 0 0 16px;
+      border: 1px solid var(--border);
+      border-right: none;
+      background: rgba(16, 16, 20, 0.76);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.35);
+      transition: right 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+    }
+
+    #drawer-handle::after {
+      content: '';
+      width: 3px;
+      height: 26px;
+      border-radius: 99px;
+      background: var(--accent);
+      opacity: 0.85;
+    }
+
+    #drawer-handle.open {
+      right: var(--drawer-w);
+    }
+
+    /* Drawer Backdrop */
+    #drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 29;
+      background: rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.38s ease;
+    }
+
+    #drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Jiwitom Sanctuary Side Bar */
+    #side-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: var(--drawer-w);
+      z-index: 30;
+      background: rgba(13, 13, 17, 0.96);
+      border-left: 1px solid var(--border);
+      box-shadow: -14px 0 44px rgba(0, 0, 0, 0.65);
+      transform: translateX(102%);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: max(20px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+      gap: 14px;
+    }
+
+    #side-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 6px;
+    }
+
+    .drawer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+    }
+
+    .drawer-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .d-card {
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .d-label {
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Profile Card */
+    .profile-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .profile-name-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .player-name-display {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-rank {
+      font-size: 0.74rem;
+      color: var(--accent);
+    }
+
+    .edit-name-btn {
+      background: rgba(229, 193, 123, 0.12);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .name-edit-form {
+      display: none;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .name-edit-form.active {
+      display: flex;
+    }
+
+    .name-input {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .name-save-btn {
+      background: var(--accent);
+      color: #0b0b0d;
+      border: none;
+      border-radius: 10px;
+      padding: 0 13px;
+      font-weight: 600;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
       background: rgba(255, 255, 255, 0.08);
       overflow: hidden;
+      margin-bottom: 6px;
     }
 
-    .calm-fill {
+    .progress-fill {
       height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #ff9c7a, #d8b878, #7be3d0);
-      transition: width 0.3s ease;
+      width: 10%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-glow));
+      transition: width 0.6s ease;
     }
 
-    .calm-text {
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
       font-size: 0.68rem;
-      font-weight: 600;
-      color: var(--muted);
-      white-space: nowrap;
+      color: var(--text-muted);
     }
 
-    .calm-text span {
-      color: var(--gold);
-    }
-
-    .arena {
-      position: relative;
-      flex: 1;
-      overflow: hidden;
-      background: var(--bg);
-      touch-action: none;
-    }
-
-    canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .breath-banner {
-      position: absolute;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: rgba(14, 17, 16, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--muted);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      backdrop-filter: blur(8px);
-      transition: all 0.22s ease;
-      z-index: 10;
-    }
-
-    .breath-banner.out {
-      color: var(--ember);
-      border-color: rgba(255, 156, 122, 0.65);
-      background: rgba(45, 18, 16, 0.88);
-      transform: translateX(-50%) scale(1.04);
-    }
-
-    .breath-banner.in {
-      color: var(--gold-bright);
-      border-color: rgba(247, 227, 178, 0.85);
-      background: rgba(34, 29, 14, 0.92);
-      box-shadow: 0 0 26px rgba(216, 184, 120, 0.34);
-      transform: translateX(-50%) scale(1.08);
-    }
-
-    .breath-banner.orb-alert {
-      color: var(--gold);
-      border-color: rgba(216, 184, 120, 0.65);
-      background: rgba(24, 21, 14, 0.9);
-    }
-
-    .breath-foot {
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
-      font-size: 0.7rem;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: rgba(243, 244, 242, 0.56);
-      white-space: nowrap;
-      z-index: 10;
-    }
-
-    .overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      background: rgba(8, 10, 10, 0.88);
-      backdrop-filter: blur(9px);
-      z-index: 30;
-      overflow-y: auto;
-    }
-
-    .overlay.hidden {
-      display: none;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 430px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px 18px;
-      text-align: center;
-      margin: auto 0;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid rgba(216, 184, 120, 0.32);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .card h1, .card h2 {
-      font-size: 1.42rem;
-      line-height: 1.25;
-      margin-bottom: 8px;
-    }
-
-    .card h1 span, .card h2 span {
-      color: var(--gold);
-    }
-
-    .card p {
-      font-size: 0.86rem;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 13px;
-    }
-
-    .rules {
-      text-align: left;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 13px;
-      margin-bottom: 14px;
-      font-size: 0.81rem;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .rules .tag-out {
-      color: var(--ember);
-      font-weight: 700;
-    }
-
-    .rules .tag-in {
-      color: var(--gold-bright);
-      font-weight: 700;
-    }
-
-    .duration-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .preset-row {
+    /* Stats Grid */
+    .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-bottom: 16px;
-    }
-
-    .preset-btn {
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px 6px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .preset-btn.active {
-      color: var(--gold-bright);
-      background: var(--gold-soft);
-      border-color: rgba(216, 184, 120, 0.7);
-    }
-
-    .btn {
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       gap: 8px;
-      padding: 13px 18px;
-      border-radius: 999px;
-      font-size: 0.93rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid transparent;
-      text-decoration: none;
-      transition: transform 0.14s ease;
     }
 
-    .btn:active {
-      transform: scale(0.98);
+    .stat-box {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
     }
 
-    .btn-primary {
-      background: var(--gold);
-      color: #111312;
+    .stat-val {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--accent-glow);
+      line-height: 1.1;
     }
 
-    .btn-whatsapp {
-      background: #25d366;
-      color: #0b140e;
+    .stat-lbl {
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
     }
 
-    .btn-stack {
+    /* 7-Day Streak Row */
+    .streak-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .streak-day {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      align-items: center;
+      gap: 5px;
     }
 
-    .result-grid {
+    .streak-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin: 10px 0 14px;
+      place-items: center;
+      font-size: 0.72rem;
+      color: transparent;
     }
 
-    .result-box {
-      background: var(--surface-2);
+    .streak-dot.done {
+      background: var(--accent);
+      border-color: var(--accent-glow);
+      color: #0b0b0d;
+      font-weight: 700;
+    }
+
+    .streak-dot.today {
+      border-color: var(--accent);
+    }
+
+    .streak-day span {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+    }
+
+    /* YouTube Meditation Hub Card */
+    .yt-card {
+      background: linear-gradient(145deg, rgba(229, 193, 123, 0.09), rgba(20, 20, 25, 0.6));
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 4px;
     }
 
-    .result-box .num {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--gold);
+    .yt-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
-    .result-box .lbl {
-      font-size: 0.61rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .yt-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--accent);
+      background: #141418;
+      flex-shrink: 0;
     }
 
-    .yt-cta {
-      margin-top: 13px;
-      padding: 13px;
-      border-radius: 14px;
-      background: rgba(216, 184, 120, 0.08);
-      border: 1px solid rgba(216, 184, 120, 0.3);
-      text-align: left;
+    .yt-info h4 {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
     }
 
-    .yt-cta-title {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-
-    .yt-cta-desc {
-      font-size: 0.77rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-      line-height: 1.45;
+    .yt-info p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.35;
     }
 
     .yt-links {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .yt-mini {
-      display: inline-flex;
+    .yt-btn {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 9px 7px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid rgba(216, 184, 120, 0.36);
-      color: var(--text);
-      font-size: 0.73rem;
-      font-weight: 600;
+      justify-content: space-between;
       text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: transform 0.2s ease, background 0.25s ease;
     }
 
-    .yt-mini:hover {
-      border-color: var(--gold);
-      color: var(--gold);
+    .yt-btn:active {
+      transform: scale(0.98);
     }
 
-    .yt-mini.full {
-      grid-column: 1 / -1;
-      background: rgba(216, 184, 120, 0.16);
-      color: var(--gold-bright);
+    .yt-btn-primary {
+      background: linear-gradient(135deg, #f3d79b 0%, #d8ae5e 100%);
+      color: #0b0b0d;
+      font-weight: 600;
+    }
+
+    .yt-btn-sub {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    /* Breath Pace Selector */
+    .pace-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .pace-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      padding: 9px 4px;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-family: var(--font-sans);
+      transition: all 0.25s ease;
+    }
+
+    .pace-btn strong {
+      font-size: 0.74rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .pace-btn span {
+      font-size: 0.62rem;
+    }
+
+    .pace-btn.active {
+      background: rgba(229, 193, 123, 0.14);
+      border-color: var(--accent);
+      color: var(--accent-glow);
+    }
+
+    .pace-btn.active strong {
+      color: var(--accent-glow);
+    }
+
+    /* Settings Toggles */
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .switch {
+      width: 42px;
+      height: 24px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      position: relative;
+      cursor: pointer;
+      border: none;
+      transition: background 0.25s ease;
+    }
+
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.25s ease;
+    }
+
+    .switch.on {
+      background: var(--accent);
+    }
+
+    .switch.on::after {
+      transform: translateX(18px);
+      background: #0b0b0d;
+    }
+
+    .drawer-footer-link {
+      text-align: center;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <a href="/" class="brand">JIWITOM</a>
-      <div class="header-actions">
-        <button class="chip-btn" id="soundToggle" type="button">Sound: ON</button>
-        <button class="chip-btn finish-btn" id="finishBtn" type="button">Finish</button>
-        <a href="/" class="chip-btn">Home</a>
-      </div>
-    </header>
+  <div id="ambient-bg"></div>
+  <canvas id="particle-canvas"></canvas>
+  <canvas id="game-canvas"></canvas>
+  <div id="ripple-overlay"></div>
 
-    <div class="hud-wrap">
-      <div class="hud">
-        <div class="stat">
-          <div class="stat-label">Clarity</div>
-          <div class="stat-val gold" id="scoreEl">0</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Time</div>
-          <div class="stat-val" id="timeEl">2:00</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Breath In</div>
-          <div class="stat-val" id="breathsEl">0</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Stage</div>
-          <div class="stat-val" id="stageEl">1</div>
-        </div>
-      </div>
-      <div class="calm-bar-wrap">
-        <span class="realm-tag" id="realmTag">Stormy Mind</span>
-        <div class="calm-track">
-          <div class="calm-fill" id="calmFill"></div>
-        </div>
-        <div class="calm-text"><span id="calmPct">0%</span></div>
-      </div>
+  <!-- Minimal Top Navigation -->
+  <header class="top-bar">
+    <div class="brand-cluster">
+      <a href="index.html" class="brand-mark">JIWITOM</a>
+      <div id="stage-pill" class="stage-pill">Wave 01 &middot; Golden Dusk</div>
     </div>
-
-    <div class="arena" id="arena">
-      <div class="breath-banner" id="breathBanner">Start with a gentle Breath Out</div>
-      <canvas id="gameCanvas"></canvas>
-      <div class="breath-foot" id="breathFoot">Tap Dark Thought = Breath Out • Tap JIWITOM = Breath In</div>
-
-      <!-- Start Overlay -->
-      <div class="overlay" id="startOverlay">
-        <div class="card">
-          <div class="pill">Free Mind &amp; Breath Game</div>
-          <h1>Breath Out <span>Anger</span>.<br />Breath In <span>JIWITOM</span>.</h1>
-          <p>Start with one slow breath out. Release stress with every tap and watch your screen shift into deeper peace.</p>
-
-          <div class="rules">
-            <div><span class="tag-out">1. Before &amp; On Every Tap (BREATH OUT):</span> Tap dark thoughts (Anger, Stress, Overthinking) while breathing out gently.</div>
-            <div><span class="tag-in">2. Golden JIWITOM Orb (BREATH IN + COLOR SHIFT):</span> Tap JIWITOM and take a slow breath in — time slows down and the whole sky changes color.</div>
-            <div><strong>Play Your Pace:</strong> Pick 2 minutes for a quick reset, or stay up to 1 hour in deep calming flow.</div>
-          </div>
-
-          <div class="duration-label">Choose Session Time (Finish Anytime)</div>
-          <div class="preset-row" role="group" aria-label="Game duration">
-            <button class="preset-btn active" data-sec="120" type="button">2 Min</button>
-            <button class="preset-btn" data-sec="300" type="button">5 Min</button>
-            <button class="preset-btn" data-sec="900" type="button">15 Min</button>
-            <button class="preset-btn" data-sec="1800" type="button">30 Min</button>
-            <button class="preset-btn" data-sec="3600" type="button">60 Min</button>
-            <button class="preset-btn" data-sec="0" type="button">Endless ∞</button>
-          </div>
-
-          <button class="btn btn-primary" id="startBtn" type="button">Breath Out &amp; Start (2 Min)</button>
-        </div>
-      </div>
-
-      <!-- Result Overlay -->
-      <div class="overlay hidden" id="endOverlay">
-        <div class="card">
-          <div class="pill" id="rankBadge">Calm Observer</div>
-          <h2>Mind <span>Refreshed</span></h2>
-          <p>Close your eyes for 10 seconds and feel your natural breath. Want to stay in this calm feeling?</p>
-
-          <div class="result-grid">
-            <div class="result-box">
-              <div class="num" id="finalScore">0</div>
-              <div class="lbl">Clarity</div>
-            </div>
-            <div class="result-box">
-              <div class="num" id="finalCleared">0</div>
-              <div class="lbl">Breath Out</div>
-            </div>
-            <div class="result-box">
-              <div class="num" id="finalBreaths">0</div>
-              <div class="lbl">Breath In</div>
-            </div>
-            <div class="result-box">
-              <div class="num" id="finalTime">2m</div>
-              <div class="lbl">Flow Time</div>
-            </div>
-          </div>
-
-          <div class="btn-stack">
-            <button class="btn btn-primary" id="replayBtn" type="button">Play Again</button>
-            <a class="btn btn-whatsapp" id="waShareBtn" href="#" target="_blank" rel="noopener">Share Score on WhatsApp</a>
-          </div>
-
-          <div class="yt-cta">
-            <div class="yt-cta-title" id="ytTitle">Keep This Calm Feeling Going</div>
-            <div class="yt-cta-desc" id="ytDesc">Try a short guided session on Jiwitom YouTube right now.</div>
-            <div class="yt-links" id="ytLinks">
-              <a class="yt-mini full" href="https://www.youtube.com/watch?v=6ys59XZOlWU" target="_blank" rel="noopener">6-Min Quiet Overthinking Mind →</a>
-              <a class="yt-mini" href="https://www.youtube.com/watch?v=OAVlc5FMsR4" target="_blank" rel="noopener">7-Min English Reset →</a>
-              <a class="yt-mini" href="https://www.youtube.com/watch?v=vbJoXOOTEAE" target="_blank" rel="noopener">15-Min Deep Calm →</a>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="top-actions">
+      <button id="top-sound-btn" class="icon-btn" aria-label="Toggle Sound" title="Toggle Sound">
+        <svg id="sound-icon-on" viewBox="0 0 24 24">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="sound-icon-off" viewBox="0 0 24 24" style="display:none;">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+      <a href="index.html" class="icon-btn" aria-label="Home" title="Back to jiwitom.com">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+      </a>
     </div>
+  </header>
+
+  <!-- Clean Premium Entry Screen -->
+  <section id="entry-screen">
+    <div class="wave-emblem-wrap">
+      <div class="wave-aura"></div>
+      <!-- Custom Original Jiwitom Wave Infinity Emblem -->
+      <svg class="wave-logo-svg" viewBox="0 0 160 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="jwGold" x1="10" y1="44" x2="150" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#c99b49" />
+            <stop offset="50%" stop-color="#f8e1a6" />
+            <stop offset="100%" stop-color="#c99b49" />
+          </linearGradient>
+        </defs>
+        <!-- Outer fluid wave loop -->
+        <path d="M44 20C24 20 14 31 14 44C14 57 24 68 44 68C64 68 74 44 80 44C86 44 96 20 116 20C136 20 146 31 146 44C146 57 136 68 116 68C96 68 86 44 80 44C74 44 64 20 44 20Z"
+              stroke="url(#jwGold)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Inner delicate wave shimmer -->
+        <path d="M44 28C30 28 22 35 22 44C22 53 30 60 44 60C58 60 72 44 80 44C88 44 102 28 116 28C130 28 138 35 138 44C138 53 130 60 116 60"
+              stroke="url(#jwGold)" stroke-width="1.3" stroke-linecap="round" opacity="0.5" />
+        <!-- Center stillness pearl -->
+        <circle cx="80" cy="44" r="4" fill="#f8e1a6" />
+      </svg>
+    </div>
+    <div id="entry-welcome" class="entry-welcome">Mind &middot; Breath &middot; Silence</div>
+    <h1 class="entry-title">Jiwitom Wave</h1>
+    <p class="entry-sub">Connect the flow. Take one slow breath.</p>
+    <button id="start-btn" class="primary-btn">Begin Calm</button>
+    <div class="entry-foot">Endless Flow &middot; Zero Pressure</div>
+  </section>
+
+  <!-- Minimal Bottom Prompt -->
+  <div id="bottom-prompt">
+    <div id="prompt-pill" class="prompt-pill">Tap any piece to connect</div>
+    <button id="prompt-skip" class="prompt-skip">Skip breath &rarr;</button>
   </div>
 
+  <!-- Guided Breath Overlay -->
+  <section id="breath-overlay" aria-live="polite">
+    <div class="breath-stage">
+      <div class="breath-ring-outer"></div>
+      <div id="breath-orb" class="breath-orb"></div>
+      <div id="breath-count" class="breath-count">1</div>
+    </div>
+    <div id="breath-label" class="breath-label">Breathe In</div>
+    <div id="breath-sub" class="breath-sub">Follow the gentle wave</div>
+    <button id="breath-skip-btn" class="breath-skip-btn">Next Wave &rarr;</button>
+  </section>
+
+  <!-- Right-Edge Sanctuary Slide Handle -->
+  <button id="drawer-handle" aria-label="Open Jiwitom Sanctuary Panel" title="Open Sanctuary"></button>
+  <div id="drawer-backdrop"></div>
+
+  <!-- Jiwitom Sanctuary Side Bar -->
+  <aside id="side-drawer" aria-label="Jiwitom Sanctuary">
+    <div class="drawer-head">
+      <span class="drawer-brand">JIWITOM WAVE</span>
+      <button id="drawer-close" class="drawer-close" aria-label="Close">&times;</button>
+    </div>
+
+    <!-- Player Name & Calm Rank -->
+    <div class="d-card">
+      <div class="d-label"><span>Your Sanctuary</span><span id="realm-badge">Golden Dusk</span></div>
+      <div class="profile-row" id="profile-display-row">
+        <div class="profile-name-wrap">
+          <div id="player-name" class="player-name-display">Peace Seeker</div>
+          <div id="player-rank" class="player-rank">Stillness Beginner</div>
+        </div>
+        <button id="edit-name-btn" class="edit-name-btn">Edit Name</button>
+      </div>
+      <div class="name-edit-form" id="name-edit-form">
+        <input id="name-input" class="name-input" type="text" maxlength="22" placeholder="Enter your name" />
+        <button id="save-name-btn" class="name-save-btn">Save</button>
+      </div>
+      <div class="progress-track">
+        <div id="rank-progress-fill" class="progress-fill"></div>
+      </div>
+      <div class="progress-meta">
+        <span id="rank-current-meta">0 waves</span>
+        <span id="rank-next-meta">Next: Flow Keeper (5)</span>
+      </div>
+    </div>
+
+    <!-- Live Calm Score & Stats -->
+    <div class="d-card">
+      <div class="d-label"><span>Calm Journey</span><span id="streak-badge">1-Day Streak</span></div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div id="stat-waves" class="stat-val">0</div>
+          <div class="stat-lbl">Waves</div>
+        </div>
+        <div class="stat-box">
+          <div id="stat-minutes" class="stat-val">0</div>
+          <div class="stat-lbl">Calm Min</div>
+        </div>
+        <div class="stat-box">
+          <div id="stat-breaths" class="stat-val">0</div>
+          <div class="stat-lbl">Breaths</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7-Day Calm Streak -->
+    <div class="d-card">
+      <div class="d-label"><span>Daily Rhythm</span><span>Last 7 Days</span></div>
+      <div id="streak-row" class="streak-row"></div>
+    </div>
+
+    <!-- Jiwitom YouTube Meditation Hub -->
+    <div class="d-card yt-card">
+      <div class="d-label"><span>Go Deeper</span><span>YouTube</span></div>
+      <div class="yt-header">
+        <img src="jiwitom.png" alt="Jiwitom" class="yt-avatar"
+             onerror="this.style.display='none';" />
+        <div class="yt-info">
+          <h4>Jiwitom Meditation</h4>
+          <p>Ready for deeper silence? Continue with guided breathwork &amp; open-eye sessions.</p>
+        </div>
+      </div>
+      <div class="yt-links">
+        <!-- Tip: You can replace any URL below with a specific YouTube video link anytime -->
+        <a href="https://www.youtube.com/@jiwitom" target="_blank" rel="noopener noreferrer" class="yt-btn yt-btn-primary">
+          <span>Open Jiwitom YouTube</span>
+          <span>&rarr;</span>
+        </a>
+        <a href="https://www.youtube.com/@jiwitom/videos" target="_blank" rel="noopener noreferrer" class="yt-btn yt-btn-sub">
+          <span>Guided Meditation Sessions</span>
+          <span>&#9654;</span>
+        </a>
+        <a href="https://www.youtube.com/@jiwitom/shorts" target="_blank" rel="noopener noreferrer" class="yt-btn yt-btn-sub">
+          <span>1-Minute Mind Resets</span>
+          <span>&#9654;</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Breath Rhythm Selector -->
+    <div class="d-card">
+      <div class="d-label"><span>Breath Guide Pace</span><span>In / Out</span></div>
+      <div class="pace-grid" id="pace-grid">
+        <button class="pace-btn" data-pace="gentle">
+          <strong>Gentle</strong>
+          <span>4 in &middot; 6 out</span>
+        </button>
+        <button class="pace-btn" data-pace="calm">
+          <strong>Calm</strong>
+          <span>6 in &middot; 9 out</span>
+        </button>
+        <button class="pace-btn" data-pace="deep">
+          <strong>Deep</strong>
+          <span>10 in &middot; 15 out</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sound & Sensory Controls -->
+    <div class="d-card">
+      <div class="d-label"><span>Atmosphere</span><span>Audio</span></div>
+      <div class="toggle-list">
+        <div class="toggle-row">
+          <span>Ambient Wave Drone</span>
+          <button id="toggle-ambient" class="switch on" aria-label="Toggle Ambient Drone"></button>
+        </div>
+        <div class="toggle-row">
+          <span>Tap &amp; Breath Chimes</span>
+          <button id="toggle-sfx" class="switch on" aria-label="Toggle Tap and Breath Chimes"></button>
+        </div>
+        <div class="toggle-row">
+          <span>Gentle Touch Haptics</span>
+          <button id="toggle-haptics" class="switch on" aria-label="Toggle Haptics"></button>
+        </div>
+      </div>
+    </div>
+
+    <a href="index.html" class="drawer-footer-link">&larr; Return to jiwitom.com</a>
+  </aside>
+
   <script>
-    const canvas = document.getElementById("gameCanvas");
-    const ctx = canvas.getContext("2d");
-    const arena = document.getElementById("arena");
+    (() => {
+      'use strict';
 
-    const scoreEl = document.getElementById("scoreEl");
-    const timeEl = document.getElementById("timeEl");
-    const breathsEl = document.getElementById("breathsEl");
-    const stageEl = document.getElementById("stageEl");
-    const realmTag = document.getElementById("realmTag");
-    const calmFill = document.getElementById("calmFill");
-    const calmPct = document.getElementById("calmPct");
-    const breathBanner = document.getElementById("breathBanner");
-    const breathFoot = document.getElementById("breathFoot");
+      /* =========================================================
+         1. PSYCHOLOGICAL COLOR & HARMONIC REALMS (10 Infinite Realms)
+         Each realm pairs eye-soothing dark luxury colors with its
+         own calming musical scale & root drone frequency (432Hz-inspired).
+      ========================================================= */
+      const REALMS = [
+        {
+          name: 'Golden Dusk',
+          bg: '#0b0b0d',
+          solvedBg: '#12100a',
+          accent: '#e5c17b',
+          glow: '#f9e3ad',
+          dim: 'rgba(229, 193, 123, 0.22)',
+          root: 108.0, // A2 @ 432Hz tuning
+          scale: [216, 243, 272.14, 324, 364.5, 432, 486, 544.28]
+        },
+        {
+          name: 'Midnight Ocean',
+          bg: '#071119',
+          solvedBg: '#091a24',
+          accent: '#78c9c4',
+          glow: '#baf0ec',
+          dim: 'rgba(120, 201, 196, 0.22)',
+          root: 96.22, // G2
+          scale: [192.43, 216, 243, 288.65, 324, 384.87, 432, 486]
+        },
+        {
+          name: 'Forest Silence',
+          bg: '#0a140f',
+          solvedBg: '#0d1d15',
+          accent: '#8ec49c',
+          glow: '#c5edd0',
+          dim: 'rgba(142, 196, 156, 0.22)',
+          root: 128.43, // C3
+          scale: [256.87, 288.65, 324, 384.87, 432, 513.74, 577.3, 648]
+        },
+        {
+          name: 'Twilight Lotus',
+          bg: '#120c17',
+          solvedBg: '#1a1122',
+          accent: '#c3a4de',
+          glow: '#e6d3f7',
+          dim: 'rgba(195, 164, 222, 0.22)',
+          root: 121.5, // B2
+          scale: [243, 272.14, 305.47, 364.5, 407.75, 486, 544.28, 610.94]
+        },
+        {
+          name: 'Moonlit Slate',
+          bg: '#0c121b',
+          solvedBg: '#101a28',
+          accent: '#98b8db',
+          glow: '#cde2f8',
+          dim: 'rgba(152, 184, 219, 0.22)',
+          root: 114.42, // Bb2
+          scale: [228.84, 256.87, 288.65, 343.26, 384.87, 457.68, 513.74, 577.3]
+        },
+        {
+          name: 'Warm Amber Earth',
+          bg: '#140f0b',
+          solvedBg: '#1f160f',
+          accent: '#e0a572',
+          glow: '#f7cfa9',
+          dim: 'rgba(224, 165, 114, 0.22)',
+          root: 144.32, // D3
+          scale: [288.65, 324, 364.5, 432, 486, 577.3, 648, 729]
+        },
+        {
+          name: 'Aurora Jade',
+          bg: '#071516',
+          solvedBg: '#0a2022',
+          accent: '#6cc9b9',
+          glow: '#b1f2e6',
+          dim: 'rgba(108, 201, 185, 0.22)',
+          root: 162.0, // E3
+          scale: [243, 288.65, 324, 364.5, 432, 486, 577.3, 648]
+        },
+        {
+          name: 'Velvet Rose Night',
+          bg: '#160d11',
+          solvedBg: '#221319',
+          accent: '#db9ca9',
+          glow: '#f5cbd4',
+          dim: 'rgba(219, 156, 169, 0.22)',
+          root: 108.0,
+          scale: [216, 256.87, 288.65, 324, 384.87, 432, 513.74, 577.3]
+        },
+        {
+          name: 'Starlight Indigo',
+          bg: '#090c1a',
+          solvedBg: '#0f142b',
+          accent: '#97a4ea',
+          glow: '#cbd3fc',
+          dim: 'rgba(151, 164, 234, 0.22)',
+          root: 128.43,
+          scale: [256.87, 288.65, 343.26, 384.87, 457.68, 513.74, 577.3, 686.52]
+        },
+        {
+          name: 'Sacred Bronze',
+          bg: '#100e0a',
+          solvedBg: '#1b170f',
+          accent: '#d6be8a',
+          glow: '#f2e2bc',
+          dim: 'rgba(214, 190, 138, 0.22)',
+          root: 108.0,
+          scale: [216, 243, 288.65, 324, 364.5, 432, 486, 577.3]
+        }
+      ];
 
-    const startOverlay = document.getElementById("startOverlay");
-    const endOverlay = document.getElementById("endOverlay");
-    const startBtn = document.getElementById("startBtn");
-    const replayBtn = document.getElementById("replayBtn");
-    const finishBtn = document.getElementById("finishBtn");
-    const soundToggle = document.getElementById("soundToggle");
-    const presetBtns = document.querySelectorAll(".preset-btn");
+      const BREATH_PACES = {
+        gentle: { inCount: 4, outCount: 6, stepMs: 920 },
+        calm:   { inCount: 6, outCount: 9, stepMs: 860 },
+        deep:   { inCount: 10, outCount: 15, stepMs: 780 }
+      };
 
-    const finalScoreEl = document.getElementById("finalScore");
-    const finalClearedEl = document.getElementById("finalCleared");
-    const finalBreathsEl = document.getElementById("finalBreaths");
-    const finalTimeEl = document.getElementById("finalTime");
-    const rankBadgeEl = document.getElementById("rankBadge");
-    const waShareBtn = document.getElementById("waShareBtn");
-    const ytTitleEl = document.getElementById("ytTitle");
-    const ytDescEl = document.getElementById("ytDesc");
-    const ytLinksEl = document.getElementById("ytLinks");
+      const RANKS = [
+        { min: 0, title: 'Stillness Beginner' },
+        { min: 5, title: 'Flow Keeper' },
+        { min: 15, title: 'Wave Listener' },
+        { min: 35, title: 'Calm Architect' },
+        { min: 70, title: 'Deep Horizon' },
+        { min: 120, title: 'Silent Master' }
+      ];
 
-    const REALMS = [
-      { name: "Stormy Mind",    top: [36, 14, 18],  mid: [18, 12, 16],  bot: [10, 10, 12], accent: [224, 98, 92],   drone: 108 },
-      { name: "Twilight Calm",  top: [20, 22, 48],  mid: [14, 18, 34],  bot: [9, 11, 20],  accent: [142, 162, 245], drone: 121.5 },
-      { name: "Ocean Clarity",  top: [12, 42, 46],  mid: [10, 26, 30],  bot: [8, 14, 16],  accent: [102, 218, 204], drone: 129.6 },
-      { name: "Inner Witness",  top: [38, 18, 52],  mid: [22, 13, 34],  bot: [11, 9, 18],  accent: [198, 152, 245], drone: 144 },
-      { name: "Sacred Dawn",    top: [54, 38, 16],  mid: [30, 22, 12],  bot: [12, 11, 9],  accent: [244, 210, 135], drone: 162 },
-      { name: "Pure Silence",   top: [16, 46, 36],  mid: [24, 32, 24],  bot: [9, 12, 11],  accent: [216, 232, 164], drone: 136.1 }
-    ];
-
-    const THOUGHT_STAGES = [
-      {
-        light: ["Stress", "Worry", "Noise", "Rush", "Tension", "Doubt", "Fatigue", "Restless"],
-        heavy: ["ANGER", "OVERTHINKING", "ANXIETY", "FRUSTRATION"]
-      },
-      {
-        light: ["Hurt Words", "Compare", "Guilt", "Fear", "Ego", "Blame", "Jealousy", "Pressure"],
-        heavy: ["PAST PAIN", "REGRET", "SELF DOUBT", "HEAVY MIND"]
-      },
-      {
-        light: ["Control", "Old Story", "Grudge", "Future Fear", "Judgement", "Impatience", "Expectation"],
-        heavy: ["DEEP EGO", "INNER NOISE", "MENTAL LOOP", "RESISTANCE"]
+      /* =========================================================
+         2. PERSISTENT SANCTUARY STORAGE (No Login Needed)
+      ========================================================= */
+      const STORE_KEY = 'jiwitom_wave_v1';
+      function getTodayKey() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       }
-    ];
 
-    let width = 360;
-    let height = 540;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    let selectedDuration = 120; // Easy 2-Min default so new visitors finish & feel good
-    let soundOn = true;
-    let audioCtx = null;
-    let noiseBuffer = null;
-    let droneOsc1 = null;
-    let droneOsc2 = null;
-    let droneGain = null;
-
-    let phase = "idle";
-    let prepTimer = 0;
-    let timeLeft = 120;
-    let elapsedPlay = 0;
-
-    let score = 0;
-    let cleared = 0;
-    let breaths = 0;
-    let calmness = 0;
-    let stage = 1;
-    let streak = 0;
-    let lastHitTime = 0;
-
-    let realmIndex = 0;
-    let curTop = [...REALMS[0].top];
-    let curMid = [...REALMS[0].mid];
-    let curBot = [...REALMS[0].bot];
-    let curAcc = [...REALMS[0].accent];
-
-    let spawnTimer = 0;
-    let goldenTimer = 0;
-    let slowMoTimer = 0;
-    let shakeTime = 0;
-    let bannerTimer = 0;
-    let bannerState = "default";
-    let lungPulse = 0;
-    let lastFrame = 0;
-
-    let bubbles = [];
-    let particles = [];
-    let mistParticles = [];
-    let floatTexts = [];
-    let breathRings = [];
-    let stars = [];
-
-    function initStars() {
-      stars = [];
-      for (let i = 0; i < 55; i++) {
-        stars.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: Math.random() * 1.9 + 0.5,
-          phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 1.5 + 0.5
-        });
+      function loadState() {
+        const defaults = {
+          name: 'Peace Seeker',
+          level: 1,
+          solvedCount: 0,
+          breathCount: 0,
+          calmSeconds: 0,
+          daysPlayed: [getTodayKey()],
+          pace: 'gentle',
+          ambientOn: true,
+          sfxOn: true,
+          hapticsOn: true,
+          seenTutorial: false
+        };
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (!raw) return defaults;
+          const parsed = JSON.parse(raw);
+          const merged = { ...defaults, ...parsed };
+          const today = getTodayKey();
+          if (!Array.isArray(merged.daysPlayed)) merged.daysPlayed = [today];
+          if (!merged.daysPlayed.includes(today)) {
+            merged.daysPlayed.push(today);
+            if (merged.daysPlayed.length > 60) merged.daysPlayed = merged.daysPlayed.slice(-60);
+          }
+          return merged;
+        } catch {
+          return defaults;
+        }
       }
-    }
 
-    function resizeCanvas() {
-      const rect = arena.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initStars();
-    }
+      const userState = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(userState)); } catch {}
+      }
 
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
-
-    function formatClock(sec) {
-      const s = Math.max(0, Math.ceil(sec));
-      const m = Math.floor(s / 60);
-      const rem = s % 60;
-      return m + ":" + String(rem).padStart(2, "0");
-    }
-
-    function labelForDuration(sec) {
-      if (sec === 0) return "Endless";
-      return Math.round(sec / 60) + " Min";
-    }
-
-    presetBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        presetBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedDuration = parseInt(btn.dataset.sec, 10);
-        const lbl = labelForDuration(selectedDuration);
-        startBtn.textContent = "Breath Out & Start (" + lbl + ")";
-        timeEl.textContent = selectedDuration === 0 ? "∞" : formatClock(selectedDuration);
-      });
-    });
-
-    function initAudio() {
-      try {
-        if (!audioCtx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) audioCtx = new AC();
+      function calcStreak() {
+        const set = new Set(userState.daysPlayed);
+        let streak = 0;
+        const d = new Date();
+        while (true) {
+          const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          if (set.has(key)) {
+            streak++;
+            d.setDate(d.getDate() - 1);
+          } else {
+            break;
+          }
         }
-        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
-        if (audioCtx && !noiseBuffer) {
-          const len = Math.floor(audioCtx.sampleRate * 0.65);
-          noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-          const data = noiseBuffer.getChannelData(0);
-          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        return Math.max(1, streak);
+      }
+
+      /* =========================================================
+         3. ADAPTIVE GENERATIVE SOUND ENGINE (Web Audio API)
+      ========================================================= */
+      class WaveAudioEngine {
+        constructor() {
+          this.ctx = null;
+          this.masterGain = null;
+          this.ambientGain = null;
+          this.droneOsc1 = null;
+          this.droneOsc2 = null;
+          this.droneSub = null;
+          this.droneFilter = null;
+          this.noteIdx = 0;
+          this.currentRealm = REALMS[0];
+          this.started = false;
         }
-      } catch (e) {}
-    }
 
-    function startAmbientDrone() {
-      if (!soundOn || !audioCtx) return;
-      stopAmbientDrone();
-      try {
-        const now = audioCtx.currentTime;
-        const baseFreq = REALMS[realmIndex].drone;
-        droneOsc1 = audioCtx.createOscillator();
-        droneOsc2 = audioCtx.createOscillator();
-        droneGain = audioCtx.createGain();
-        droneOsc1.type = "sine";
-        droneOsc2.type = "sine";
-        droneOsc1.frequency.setValueAtTime(baseFreq, now);
-        droneOsc2.frequency.setValueAtTime(baseFreq * 1.5, now);
-        droneGain.gain.setValueAtTime(0.0001, now);
-        droneGain.gain.linearRampToValueAtTime(0.024, now + 2.2);
-        droneOsc1.connect(droneGain);
-        droneOsc2.connect(droneGain);
-        droneGain.connect(audioCtx.destination);
-        droneOsc1.start(now);
-        droneOsc2.start(now);
-      } catch (e) {}
-    }
+        init() {
+          if (this.started) {
+            if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+            return;
+          }
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
 
-    function shiftAmbientDrone() {
-      if (!soundOn || !audioCtx || !droneOsc1 || !droneOsc2) return;
-      try {
-        const now = audioCtx.currentTime;
-        const baseFreq = REALMS[realmIndex].drone;
-        droneOsc1.frequency.exponentialRampToValueAtTime(baseFreq, now + 1.8);
-        droneOsc2.frequency.exponentialRampToValueAtTime(baseFreq * 1.5, now + 1.8);
-      } catch (e) {}
-    }
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.85;
+          this.masterGain.connect(this.ctx.destination);
 
-    function stopAmbientDrone() {
-      try {
-        if (droneGain && audioCtx) {
-          const now = audioCtx.currentTime;
-          droneGain.gain.cancelScheduledValues(now);
-          droneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+          // Ambient Drone Chain
+          this.ambientGain = this.ctx.createGain();
+          this.ambientGain.gain.value = 0.0001;
+
+          this.droneFilter = this.ctx.createBiquadFilter();
+          this.droneFilter.type = 'lowpass';
+          this.droneFilter.frequency.value = 340;
+          this.droneFilter.Q.value = 1.4;
+
+          // Slow ocean-breath LFO modulating drone warmth
+          const lfo = this.ctx.createOscillator();
+          const lfoGain = this.ctx.createGain();
+          lfo.type = 'sine';
+          lfo.frequency.value = 0.11;
+          lfoGain.gain.value = 135;
+          lfo.connect(lfoGain);
+          lfoGain.connect(this.droneFilter.frequency);
+          lfo.start();
+
+          this.droneOsc1 = this.ctx.createOscillator();
+          this.droneOsc2 = this.ctx.createOscillator();
+          this.droneSub  = this.ctx.createOscillator();
+
+          this.droneOsc1.type = 'sine';
+          this.droneOsc2.type = 'triangle';
+          this.droneSub.type  = 'sine';
+
+          const g1 = this.ctx.createGain(); g1.gain.value = 0.14;
+          const g2 = this.ctx.createGain(); g2.gain.value = 0.055;
+          const g3 = this.ctx.createGain(); g3.gain.value = 0.10;
+
+          this.droneOsc1.connect(g1); g1.connect(this.droneFilter);
+          this.droneOsc2.connect(g2); g2.connect(this.droneFilter);
+          this.droneSub.connect(g3);  g3.connect(this.droneFilter);
+
+          this.droneFilter.connect(this.ambientGain);
+          this.ambientGain.connect(this.masterGain);
+
+          this.droneOsc1.start();
+          this.droneOsc2.start();
+          this.droneSub.start();
+
+          this.started = true;
+          this.setRealm(this.currentRealm, true);
+          this.updateAmbientVolume();
         }
-        setTimeout(() => {
-          try { if (droneOsc1) droneOsc1.stop(); } catch (e) {}
-          try { if (droneOsc2) droneOsc2.stop(); } catch (e) {}
-          droneOsc1 = null;
-          droneOsc2 = null;
-          droneGain = null;
-        }, 400);
-      } catch (e) {}
-    }
 
-    function playBreathOut(deep = false) {
-      if (!soundOn || !audioCtx) return;
-      try {
-        const now = audioCtx.currentTime;
-        const dur = deep ? 0.62 : 0.36;
-        if (!deep) {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(260, now);
-          osc.frequency.exponentialRampToValueAtTime(88, now + 0.14);
-          gain.gain.setValueAtTime(0.11, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.17);
+        setRealm(realm, immediate = false) {
+          this.currentRealm = realm;
+          this.noteIdx = 0;
+          if (!this.started || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const dur = immediate ? 0.15 : 2.2;
+          this.droneOsc1.frequency.cancelScheduledValues(now);
+          this.droneOsc2.frequency.cancelScheduledValues(now);
+          this.droneSub.frequency.cancelScheduledValues(now);
+
+          this.droneOsc1.frequency.setTargetAtTime(realm.root, now, dur * 0.45);
+          this.droneOsc2.frequency.setTargetAtTime(realm.root * 1.498, now, dur * 0.45);
+          this.droneSub.frequency.setTargetAtTime(realm.root * 0.5, now, dur * 0.45);
         }
-        if (noiseBuffer) {
-          const src = audioCtx.createBufferSource();
-          src.buffer = noiseBuffer;
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = "bandpass";
-          filter.frequency.setValueAtTime(deep ? 620 : 840, now);
-          filter.frequency.exponentialRampToValueAtTime(175, now + dur);
-          filter.Q.value = 1.3;
-          const nGain = audioCtx.createGain();
-          nGain.gain.setValueAtTime(0.001, now);
-          nGain.gain.linearRampToValueAtTime(deep ? 0.11 : 0.085, now + 0.06);
-          nGain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
-          src.connect(filter);
-          filter.connect(nGain);
-          nGain.connect(audioCtx.destination);
-          src.start(now);
-          src.stop(now + dur + 0.04);
+
+        updateAmbientVolume() {
+          if (!this.started || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const target = userState.ambientOn ? 0.45 : 0.0001;
+          this.ambientGain.gain.cancelScheduledValues(now);
+          this.ambientGain.gain.setTargetAtTime(target, now, 0.4);
         }
-      } catch (e) {}
-    }
 
-    function playBreathInChime() {
-      if (!soundOn || !audioCtx) return;
-      try {
-        const now = audioCtx.currentTime;
-        const notes = [
-          { f1: 216, f2: 264, peak: 0.11 },
-          { f1: 324, f2: 432, peak: 0.12 },
-          { f1: 432, f2: 528, peak: 0.08 },
-          { f1: 648, f2: 864, peak: 0.04 }
-        ];
-        notes.forEach((n) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(n.f1, now);
-          osc.frequency.exponentialRampToValueAtTime(n.f2, now + 1.1);
-          gain.gain.setValueAtTime(0.0008, now);
-          gain.gain.linearRampToValueAtTime(n.peak, now + 0.65);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 2.65);
-        });
-      } catch (e) {}
-    }
+        playTap() {
+          if (!userState.sfxOn) return;
+          this.init();
+          if (!this.ctx) return;
 
-    function playBell() {
-      if (!soundOn || !audioCtx) return;
-      try {
-        const now = audioCtx.currentTime;
-        [432, 864].forEach((freq, i) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
+          const now = this.ctx.currentTime;
+          const scale = this.currentRealm.scale;
+          const freq = scale[this.noteIdx % scale.length];
+          this.noteIdx = (this.noteIdx + 1) % scale.length;
+
+          const osc = this.ctx.createOscillator();
+          const harm = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const filter = this.ctx.createBiquadFilter();
+
+          osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.exponentialRampToValueAtTime(i === 0 ? 0.13 : 0.05, now + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.996, now + 0.24);
+
+          harm.type = 'triangle';
+          harm.frequency.setValueAtTime(freq * 2, now);
+
+          const hGain = this.ctx.createGain();
+          hGain.gain.setValueAtTime(0.035, now);
+          hGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1400, now);
+          filter.frequency.exponentialRampToValueAtTime(420, now + 0.25);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.16, now + 0.009);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+
+          osc.connect(filter);
+          harm.connect(hGain);
+          hGain.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.masterGain);
+
           osc.start(now);
-          osc.stop(now + 2.25);
-        });
-      } catch (e) {}
-    }
+          harm.start(now);
+          osc.stop(now + 0.36);
+          harm.stop(now + 0.36);
+        }
 
-    function vibrate(pattern) {
-      try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
-    }
+        playSolvedBloom() {
+          if (!userState.sfxOn) return;
+          this.init();
+          if (!this.ctx) return;
 
-    soundToggle.addEventListener("click", () => {
-      soundOn = !soundOn;
-      soundToggle.textContent = soundOn ? "Sound: ON" : "Sound: OFF";
-      if (soundOn) {
-        initAudio();
-        if (phase === "play") startAmbientDrone();
-      } else {
-        stopAmbientDrone();
-      }
-    });
+          const now = this.ctx.currentTime;
+          const s = this.currentRealm.scale;
+          const chord = [s[0], s[2], s[4], s[5]];
 
-    function rand(min, max) { return Math.random() * (max - min) + min; }
-    function lerp(a, b, t) { return a + (b - a) * t; }
+          chord.forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            const start = now + idx * 0.085;
 
-    function setBanner(text, mode, duration = 1.4) {
-      breathBanner.textContent = text;
-      breathBanner.className = "breath-banner" + (mode ? " " + mode : "");
-      bannerState = mode || "default";
-      bannerTimer = duration;
-    }
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, start);
 
-    function createExhaleMist(x, y, count = 14) {
-      for (let i = 0; i < count; i++) {
-        const angle = rand(-Math.PI * 0.9, -Math.PI * 0.1) + rand(-0.6, 0.6);
-        const speed = rand(28, 95);
-        mistParticles.push({
-          x: x + rand(-12, 12),
-          y: y + rand(-10, 10),
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - rand(18, 45),
-          r: rand(12, 26),
-          grow: rand(20, 42),
-          life: 1,
-          decay: rand(0.65, 1.05),
-          color: i % 3 === 0 ? "216, 184, 120" : "255, 195, 168"
-        });
-      }
-    }
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.linearRampToValueAtTime(0.11 / (1 + idx * 0.15), start + 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + 2.8);
 
-    function createBurst(x, y, color, count = 16, inward = false) {
-      for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + rand(-0.2, 0.2);
-        if (inward) {
-          const dist = rand(95, 165);
-          particles.push({
-            x: x + Math.cos(angle) * dist,
-            y: y + Math.sin(angle) * dist,
-            vx: -Math.cos(angle) * dist * 1.45,
-            vy: -Math.sin(angle) * dist * 1.45,
-            r: rand(2.4, 4.8),
-            life: 1,
-            decay: rand(0.95, 1.35),
-            color
+            osc.connect(gain);
+            gain.connect(this.masterGain);
+            osc.start(start);
+            osc.stop(start + 2.9);
           });
+        }
+
+        playBreathPulse(phase, stepIndex, totalSteps) {
+          if (!userState.sfxOn) return;
+          this.init();
+          if (!this.ctx) return;
+
+          const now = this.ctx.currentTime;
+          const s = this.currentRealm.scale;
+          const ratio = stepIndex / Math.max(1, totalSteps - 1);
+          const idx = phase === 'in'
+            ? Math.min(s.length - 1, Math.floor(ratio * 4))
+            : Math.max(0, Math.floor((1 - ratio) * 4));
+          const freq = s[idx] * (phase === 'in' ? 1 : 0.75);
+
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.055, now + 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + 0.76);
+        }
+
+        playTransitionWhoosh() {
+          if (!userState.sfxOn) return;
+          this.init();
+          if (!this.ctx) return;
+
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(this.currentRealm.root * 2, now);
+          osc.frequency.exponentialRampToValueAtTime(this.currentRealm.root * 1.25, now + 0.55);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.07, now + 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + 0.7);
+        }
+      }
+
+      const audio = new WaveAudioEngine();
+
+      function triggerHaptic(ms = 10) {
+        if (userState.hapticsOn && navigator.vibrate) {
+          try { navigator.vibrate(ms); } catch {}
+        }
+      }
+
+      /* =========================================================
+         4. PROCEDURAL INFINITE WAVE GENERATOR
+         Bitmask: N = 1 (top), E = 2 (right), S = 4 (bottom), W = 8 (left)
+      ========================================================= */
+      function rotateMask(mask, turns) {
+        const t = ((turns % 4) + 4) % 4;
+        let m = mask;
+        for (let i = 0; i < t; i++) {
+          m = ((m & 1) << 1) | ((m & 2) << 1) | ((m & 4) << 1) | ((m & 8) >> 3);
+        }
+        return m;
+      }
+
+      function isInvariant(mask) {
+        return mask === 0 || mask === 15;
+      }
+
+      function getGridPlan(level) {
+        if (level === 1) return { rows: 2, cols: 2, density: 1.0, symmetric: true };
+        if (level === 2) return { rows: 3, cols: 2, density: 0.78, symmetric: true };
+        if (level === 3) return { rows: 3, cols: 3, density: 0.62, symmetric: false };
+        if (level <= 5)  return { rows: 3, cols: 3, density: 0.74, symmetric: level === 4 };
+        if (level <= 9)  return { rows: 4, cols: 4, density: 0.62, symmetric: level % 3 === 0 };
+        if (level <= 15) return { rows: 5, cols: 4, density: 0.64, symmetric: level % 3 === 0 };
+        if (level <= 24) return { rows: 5, cols: 5, density: 0.64, symmetric: level % 3 === 0 };
+        if (level % 7 === 0) return { rows: 4, cols: 4, density: 0.68, symmetric: true };
+        const cycle = level % 4;
+        if (cycle === 0) return { rows: 6, cols: 5, density: 0.64, symmetric: true };
+        if (cycle === 1) return { rows: 6, cols: 5, density: 0.68, symmetric: false };
+        if (cycle === 2) return { rows: 6, cols: 6, density: 0.62, symmetric: true };
+        return { rows: 7, cols: 5, density: 0.66, symmetric: false };
+      }
+
+      function isBoardSolved(grid, rows, cols) {
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const m = rotateMask(grid[r][c].baseMask, grid[r][c].rot);
+            if ((m & 1) && (r === 0 || !(rotateMask(grid[r - 1][c].baseMask, grid[r - 1][c].rot) & 4))) return false;
+            if ((m & 2) && (c === cols - 1 || !(rotateMask(grid[r][c + 1].baseMask, grid[r][c + 1].rot) & 8))) return false;
+            if ((m & 4) && (r === rows - 1 || !(rotateMask(grid[r + 1][c].baseMask, grid[r + 1][c].rot) & 1))) return false;
+            if ((m & 8) && (c === 0 || !(rotateMask(grid[r][c - 1].baseMask, grid[r][c - 1].rot) & 2))) return false;
+          }
+        }
+        return true;
+      }
+
+      function generateLevel(level) {
+        const plan = getGridPlan(level);
+        const { rows, cols, density, symmetric } = plan;
+
+        for (let attempt = 0; attempt < 25; attempt++) {
+          const masks = Array.from({ length: rows }, () => Array(cols).fill(0));
+
+          if (level === 1) {
+            masks[0][0] = 2 | 4;
+            masks[0][1] = 8 | 4;
+            masks[1][0] = 1 | 2;
+            masks[1][1] = 1 | 8;
+          } else {
+            for (let r = 0; r < rows; r++) {
+              for (let c = 0; c < cols; c++) {
+                if (c + 1 < cols) {
+                  if (symmetric && c >= Math.floor(cols / 2)) {
+                    // mirrored from left
+                  } else if (Math.random() < density) {
+                    masks[r][c] |= 2;
+                    masks[r][c + 1] |= 8;
+                    if (symmetric) {
+                      const mc = cols - 2 - c;
+                      if (mc >= 0 && mc !== c) {
+                        masks[r][mc] |= 2;
+                        masks[r][mc + 1] |= 8;
+                      }
+                    }
+                  }
+                }
+                if (r + 1 < rows) {
+                  if (symmetric && c > Math.floor((cols - 1) / 2)) {
+                    // mirrored from left
+                  } else if (Math.random() < density) {
+                    masks[r][c] |= 4;
+                    masks[r + 1][c] |= 1;
+                    if (symmetric) {
+                      const mc = cols - 1 - c;
+                      if (mc !== c) {
+                        masks[r][mc] |= 4;
+                        masks[r + 1][mc] |= 1;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          let active = 0;
+          let rotatable = 0;
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              if (masks[r][c] !== 0) active++;
+              if (!isInvariant(masks[r][c])) rotatable++;
+            }
+          }
+
+          if (active < Math.max(4, Math.floor(rows * cols * 0.45)) || rotatable < 3) {
+            continue;
+          }
+
+          const grid = [];
+          for (let r = 0; r < rows; r++) {
+            const row = [];
+            for (let c = 0; c < cols; c++) {
+              const base = masks[r][c];
+              let rot = 0;
+              if (!isInvariant(base)) {
+                if (level === 1) {
+                  rot = (r === 0 && c === 0) ? 1 : (r === 1 && c === 1) ? 3 : (r === 0 && c === 1) ? 2 : 0;
+                } else {
+                  rot = Math.floor(Math.random() * 4);
+                }
+              }
+              row.push({
+                baseMask: base,
+                rot,
+                visualAngle: rot * (Math.PI / 2),
+                pulse: 0
+              });
+            }
+            grid.push(row);
+          }
+
+          if (isBoardSolved(grid, rows, cols)) {
+            let twisted = 0;
+            for (let r = 0; r < rows && twisted < 3; r++) {
+              for (let c = 0; c < cols && twisted < 3; c++) {
+                if (!isInvariant(grid[r][c].baseMask)) {
+                  grid[r][c].rot = (grid[r][c].rot + 1) % 4;
+                  grid[r][c].visualAngle = grid[r][c].rot * (Math.PI / 2);
+                  twisted++;
+                }
+              }
+            }
+          }
+
+          if (!isBoardSolved(grid, rows, cols)) {
+            return { rows, cols, grid };
+          }
+        }
+
+        const fallback = [
+          [{ baseMask: 6, rot: 1, visualAngle: Math.PI / 2, pulse: 0 }, { baseMask: 12, rot: 2, visualAngle: Math.PI, pulse: 0 }],
+          [{ baseMask: 3, rot: 0, visualAngle: 0, pulse: 0 }, { baseMask: 9, rot: 3, visualAngle: 1.5 * Math.PI, pulse: 0 }]
+        ];
+        return { rows: 2, cols: 2, grid: fallback };
+      }
+
+      /* =========================================================
+         5. CANVAS RENDERING ENGINE (High-DPI Luminous Wave Art)
+      ========================================================= */
+      const gameCanvas = document.getElementById('game-canvas');
+      const gCtx = gameCanvas.getContext('2d');
+      const particleCanvas = document.getElementById('particle-canvas');
+      const pCtx = particleCanvas.getContext('2d');
+
+      let vw = window.innerWidth;
+      let vh = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const particles = Array.from({ length: 34 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.7 + Math.random() * 1.8,
+        vy: -0.00012 - Math.random() * 0.00022,
+        vx: (Math.random() - 0.5) * 0.00012,
+        alpha: 0.14 + Math.random() * 0.32,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function resizeCanvases() {
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        [gameCanvas, particleCanvas].forEach(cv => {
+          cv.width = Math.floor(vw * dpr);
+          cv.height = Math.floor(vh * dpr);
+          cv.style.width = vw + 'px';
+          cv.style.height = vh + 'px';
+        });
+        gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        computeBoardMetrics();
+      }
+
+      let currentRealm = REALMS[0];
+      let board = null;
+      let boardPhase = 'entry';
+      let solvedGlow = 0;
+      let boardAlpha = 0;
+      let cellSize = 68;
+      let offsetX = 0;
+      let offsetY = 0;
+
+      function computeBoardMetrics() {
+        if (!board) return;
+        const maxW = Math.min(vw - 44, 520);
+        const maxH = vh - 210;
+        const raw = Math.min(maxW / board.cols, maxH / board.rows);
+        cellSize = Math.max(44, Math.min(92, Math.floor(raw)));
+        offsetX = (vw - board.cols * cellSize) / 2;
+        offsetY = (vh - board.rows * cellSize) / 2 - 6;
+      }
+
+      function drawTileMask(ctx, mask, s, strokeColor, glowColor, solvedAmt) {
+        const h = s / 2;
+        if (mask === 0) return;
+
+        const baseWidth = Math.max(4.5, s * 0.105);
+
+        const traceShape = () => {
+          ctx.beginPath();
+          const bits = [];
+          if (mask & 1) bits.push(0);
+          if (mask & 2) bits.push(1);
+          if (mask & 4) bits.push(2);
+          if (mask & 8) bits.push(3);
+
+          const deg = bits.length;
+
+          if (deg === 1) {
+            const d = bits[0];
+            const ex = d === 1 ? h : d === 3 ? -h : 0;
+            const ey = d === 2 ? h : d === 0 ? -h : 0;
+            const pearlR = s * 0.18;
+            ctx.moveTo(ex, ey);
+            ctx.lineTo(ex * (pearlR / h), ey * (pearlR / h));
+            ctx.moveTo(pearlR, 0);
+            ctx.arc(0, 0, pearlR, 0, Math.PI * 2);
+          } else if (deg === 2) {
+            const [a, b] = bits;
+            if ((b - a) === 2) {
+              if (a === 0) { ctx.moveTo(0, -h); ctx.lineTo(0, h); }
+              else         { ctx.moveTo(-h, 0); ctx.lineTo(h, 0); }
+            } else {
+              const pair = `${a}-${b}`;
+              if (pair === '0-1') ctx.arc(h, -h, h, Math.PI * 0.5, Math.PI);
+              else if (pair === '1-2') ctx.arc(h, h, h, Math.PI, Math.PI * 1.5);
+              else if (pair === '2-3') ctx.arc(-h, h, h, Math.PI * 1.5, Math.PI * 2);
+              else if (pair === '0-3') ctx.arc(-h, -h, h, 0, Math.PI * 0.5);
+            }
+          } else if (deg === 3) {
+            const hasN = !!(mask & 1), hasE = !!(mask & 2), hasS = !!(mask & 4), hasW = !!(mask & 8);
+            if (!hasW) {
+              ctx.arc(h, -h, h, Math.PI * 0.5, Math.PI);
+              ctx.moveTo(0, h);
+              ctx.arc(h, h, h, Math.PI, Math.PI * 1.5);
+            } else if (!hasN) {
+              ctx.arc(h, h, h, Math.PI, Math.PI * 1.5);
+              ctx.moveTo(-h, 0);
+              ctx.arc(-h, h, h, Math.PI * 1.5, Math.PI * 2);
+            } else if (!hasE) {
+              ctx.arc(-h, h, h, Math.PI * 1.5, Math.PI * 2);
+              ctx.moveTo(0, -h);
+              ctx.arc(-h, -h, h, 0, Math.PI * 0.5);
+            } else {
+              ctx.arc(-h, -h, h, 0, Math.PI * 0.5);
+              ctx.moveTo(h, 0);
+              ctx.arc(h, -h, h, Math.PI * 0.5, Math.PI);
+            }
+          } else if (deg === 4) {
+            ctx.arc(h, -h, h, Math.PI * 0.5, Math.PI);
+            ctx.moveTo(0, h);
+            ctx.arc(h, h, h, Math.PI, Math.PI * 1.5);
+            ctx.moveTo(-h, 0);
+            ctx.arc(-h, h, h, Math.PI * 1.5, Math.PI * 2);
+            ctx.moveTo(0, -h);
+            ctx.arc(-h, -h, h, 0, Math.PI * 0.5);
+          }
+        };
+
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        ctx.save();
+        traceShape();
+        ctx.strokeStyle = glowColor;
+        ctx.globalAlpha = (0.14 + solvedAmt * 0.34) * boardAlpha;
+        ctx.lineWidth = baseWidth * (2.2 + solvedAmt * 0.9);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.save();
+        traceShape();
+        ctx.strokeStyle = solvedAmt > 0.3 ? glowColor : strokeColor;
+        ctx.globalAlpha = (0.9 + solvedAmt * 0.1) * boardAlpha;
+        ctx.lineWidth = baseWidth;
+        ctx.stroke();
+        ctx.restore();
+
+        if (solvedAmt > 0.05) {
+          ctx.save();
+          traceShape();
+          ctx.strokeStyle = '#ffffff';
+          ctx.globalAlpha = solvedAmt * 0.42 * boardAlpha;
+          ctx.lineWidth = Math.max(1.5, baseWidth * 0.28);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      let lastTime = performance.now();
+      function animate(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        pCtx.clearRect(0, 0, vw, vh);
+        const speedMult = boardPhase === 'solved' || boardPhase === 'breathing' ? 1.8 : 1.0;
+        for (const pt of particles) {
+          pt.y += pt.vy * speedMult * (dt * 60);
+          pt.x += pt.vx * (dt * 60);
+          pt.phase += dt * 1.1;
+          if (pt.y < -0.05) { pt.y = 1.05; pt.x = Math.random(); }
+          if (pt.x < -0.05) pt.x = 1.05;
+          if (pt.x > 1.05) pt.x = -0.05;
+
+          const twinkle = 0.65 + 0.35 * Math.sin(pt.phase);
+          pCtx.beginPath();
+          pCtx.arc(pt.x * vw, pt.y * vh, pt.r, 0, Math.PI * 2);
+          pCtx.fillStyle = currentRealm.glow;
+          pCtx.globalAlpha = pt.alpha * twinkle;
+          pCtx.fill();
+        }
+        pCtx.globalAlpha = 1;
+
+        gCtx.clearRect(0, 0, vw, vh);
+        if (board && boardPhase !== 'entry') {
+          boardAlpha += ((boardPhase === 'transition' ? 0 : 1) - boardAlpha) * Math.min(1, dt * 6);
+          const targetGlow = (boardPhase === 'solved' || boardPhase === 'breathing') ? 1 : 0;
+          solvedGlow += (targetGlow - solvedGlow) * Math.min(1, dt * 4.5);
+
+          const breathScale = solvedGlow > 0.05
+            ? 1 + Math.sin(now * 0.0022) * 0.016 * solvedGlow
+            : 1;
+
+          gCtx.save();
+          const cxBoard = vw / 2;
+          const cyBoard = vh / 2 - 6;
+          gCtx.translate(cxBoard, cyBoard);
+          gCtx.scale(breathScale, breathScale);
+          gCtx.translate(-cxBoard, -cyBoard);
+
+          for (let r = 0; r < board.rows; r++) {
+            for (let c = 0; c < board.cols; c++) {
+              const cell = board.grid[r][c];
+              if (cell.baseMask === 0) continue;
+
+              const targetAngle = cell.rot * (Math.PI / 2);
+              cell.visualAngle += (targetAngle - cell.visualAngle) * Math.min(1, dt * 16);
+              if (cell.pulse > 0) cell.pulse = Math.max(0, cell.pulse - dt * 3.5);
+
+              const cx = offsetX + c * cellSize + cellSize / 2;
+              const cy = offsetY + r * cellSize + cellSize / 2;
+
+              gCtx.save();
+              gCtx.translate(cx, cy);
+              if (cell.pulse > 0) {
+                const sc = 1 + Math.sin(cell.pulse * Math.PI) * 0.06;
+                gCtx.scale(sc, sc);
+              }
+              gCtx.rotate(cell.visualAngle);
+              drawTileMask(gCtx, cell.baseMask, cellSize, currentRealm.accent, currentRealm.glow, solvedGlow);
+              gCtx.restore();
+            }
+          }
+          gCtx.restore();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      /* =========================================================
+         6. THEME APPLICATION & STAGE PROGRESSION
+      ========================================================= */
+      const rootEl = document.documentElement;
+      const ambientBg = document.getElementById('ambient-bg');
+      const stagePill = document.getElementById('stage-pill');
+      const realmBadge = document.getElementById('realm-badge');
+      const bottomPrompt = document.getElementById('bottom-prompt');
+      const promptPill = document.getElementById('prompt-pill');
+      const promptSkip = document.getElementById('prompt-skip');
+
+      function applyRealm(realm, solved = false) {
+        currentRealm = realm;
+        rootEl.style.setProperty('--bg', solved ? realm.solvedBg : realm.bg);
+        rootEl.style.setProperty('--accent', realm.accent);
+        rootEl.style.setProperty('--accent-glow', realm.glow);
+        rootEl.style.setProperty('--accent-dim', realm.dim);
+        rootEl.style.setProperty('--border', realm.dim);
+        ambientBg.classList.toggle('solved', solved);
+        realmBadge.textContent = realm.name;
+        stagePill.textContent = `Wave ${String(userState.level).padStart(2, '0')} · ${realm.name}`;
+      }
+
+      function startStage(level) {
+        const realm = REALMS[(level - 1) % REALMS.length];
+        applyRealm(realm, false);
+        audio.setRealm(realm);
+
+        board = generateLevel(level);
+        computeBoardMetrics();
+        boardPhase = 'playing';
+        solvedGlow = 0;
+        stagePill.classList.add('visible');
+
+        if (level === 1 && !userState.seenTutorial) {
+          promptPill.textContent = 'Tap any piece to connect';
+          promptSkip.classList.remove('show');
+          bottomPrompt.classList.add('visible');
         } else {
-          const speed = rand(55, 195);
-          particles.push({
-            x, y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            r: rand(2, 4.4),
-            life: 1,
-            decay: rand(1.2, 1.9),
-            color
-          });
+          bottomPrompt.classList.remove('visible');
         }
+        renderSanctuaryUI();
       }
-    }
 
-    function addBreathRing(x, y, mode) {
-      if (mode === "in") {
-        breathRings.push({ x, y, r: Math.min(width, height) * 0.46, vr: -165, alpha: 0.92, color: "247, 227, 178", lineWidth: 5, mode: "in" });
-        breathRings.push({ x, y, r: Math.min(width, height) * 0.28, vr: -105, alpha: 0.72, color: "160, 235, 220", lineWidth: 3, mode: "in" });
-      } else {
-        breathRings.push({ x, y, r: 18, vr: 185, alpha: 0.78, color: "255, 156, 122", lineWidth: 3.2, mode: "out" });
-        breathRings.push({ x, y, r: 10, vr: 110, alpha: 0.55, color: "216, 184, 120", lineWidth: 2, mode: "out" });
+      function onPuzzleSolved() {
+        boardPhase = 'solved';
+        userState.solvedCount += 1;
+        saveState();
+        renderSanctuaryUI();
+
+        applyRealm(currentRealm, true);
+        audio.playSolvedBloom();
+        triggerHaptic([14, 45, 22]);
+
+        setTimeout(() => {
+          if (boardPhase !== 'solved') return;
+          promptPill.textContent = 'Tap anywhere to breathe';
+          promptSkip.classList.add('show');
+          bottomPrompt.classList.add('visible');
+        }, 620);
       }
-    }
 
-    function addFloatText(x, y, text, color = "#d8b878", size = 13) {
-      floatTexts.push({ x, y, text, color, size, life: 1 });
-    }
+      /* =========================================================
+         7. GUIDED BREATHWORK SEQUENCE (With Adaptive Audio)
+      ========================================================= */
+      const breathOverlay = document.getElementById('breath-overlay');
+      const breathOrb = document.getElementById('breath-orb');
+      const breathCountEl = document.getElementById('breath-count');
+      const breathLabelEl = document.getElementById('breath-label');
+      const breathSubEl = document.getElementById('breath-sub');
+      const breathSkipBtn = document.getElementById('breath-skip-btn');
 
-    function spawnBubble(forceGolden = false) {
-      if (forceGolden) {
-        const r = 42;
-        bubbles.push({
-          x: rand(r + 24, width - r - 24),
-          y: height + r + 16,
-          r, vy: -rand(46, 64), vx: rand(-12, 12),
-          wobblePhase: rand(0, Math.PI * 2), pulsePhase: 0,
-          label: "JIWITOM", sub: "BREATH IN", hp: 1, maxHp: 1, type: "golden"
+      let breathTimers = [];
+
+      function clearBreathTimers() {
+        breathTimers.forEach(id => clearTimeout(id));
+        breathTimers = [];
+      }
+
+      function startBreathGuide(originX, originY) {
+        if (boardPhase !== 'solved') return;
+        boardPhase = 'breathing';
+        bottomPrompt.classList.remove('visible');
+        clearBreathTimers();
+
+        const pace = BREATH_PACES[userState.pace] || BREATH_PACES.gentle;
+        const { inCount, outCount, stepMs } = pace;
+
+        breathOverlay.classList.add('active');
+        breathLabelEl.textContent = 'Breathe In';
+        breathSubEl.textContent = `Slowly fill your lungs (${inCount} counts)`;
+        breathCountEl.textContent = '1';
+
+        breathOrb.style.transition = 'none';
+        breathOrb.style.transform = 'scale(0.68)';
+        void breathOrb.offsetWidth;
+        const inDuration = inCount * stepMs;
+        breathOrb.style.transition = `transform ${inDuration}ms cubic-bezier(0.37, 0, 0.63, 1)`;
+        breathOrb.style.transform = 'scale(1.88)';
+
+        for (let i = 0; i < inCount; i++) {
+          const t = setTimeout(() => {
+            if (boardPhase !== 'breathing') return;
+            breathCountEl.textContent = String(i + 1);
+            audio.playBreathPulse('in', i, inCount);
+            if (i === 0) triggerHaptic(12);
+          }, i * stepMs);
+          breathTimers.push(t);
+        }
+
+        const exhaleStart = inDuration + 260;
+        const tExhale = setTimeout(() => {
+          if (boardPhase !== 'breathing') return;
+          breathLabelEl.textContent = 'Breathe Out';
+          breathSubEl.textContent = `Release softly (${outCount} counts)`;
+          const outDuration = outCount * stepMs;
+          breathOrb.style.transition = `transform ${outDuration}ms cubic-bezier(0.37, 0, 0.63, 1)`;
+          breathOrb.style.transform = 'scale(0.68)';
+
+          for (let j = 0; j < outCount; j++) {
+            const tj = setTimeout(() => {
+              if (boardPhase !== 'breathing') return;
+              breathCountEl.textContent = String(j + 1);
+              audio.playBreathPulse('out', j, outCount);
+              if (j === 0) triggerHaptic(10);
+            }, j * stepMs);
+            breathTimers.push(tj);
+          }
+
+          const tDone = setTimeout(() => {
+            if (boardPhase !== 'breathing') return;
+            userState.breathCount += 1;
+            saveState();
+            finishBreathAndAdvance(originX || vw / 2, originY || vh / 2);
+          }, outDuration + 320);
+          breathTimers.push(tDone);
+        }, exhaleStart);
+
+        breathTimers.push(tExhale);
+      }
+
+      function finishBreathAndAdvance(rx, ry) {
+        clearBreathTimers();
+        breathOverlay.classList.remove('active');
+        advanceToNextWave(rx, ry);
+      }
+
+      const rippleOverlay = document.getElementById('ripple-overlay');
+      function advanceToNextWave(x, y) {
+        if (boardPhase === 'transition') return;
+        boardPhase = 'transition';
+        bottomPrompt.classList.remove('visible');
+        audio.playTransitionWhoosh();
+
+        userState.level += 1;
+        saveState();
+
+        const nextRealm = REALMS[(userState.level - 1) % REALMS.length];
+        const maxDist = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) * 2.1;
+
+        const rip = document.createElement('div');
+        rip.className = 'transition-ripple';
+        rip.style.left = `${x}px`;
+        rip.style.top = `${y}px`;
+        rip.style.width = `${maxDist}px`;
+        rip.style.height = `${maxDist}px`;
+        rip.style.background = `radial-gradient(circle, ${nextRealm.solvedBg} 0%, ${nextRealm.bg} 70%)`;
+        rippleOverlay.appendChild(rip);
+
+        requestAnimationFrame(() => {
+          rip.style.transform = 'translate(-50%, -50%) scale(1)';
         });
-        if (bannerState !== "in") setBanner("Golden JIWITOM — Tap & Breath In", "orb-alert", 4);
-        return;
+
+        setTimeout(() => {
+          startStage(userState.level);
+          rip.style.opacity = '0';
+          setTimeout(() => rip.remove(), 750);
+        }, 520);
       }
 
-      const pool = THOUGHT_STAGES[(stage - 1) % THOUGHT_STAGES.length];
-      const isHeavy = Math.random() < 0.28;
-      const r = isHeavy ? rand(44, 52) : rand(33, 41);
-      const label = isHeavy
-        ? pool.heavy[Math.floor(Math.random() * pool.heavy.length)]
-        : pool.light[Math.floor(Math.random() * pool.light.length)];
+      /* =========================================================
+         8. CANVAS TOUCH / CLICK HANDLER
+      ========================================================= */
+      function handleBoardTap(clientX, clientY) {
+        if (drawerOpen) return;
 
-      const flowWave = 1 + 0.18 * Math.sin(elapsedPlay * 0.08);
-      const baseSpeed = isHeavy ? rand(48, 72) : rand(64, 100);
-
-      bubbles.push({
-        x: rand(r + 14, width - r - 14),
-        y: height + r + 10,
-        r, vy: -baseSpeed * flowWave, vx: rand(-18, 18),
-        wobblePhase: rand(0, Math.PI * 2),
-        label, hp: isHeavy ? 2 : 1, maxHp: isHeavy ? 2 : 1,
-        type: isHeavy ? "heavy" : "light", flash: 0
-      });
-    }
-
-    function triggerJiwitomBreathIn(x, y) {
-      playBreathInChime();
-      vibrate([30, 45, 70]);
-      breaths += 1;
-      slowMoTimer = 2.2;
-      lungPulse = 1;
-      calmness = Math.min(100, calmness + 15);
-
-      realmIndex = (realmIndex + 1) % REALMS.length;
-      realmTag.textContent = REALMS[realmIndex].name;
-      shiftAmbientDrone();
-
-      const newStage = Math.floor(breaths / 3) + 1;
-      if (newStage > stage) {
-        stage = newStage;
-        addFloatText(width / 2, height * 0.32, "STAGE " + stage + " • " + REALMS[realmIndex].name.toUpperCase(), "#f7e3b2", 14);
-      }
-
-      addBreathRing(x, y, "in");
-      createBurst(x, y, "#f7e3b2", 28, true);
-      setBanner("BREATH IN... FEEL JIWITOM", "in", 2.4);
-
-      let bonusCount = 0;
-      for (let i = bubbles.length - 1; i >= 0; i--) {
-        const b = bubbles[i];
-        if (b.type !== "golden") {
-          createBurst(b.x, b.y, "#f7e3b2", 12, false);
-          createExhaleMist(b.x, b.y, 5);
-          bubbles.splice(i, 1);
-          bonusCount++;
-          cleared++;
-        }
-      }
-
-      const gained = 45 + bonusCount * 15;
-      score += gained;
-      addFloatText(x, y - 14, "BREATH IN • JIWITOM", "#f7e3b2", 15);
-      addFloatText(x, y + 12, REALMS[realmIndex].name + " +" + gained, "#d8b878", 12);
-      updateHUD();
-    }
-
-    function handleTap(px, py) {
-      if (phase === "prep") {
-        createExhaleMist(px, py, 10);
-        addBreathRing(px, py, "out");
-        return;
-      }
-      if (phase !== "play") return;
-
-      for (let i = bubbles.length - 1; i >= 0; i--) {
-        const b = bubbles[i];
-        const dx = px - b.x;
-        const dy = py - b.y;
-        const hitRadius = b.r + 16;
-
-        if (dx * dx + dy * dy <= hitRadius * hitRadius) {
-          if (b.type === "golden") {
-            bubbles.splice(i, 1);
-            triggerJiwitomBreathIn(b.x, b.y);
-            return;
-          }
-
-          b.hp -= 1;
-          b.flash = 0.16;
-          lungPulse = -1;
-          playBreathOut(false);
-          vibrate(b.type === "heavy" ? 26 : 14);
-          addBreathRing(b.x, b.y, "out");
-          createExhaleMist(b.x, b.y, b.type === "heavy" ? 16 : 11);
-          setBanner("BREATH OUT — LET IT GO", "out", 1.2);
-
-          if (b.hp > 0) {
-            createBurst(px, py, "#ff9c7a", 8, false);
-            addFloatText(b.x, b.y - b.r * 0.5, "BREATH OUT...", "#ff9c7a", 12);
-            return;
-          }
-
-          bubbles.splice(i, 1);
-          const now = performance.now();
-          streak = (now - lastHitTime < 1700) ? Math.min(streak + 1, 10) : 1;
-          lastHitTime = now;
-
-          const basePts = b.type === "heavy" ? 20 : 10;
-          const pts = basePts + (streak > 1 ? streak * 2 : 0);
-          score += pts;
-          cleared += 1;
-          calmness = Math.min(100, calmness + (b.type === "heavy" ? 4.5 : 2.5));
-          if (b.type === "heavy") shakeTime = 0.08;
-
-          createBurst(b.x, b.y, "#d8b878", b.type === "heavy" ? 18 : 12, false);
-          const label = streak >= 4 ? "EXHALE • " + streak + "x FLOW +" + pts : "BREATH OUT +" + pts;
-          addFloatText(b.x, b.y, label, "#f4c897", 13);
-          updateHUD();
+        if (boardPhase === 'solved') {
+          startBreathGuide(clientX, clientY);
           return;
         }
-      }
+        if (boardPhase !== 'playing' || !board) return;
 
-      createExhaleMist(px, py, 5);
-      addBreathRing(px, py, "out");
-      lungPulse = -0.5;
-    }
+        const col = Math.floor((clientX - offsetX) / cellSize);
+        const row = Math.floor((clientY - offsetY) / cellSize);
 
-    canvas.addEventListener("pointerdown", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      handleTap(e.clientX - rect.left, e.clientY - rect.top);
-    });
+        if (row < 0 || row >= board.rows || col < 0 || col >= board.cols) return;
+        const cell = board.grid[row][col];
+        if (cell.baseMask === 0) return;
 
-    function updateHUD() {
-      scoreEl.textContent = score;
-      breathsEl.textContent = breaths;
-      stageEl.textContent = stage;
-      if (selectedDuration === 0) {
-        timeEl.textContent = "∞ " + formatClock(elapsedPlay);
-        timeEl.classList.remove("urgent");
-      } else {
-        timeEl.textContent = formatClock(timeLeft);
-        timeEl.classList.toggle("urgent", timeLeft <= 10 && phase === "play");
-      }
-      const pct = Math.round(calmness);
-      calmFill.style.width = pct + "%";
-      calmPct.textContent = pct + "%";
-    }
+        if (!userState.seenTutorial) {
+          userState.seenTutorial = true;
+          saveState();
+          bottomPrompt.classList.remove('visible');
+        }
 
-    function startSession() {
-      initAudio();
-      playBreathOut(true);
-      vibrate([25, 35, 25]);
+        cell.rot += 1;
+        cell.pulse = 1;
+        audio.playTap();
+        triggerHaptic(8);
 
-      phase = "prep";
-      prepTimer = 3.2;
-      timeLeft = selectedDuration;
-      elapsedPlay = 0;
-
-      score = 0;
-      cleared = 0;
-      breaths = 0;
-      calmness = 0;
-      stage = 1;
-      streak = 0;
-      realmIndex = 0;
-      realmTag.textContent = REALMS[0].name;
-
-      spawnTimer = 0.35;
-      goldenTimer = 7.5;
-      slowMoTimer = 0;
-      shakeTime = 0;
-      lungPulse = -1;
-
-      bubbles = [];
-      particles = [];
-      mistParticles = [];
-      floatTexts = [];
-      breathRings = [];
-
-      createExhaleMist(width / 2, height / 2, 22);
-      addBreathRing(width / 2, height / 2, "out");
-
-      setBanner("Before we begin... BREATH OUT", "out", 3.3);
-      breathFoot.textContent = "Exhale slowly to release tension...";
-      startOverlay.classList.add("hidden");
-      endOverlay.classList.add("hidden");
-      finishBtn.classList.add("show");
-      updateHUD();
-
-      lastFrame = performance.now();
-      requestAnimationFrame(loop);
-    }
-
-    function endSession() {
-      if (phase === "end" || phase === "idle") return;
-      phase = "end";
-      finishBtn.classList.remove("show");
-      stopAmbientDrone();
-      playBell();
-      vibrate([40, 60, 40]);
-
-      const minsPlayed = Math.max(1, Math.round(elapsedPlay / 60));
-      const timeLabel = elapsedPlay < 60 ? Math.max(1, Math.round(elapsedPlay)) + "s" : minsPlayed + "m";
-
-      let rank = "Quiet Mind";
-      if (elapsedPlay >= 1200 || breaths >= 20) rank = "Deep Meditator";
-      else if (calmness >= 85 || score >= 900) rank = "Unshakable Silence";
-      else if (calmness >= 50 || score >= 450) rank = "Clear Observer";
-
-      rankBadgeEl.textContent = rank;
-      finalScoreEl.textContent = score;
-      finalClearedEl.textContent = cleared;
-      finalBreathsEl.textContent = breaths;
-      finalTimeEl.textContent = timeLabel;
-
-      // Smart Short-to-Long YouTube Recommendations
-      if (elapsedPlay >= 600) {
-        ytTitleEl.textContent = "Go Deeper With Long Breathwork on YouTube";
-        ytDescEl.textContent = "Your mind is already in flow. Continue with a deep guided breathwork session.";
-        ytLinksEl.innerHTML =
-          '<a class="yt-mini full" href="https://www.youtube.com/watch?v=3N_BGcHmQ1I" target="_blank" rel="noopener">34-Min Breathing Meditation (English) →</a>' +
-          '<a class="yt-mini" href="https://www.youtube.com/watch?v=NSO6gBIW6H8" target="_blank" rel="noopener">36-Min Sufi Breathwork →</a>' +
-          '<a class="yt-mini" href="https://www.youtube.com/watch?v=RPF_6YtuD0c" target="_blank" rel="noopener">1-Hour Ram Kriya →</a>';
-      } else {
-        ytTitleEl.textContent = "Keep This Calm Feeling Going";
-        ytDescEl.textContent = "Just 6 to 10 minutes of guided audio on Jiwitom YouTube to deepen this silence.";
-        ytLinksEl.innerHTML =
-          '<a class="yt-mini full" href="https://www.youtube.com/watch?v=6ys59XZOlWU" target="_blank" rel="noopener">6-Min Quiet Overthinking Mind →</a>' +
-          '<a class="yt-mini" href="https://www.youtube.com/watch?v=OAVlc5FMsR4" target="_blank" rel="noopener">7-Min English Reset →</a>' +
-          '<a class="yt-mini" href="https://www.youtube.com/watch?v=vbJoXOOTEAE" target="_blank" rel="noopener">15-Min Deep Calm →</a>';
-      }
-
-      const shareMsg =
-        "I just released " +
-        cleared +
-        " stressful thoughts and took " +
-        breaths +
-        " deep JIWITOM breaths (Clarity Score: " +
-        score +
-        "). Try this calming breath game: https://jiwitom.com/play";
-
-      waShareBtn.href = "https://wa.me/?text=" + encodeURIComponent(shareMsg);
-      endOverlay.classList.remove("hidden");
-    }
-
-    function loop(now) {
-      const rawDt = Math.min((now - lastFrame) / 1000, 0.05);
-      lastFrame = now;
-
-      const targetRealm = REALMS[realmIndex];
-      const colorRate = Math.min(1, rawDt * 1.6);
-      for (let i = 0; i < 3; i++) {
-        curTop[i] = lerp(curTop[i], targetRealm.top[i], colorRate);
-        curMid[i] = lerp(curMid[i], targetRealm.mid[i], colorRate);
-        curBot[i] = lerp(curBot[i], targetRealm.bot[i], colorRate);
-        curAcc[i] = lerp(curAcc[i], targetRealm.accent[i], colorRate);
-      }
-
-      lungPulse *= Math.pow(0.18, rawDt);
-
-      if (phase === "prep") {
-        prepTimer -= rawDt;
-        if (Math.random() < rawDt * 6) createExhaleMist(width / 2, height / 2, 2);
-        if (prepTimer <= 0) {
-          phase = "play";
-          startAmbientDrone();
-          setBanner("Tap Dark Thought = Breath Out", "", 0);
-          breathFoot.textContent = "Tap Dark Thought = Breath Out • Tap JIWITOM = Breath In";
+        if (isBoardSolved(board.grid, board.rows, board.cols)) {
+          onPuzzleSolved();
         }
       }
 
-      if (slowMoTimer > 0) slowMoTimer = Math.max(0, slowMoTimer - rawDt);
-      const moveDt = slowMoTimer > 0 ? rawDt * 0.25 : rawDt;
+      gameCanvas.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        handleBoardTap(e.clientX, e.clientY);
+      });
 
-      if (phase === "play") {
-        elapsedPlay += rawDt;
-        if (selectedDuration > 0) {
-          timeLeft -= rawDt;
-          if (timeLeft <= 0) {
-            timeLeft = 0;
-            updateHUD();
-            endSession();
-          } else {
-            updateHUD();
+      promptSkip.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (boardPhase === 'solved') advanceToNextWave(vw / 2, vh / 2);
+      });
+
+      breathSkipBtn.addEventListener('click', () => {
+        finishBreathAndAdvance(vw / 2, vh / 2);
+      });
+
+      /* =========================================================
+         9. ENTRY SCREEN & CALM TIME TRACKER
+      ========================================================= */
+      const entryScreen = document.getElementById('entry-screen');
+      const startBtn = document.getElementById('start-btn');
+      const entryWelcome = document.getElementById('entry-welcome');
+
+      if (userState.level > 1 || userState.name !== 'Peace Seeker') {
+        entryWelcome.textContent = `Welcome back, ${userState.name}`;
+        startBtn.textContent = userState.level > 1 ? `Continue Wave · ${userState.level}` : 'Begin Calm';
+      }
+
+      startBtn.addEventListener('click', () => {
+        audio.init();
+        triggerHaptic(12);
+        entryScreen.classList.add('hidden');
+        startStage(userState.level);
+      });
+
+      setInterval(() => {
+        if (boardPhase !== 'entry' && !document.hidden) {
+          userState.calmSeconds += 5;
+          saveState();
+          if (drawerOpen) renderSanctuaryUI();
+        }
+      }, 5000);
+
+      /* =========================================================
+         10. JIWITOM SANCTUARY SIDE BAR + SWIPE GESTURE
+      ========================================================= */
+      const sideDrawer = document.getElementById('side-drawer');
+      const drawerHandle = document.getElementById('drawer-handle');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const drawerClose = document.getElementById('drawer-close');
+      let drawerOpen = false;
+
+      function setDrawer(open) {
+        drawerOpen = open;
+        sideDrawer.classList.toggle('open', open);
+        drawerHandle.classList.toggle('open', open);
+        drawerBackdrop.classList.toggle('open', open);
+        if (open) renderSanctuaryUI();
+      }
+
+      drawerHandle.addEventListener('click', () => setDrawer(!drawerOpen));
+      drawerBackdrop.addEventListener('click', () => setDrawer(false));
+      drawerClose.addEventListener('click', () => setDrawer(false));
+
+      let touchStartX = null;
+      let touchStartY = null;
+      window.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+      }, { passive: true });
+
+      window.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - touchStartX;
+        const dy = Math.abs(t.clientY - touchStartY);
+        if (dy < 60) {
+          if (!drawerOpen && touchStartX > vw - 46 && dx < -40) setDrawer(true);
+          else if (drawerOpen && dx > 55) setDrawer(false);
+        }
+        touchStartX = null;
+      }, { passive: true });
+
+      const playerNameEl = document.getElementById('player-name');
+      const profileRow = document.getElementById('profile-display-row');
+      const editNameBtn = document.getElementById('edit-name-btn');
+      const nameEditForm = document.getElementById('name-edit-form');
+      const nameInput = document.getElementById('name-input');
+      const saveNameBtn = document.getElementById('save-name-btn');
+
+      editNameBtn.addEventListener('click', () => {
+        profileRow.style.display = 'none';
+        nameEditForm.classList.add('active');
+        nameInput.value = userState.name === 'Peace Seeker' ? '' : userState.name;
+        nameInput.focus();
+      });
+
+      function commitName() {
+        const cleaned = nameInput.value.trim();
+        userState.name = cleaned || 'Peace Seeker';
+        saveState();
+        nameEditForm.classList.remove('active');
+        profileRow.style.display = 'flex';
+        renderSanctuaryUI();
+      }
+
+      saveNameBtn.addEventListener('click', commitName);
+      nameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') commitName();
+      });
+
+      document.querySelectorAll('.pace-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          userState.pace = btn.dataset.pace;
+          saveState();
+          triggerHaptic(8);
+          renderSanctuaryUI();
+        });
+      });
+
+      const toggleAmbient = document.getElementById('toggle-ambient');
+      const toggleSfx = document.getElementById('toggle-sfx');
+      const toggleHaptics = document.getElementById('toggle-haptics');
+      const topSoundBtn = document.getElementById('top-sound-btn');
+      const soundIconOn = document.getElementById('sound-icon-on');
+      const soundIconOff = document.getElementById('sound-icon-off');
+
+      function syncSoundIcons() {
+        const anySound = userState.ambientOn || userState.sfxOn;
+        soundIconOn.style.display = anySound ? 'block' : 'none';
+        soundIconOff.style.display = anySound ? 'none' : 'block';
+        toggleAmbient.classList.toggle('on', userState.ambientOn);
+        toggleSfx.classList.toggle('on', userState.sfxOn);
+        toggleHaptics.classList.toggle('on', userState.hapticsOn);
+      }
+
+      topSoundBtn.addEventListener('click', () => {
+        audio.init();
+        const turnOn = !(userState.ambientOn || userState.sfxOn);
+        userState.ambientOn = turnOn;
+        userState.sfxOn = turnOn;
+        saveState();
+        audio.updateAmbientVolume();
+        syncSoundIcons();
+      });
+
+      toggleAmbient.addEventListener('click', () => {
+        audio.init();
+        userState.ambientOn = !userState.ambientOn;
+        saveState();
+        audio.updateAmbientVolume();
+        syncSoundIcons();
+      });
+
+      toggleSfx.addEventListener('click', () => {
+        audio.init();
+        userState.sfxOn = !userState.sfxOn;
+        saveState();
+        syncSoundIcons();
+        if (userState.sfxOn) audio.playTap();
+      });
+
+      toggleHaptics.addEventListener('click', () => {
+        userState.hapticsOn = !userState.hapticsOn;
+        saveState();
+        syncSoundIcons();
+        if (userState.hapticsOn) triggerHaptic(10);
+      });
+
+      const statWavesEl = document.getElementById('stat-waves');
+      const statMinutesEl = document.getElementById('stat-minutes');
+      const statBreathsEl = document.getElementById('stat-breaths');
+      const streakBadgeEl = document.getElementById('streak-badge');
+      const streakRowEl = document.getElementById('streak-row');
+      const playerRankEl = document.getElementById('player-rank');
+      const rankProgressFill = document.getElementById('rank-progress-fill');
+      const rankCurrentMeta = document.getElementById('rank-current-meta');
+      const rankNextMeta = document.getElementById('rank-next-meta');
+
+      function renderSanctuaryUI() {
+        playerNameEl.textContent = userState.name;
+        statWavesEl.textContent = String(userState.solvedCount);
+        statMinutesEl.textContent = String(Math.floor(userState.calmSeconds / 60));
+        statBreathsEl.textContent = String(userState.breathCount);
+
+        const streak = calcStreak();
+        streakBadgeEl.textContent = `${streak}-Day Streak`;
+
+        let currentRank = RANKS[0];
+        let nextRank = RANKS[1];
+        for (let i = 0; i < RANKS.length; i++) {
+          if (userState.solvedCount >= RANKS[i].min) {
+            currentRank = RANKS[i];
+            nextRank = RANKS[i + 1] || null;
           }
+        }
+        playerRankEl.textContent = currentRank.title;
+        rankCurrentMeta.textContent = `${userState.solvedCount} waves`;
+        if (nextRank) {
+          const pct = Math.min(100, Math.max(6, ((userState.solvedCount - currentRank.min) / (nextRank.min - currentRank.min)) * 100));
+          rankProgressFill.style.width = `${pct}%`;
+          rankNextMeta.textContent = `Next: ${nextRank.title} (${nextRank.min})`;
         } else {
-          updateHUD();
+          rankProgressFill.style.width = '100%';
+          rankNextMeta.textContent = 'Infinite Stillness';
         }
 
-        if (bannerTimer > 0) {
-          bannerTimer -= rawDt;
-          if (bannerTimer <= 0) {
-            const hasGolden = bubbles.some((b) => b.type === "golden");
-            setBanner(hasGolden ? "Golden JIWITOM — Tap & Breath In" : "Tap Dark Thought = Breath Out", hasGolden ? "orb-alert" : "", hasGolden ? 2 : 0);
-          }
+        const dayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+        const playedSet = new Set(userState.daysPlayed);
+        streakRowEl.innerHTML = '';
+        for (let offset = 6; offset >= 0; offset--) {
+          const d = new Date();
+          d.setDate(d.getDate() - offset);
+          const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const done = playedSet.has(key);
+          const item = document.createElement('div');
+          item.className = 'streak-day';
+          item.innerHTML = `
+            <div class="streak-dot ${done ? 'done' : ''} ${offset === 0 ? 'today' : ''}">${done ? '&#10003;' : ''}</div>
+            <span>${dayLetters[d.getDay()]}</span>
+          `;
+          streakRowEl.appendChild(item);
         }
 
-        spawnTimer -= moveDt;
-        if (spawnTimer <= 0 && bubbles.length < 11) {
-          spawnBubble(false);
-          const waveGap = 0.88 + 0.22 * Math.sin(elapsedPlay * 0.06);
-          spawnTimer = rand(waveGap * 0.78, waveGap * 1.18);
-        }
+        document.querySelectorAll('.pace-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.pace === userState.pace);
+        });
 
-        goldenTimer -= rawDt;
-        if (goldenTimer <= 0) {
-          spawnBubble(true);
-          goldenTimer = rand(9.5, 13.5);
-        }
+        syncSoundIcons();
       }
 
-      for (let i = bubbles.length - 1; i >= 0; i--) {
-        const b = bubbles[i];
-        b.wobblePhase += moveDt * 2.1;
-        if (b.type === "golden") b.pulsePhase += rawDt * 4.2;
-        b.x += (b.vx + Math.sin(b.wobblePhase) * 18) * moveDt;
-        b.y += b.vy * moveDt;
-        if (b.flash > 0) b.flash -= rawDt;
-        if (b.x < b.r + 10) { b.x = b.r + 10; b.vx = Math.abs(b.vx); }
-        else if (b.x > width - b.r - 10) { b.x = width - b.r - 10; b.vx = -Math.abs(b.vx); }
-        if (b.y < -b.r - 28) bubbles.splice(i, 1);
-      }
-
-      for (let i = mistParticles.length - 1; i >= 0; i--) {
-        const m = mistParticles[i];
-        m.x += m.vx * rawDt; m.y += m.vy * rawDt;
-        m.vx *= 0.96; m.vy *= 0.98;
-        m.r += m.grow * rawDt; m.life -= m.decay * rawDt;
-        if (m.life <= 0) mistParticles.splice(i, 1);
-      }
-
-      for (let i = breathRings.length - 1; i >= 0; i--) {
-        const ring = breathRings[i];
-        ring.r += ring.vr * rawDt;
-        ring.alpha -= (ring.mode === "in" ? 0.75 : 1.15) * rawDt;
-        if (ring.alpha <= 0 || ring.r <= 6) breathRings.splice(i, 1);
-      }
-
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx * rawDt; p.y += p.vy * rawDt;
-        p.vx *= 0.95; p.vy *= 0.95; p.life -= p.decay * rawDt;
-        if (p.life <= 0) particles.splice(i, 1);
-      }
-
-      for (let i = floatTexts.length - 1; i >= 0; i--) {
-        const ft = floatTexts[i];
-        ft.y -= 36 * rawDt; ft.life -= 0.95 * rawDt;
-        if (ft.life <= 0) floatTexts.splice(i, 1);
-      }
-
-      if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - rawDt);
-
-      draw(now * 0.001);
-
-      if (phase === "prep" || phase === "play" || particles.length > 0 || mistParticles.length > 0 || breathRings.length > 0) {
-        requestAnimationFrame(loop);
-      }
-    }
-
-    function draw(t) {
-      ctx.clearRect(0, 0, width, height);
-
-      const sky = ctx.createLinearGradient(0, 0, 0, height);
-      sky.addColorStop(0, "rgb(" + curTop.map(Math.round).join(",") + ")");
-      sky.addColorStop(0.55, "rgb(" + curMid.map(Math.round).join(",") + ")");
-      sky.addColorStop(1, "rgb(" + curBot.map(Math.round).join(",") + ")");
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, width, height);
-
-      const auraR = Math.min(width, height) * (0.42 + lungPulse * 0.09 + (slowMoTimer > 0 ? 0.14 : 0));
-      const auraGrad = ctx.createRadialGradient(width / 2, height * 0.94, 10, width / 2, height * 0.94, Math.max(40, auraR));
-      const accStr = curAcc.map(Math.round).join(",");
-      auraGrad.addColorStop(0, "rgba(" + accStr + ", " + (slowMoTimer > 0 ? 0.32 : 0.18) + ")");
-      auraGrad.addColorStop(1, "rgba(" + accStr + ", 0)");
-      ctx.fillStyle = auraGrad;
-      ctx.fillRect(0, 0, width, height);
-
-      const starVis = 0.25 + (calmness / 100) * 0.65 + (slowMoTimer > 0 ? 0.25 : 0);
-      stars.forEach((s) => {
-        const twinkle = 0.35 + 0.65 * Math.sin(t * s.speed + s.phase);
-        ctx.fillStyle = "rgba(247, 232, 195, " + Math.min(0.85, starVis * twinkle * 0.6).toFixed(3) + ")";
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      ctx.save();
-      if (shakeTime > 0) ctx.translate(rand(-3, 3), rand(-3, 3));
-
-      if (phase === "prep") {
-        const prog = 1 - Math.max(0, prepTimer) / 3.2;
-        const r = 42 + prog * 110;
-        const alpha = Math.max(0.15, 1 - prog * 0.75);
-        ctx.beginPath();
-        ctx.arc(width / 2, height / 2, r, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(255, 168, 130, " + alpha + ")";
-        ctx.lineWidth = 3.5;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(width / 2, height / 2, r * 0.68, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(216, 184, 120, " + (alpha * 0.16) + ")";
-        ctx.fill();
-
-        ctx.fillStyle = "#f7e3b2";
-        ctx.font = "700 22px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText("BREATH OUT", width / 2, height / 2 - 14);
-
-        ctx.fillStyle = "rgba(243, 244, 242, 0.85)";
-        ctx.font = "600 13px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillText("Release tension... " + Math.max(1, Math.ceil(prepTimer)), width / 2, height / 2 + 16);
-      }
-
-      mistParticles.forEach((m) => {
-        ctx.save();
-        const grad = ctx.createRadialGradient(m.x, m.y, 1, m.x, m.y, m.r);
-        grad.addColorStop(0, "rgba(" + m.color + ", " + (m.life * 0.24).toFixed(3) + ")");
-        grad.addColorStop(1, "rgba(" + m.color + ", 0)");
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      });
-
-      breathRings.forEach((ring) => {
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(ring.x, ring.y, Math.max(1, ring.r), 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(" + ring.color + ", " + Math.max(0, ring.alpha) + ")";
-        ctx.lineWidth = ring.lineWidth;
-        ctx.stroke();
-        ctx.restore();
-      });
-
-      if (slowMoTimer > 0) {
-        const ratio = slowMoTimer / 2.2;
-        const r = 34 + ratio * 72;
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(width / 2, height / 2, r, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(247, 227, 178, " + (ratio * 0.55) + ")";
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
-        ctx.fillStyle = "rgba(247, 227, 178, " + (ratio * 0.85) + ")";
-        ctx.font = "700 16px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText("BREATH IN • JIWITOM", width / 2, height / 2);
-        ctx.restore();
-      }
-
-      bubbles.forEach((b) => {
-        ctx.save();
-        if (b.type === "golden") {
-          const pulse = Math.sin(b.pulsePhase) * 6;
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, b.r + 14 + pulse, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(244, 210, 135, 0.14)";
-          ctx.fill();
-
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, b.r + 5 + pulse * 0.4, 0, Math.PI * 2);
-          ctx.strokeStyle = "rgba(247, 227, 178, 0.45)";
-          ctx.lineWidth = 1.4;
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-          const grad = ctx.createRadialGradient(b.x, b.y, 4, b.x, b.y, b.r);
-          grad.addColorStop(0, "#fff8e1");
-          grad.addColorStop(0.68, "rgba(224, 190, 118, 0.94)");
-          grad.addColorStop(1, "rgba(216, 184, 120, 0.4)");
-          ctx.fillStyle = grad;
-          ctx.fill();
-          ctx.lineWidth = 2.5;
-          ctx.strokeStyle = "#f7e3b2";
-          ctx.stroke();
-
-          ctx.fillStyle = "#111312";
-          ctx.font = "800 12px -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(b.label, b.x, b.y - 6);
-          ctx.font = "700 9px -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.fillText(b.sub, b.x, b.y + 10);
-        } else if (b.type === "heavy") {
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-          const grad = ctx.createRadialGradient(b.x, b.y, 6, b.x, b.y, b.r);
-          grad.addColorStop(0, b.flash > 0 ? "rgba(255,156,122,0.88)" : "rgba(175, 48, 52, 0.56)");
-          grad.addColorStop(1, "rgba(28, 14, 18, 0.92)");
-          ctx.fillStyle = grad;
-          ctx.fill();
-          ctx.lineWidth = b.hp === 1 ? 2.5 : 2;
-          ctx.strokeStyle = b.hp === 1 ? "#ff9c7a" : "rgba(224, 95, 95, 0.82)";
-          if (b.hp === 1) ctx.setLineDash([6, 4]);
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          ctx.fillStyle = "#f3f4f2";
-          ctx.font = "700 " + (b.label.length > 10 ? "10px" : "11.5px") + " -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(b.label, b.x, b.y - 5);
-          ctx.fillStyle = "rgba(255, 195, 175, 0.82)";
-          ctx.font = "600 8.8px sans-serif";
-          ctx.fillText(b.hp === 2 ? "2x EXHALE" : "1x EXHALE", b.x, b.y + 13);
-        } else {
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-          const grad = ctx.createRadialGradient(b.x, b.y, 4, b.x, b.y, b.r);
-          grad.addColorStop(0, "rgba(74, 82, 86, 0.54)");
-          grad.addColorStop(1, "rgba(16, 20, 22, 0.92)");
-          ctx.fillStyle = grad;
-          ctx.fill();
-          ctx.lineWidth = 1.6;
-          ctx.strokeStyle = "rgba(" + accStr + ", 0.5)";
-          ctx.stroke();
-
-          ctx.fillStyle = "#f3f4f2";
-          ctx.font = "600 " + (b.label.length > 9 ? "10.5px" : "12px") + " -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(b.label, b.x, b.y);
-        }
-        ctx.restore();
-      });
-
-      particles.forEach((p) => {
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, p.life);
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      });
-
-      floatTexts.forEach((ft) => {
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, ft.life);
-        ctx.fillStyle = ft.color;
-        ctx.font = "700 " + ft.size + "px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(ft.text, ft.x, ft.y);
-        ctx.restore();
-      });
-
-      ctx.restore();
-    }
-
-    startBtn.addEventListener("click", startSession);
-    replayBtn.addEventListener("click", startSession);
-    finishBtn.addEventListener("click", endSession);
+      /* =========================================================
+         11. BOOTSTRAP
+      ========================================================= */
+      window.addEventListener('resize', resizeCanvases);
+      resizeCanvases();
+      applyRealm(REALMS[(userState.level - 1) % REALMS.length], false);
+      renderSanctuaryUI();
+      requestAnimationFrame(animate);
+    })();
   </script>
 </body>
 </html>
